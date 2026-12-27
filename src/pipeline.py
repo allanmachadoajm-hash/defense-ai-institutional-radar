@@ -265,7 +265,9 @@ SOVEREIGN_BUYER_PATTERNS: tuple[str, ...] = (
     r"commissariat a l'energie atomique", r"\bcea\b", r"\bcnes\b", r"\bonera\b",
     r"\bcnrs\b", r"ctre nat de la recherche scientifique", r"\binria\b",
     r"\bdgac\b", r"\bdsna\b", r"\banssi\b", r"\bsgdsn\b",
-    r"ministere de l'economie", r"ministere de l'interieur",
+    r"ministere de l'economie", r"ministere de l'interieur", r"ministere de la justice",
+    r"ministere de l'europe", r"ministere de l'enseignement", r"administration penitentiaire",
+    r"\bdgap\b", r"france 2030",
     r"\bbpifrance\b", r"\bademe\b", r"meteo-france", r"\bshom\b", r"\bign\b",
     r"european commission", r"european union", r"\boccar\b", r"\bnspa\b",
     r"\bnato\b", r"\botan\b", r"european defence", r"european space agency",
@@ -580,6 +582,39 @@ def _compute_score(rec: dict[str, Any], today: dt.date) -> tuple[int, dict[str, 
     }
 
 
+def _clean_title(title: str, source: str = "") -> str:
+    t = " ".join((title or "").split())
+    if not t:
+        return t
+    # Clean mid-word truncated BOAMP titles (~110+ chars ending without punctuation)
+    if source in ("BOAMP", "BOAMP_AWARD") and len(t) >= 105 and t[-1] not in ".!?)":
+        last_word = t.rsplit(" ", 1)[-1]
+        if len(last_word) <= 6 and " " in t:
+            t = t.rsplit(" ", 1)[0].rstrip(" ,;:-") + "…"
+    # Normalize ALL-CAPS shouting titles while preserving known acronyms
+    alpha = [c for c in t if c.isalpha()]
+    if len(alpha) > 22 and sum(1 for c in alpha if c.isupper()) / len(alpha) > 0.78:
+        keep_upper = {
+            "EDF", "EDIP", "C-UAS", "UAS", "C2", "AI", "IA", "BIS", "DGA", "DGAP",
+            "DSNA", "CNRS", "CEA", "CNES", "NATO", "OTAN", "EU", "UE", "US", "USA",
+            "SAR", "GNSS", "RF", "SOI", "SIC", "GAN", "IT", "ICT", "CPV", "PQQ",
+            "EOD", "PBF-LB", "3D", "PLF", "LPM", "CRMA", "DPAS", "CSR", "EUR", "FR",
+            "MCO", "CRNA", "CADI", "INP", "CPER", "RACAM", "SIEM", "SOC", "R&D",
+        }
+        words = t.lower().split()
+        out = []
+        for idx, w in enumerate(words):
+            bare = w.strip(".,;:()\"'")
+            if bare.upper() in keep_upper:
+                out.append(w.replace(bare, bare.upper()))
+            elif idx == 0:
+                out.append(w[:1].upper() + w[1:])
+            else:
+                out.append(w)
+        t = " ".join(out)
+    return t
+
+
 def _is_noise(title: str, buyer: str = "", source: str = "", raw_id: str = "") -> bool:
     hay = _normalize_text(f"{title} {buyer}")
     if source in ("BOAMP", "BOAMP_AWARD"):
@@ -590,13 +625,19 @@ def _is_noise(title: str, buyer: str = "", source: str = "", raw_id: str = "") -
             return True
         if not _is_sovereign_buyer(buyer):
             b_low = _normalize_text(buyer)
-            if any(pat in b_low or pat in t_low for pat in MUNICIPAL_LOCAL_EXCLUSIONS):
-                # Keep cutting-edge research tenders at universities (laser, quantum, semiconductors, etc.)
+            extra_local = ("syndicat intercommunal", "reseau 31", "moselle fibre", "eau potable", "assainissement")
+            if any(pat in b_low or pat in t_low for pat in MUNICIPAL_LOCAL_EXCLUSIONS + extra_local):
                 is_uni_ht = ("universite" in b_low) and any(k in t_low for k in HIGH_TECH_UNI_KEEP)
                 if not is_uni_ht:
                     return True
     elif source in ("TED", "TED_AWARD"):
-        if any(pat in hay for pat in ("fire engine", "loschgruppenfahrzeug", "feuerwehr", "cantine", "nettoyage", "municipal police")):
+        if any(pat in hay for pat in ("fire engine", "loschgruppenfahrzeug", "feuerwehr", "cantine", "nettoyage", "municipal police", "lesy ceske", "brokovych", "television aerials", "hunting")):
+            return True
+    elif source == "US_BIS":
+        if any(pat in hay for pat in ("agency information collection activities", "paperwork reduction act", "proposed information collection")):
+            return True
+    elif source == "INSTITUTIONAL":
+        if any(pat in hay for pat in ("classes defense", "effectifs de la defense", "abonnement a une base de donnees")):
             return True
     elif source == "EU_FUNDING":
         hay_id = _normalize_text(f"{title} {raw_id}")
@@ -676,8 +717,8 @@ def run_pipeline() -> None:
     for raw in raw_records:
         url = str(raw.get("url") or "").strip()
         rid = str(raw.get("id") or "").strip()
-        title = " ".join(str(raw.get("title") or "").split())
         source = str(raw.get("source") or "")
+        title = _clean_title(str(raw.get("title") or ""), source)
         if not url or not rid or not title:
             continue
 

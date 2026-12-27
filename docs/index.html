@@ -320,19 +320,19 @@
   .insights-wrap {
     background: #0C0F16;
     border-bottom: 1px solid var(--border);
-    padding: 12px 20px;
+    padding: 9px 20px;
   }
   .insights-wrap.collapsed { display: none; }
   .insights-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
+    gap: 10px;
   }
   .ins-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 7px;
-    padding: 11px 13px;
+    padding: 8px 11px;
   }
   .ins-title {
     font-size: 10.5px;
@@ -431,23 +431,35 @@
   .ent-chip:hover { border-color: var(--accent); color: var(--text-hi); }
   .ent-chip span { color: var(--accent-hi); }
 
-  /* MAIN SPLIT WORKSPACE */
+  /* MAIN SPLIT WORKSPACE — STICKY DESKTOP DOSSIER */
   .workspace {
     flex: 1;
     display: grid;
     grid-template-columns: 1fr 440px;
-    min-height: 540px;
-    height: calc(100vh - 88px);
-    overflow: hidden;
+    align-items: start;
+    overflow: visible;
   }
   .list-pane {
     display: flex;
     flex-direction: column;
     min-width: 0;
-    min-height: 0;
     border-right: 1px solid var(--border);
     background: var(--bg);
   }
+  .list-footer {
+    padding: 14px 20px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .list-footer a { color: var(--accent-hi); text-decoration: none; }
+  .list-footer a:hover { text-decoration: underline; }
+  .rows-scroll { overflow: visible; }
   .filter-bar {
     padding: 11px 20px;
     background: var(--surface);
@@ -585,10 +597,26 @@
 
   /* RIGHT FACTUAL DOSSIER */
   .dossier {
+    position: sticky;
+    top: 54px;
+    height: calc(100vh - 54px);
     display: flex;
     flex-direction: column;
     min-height: 0;
     background: var(--surface);
+  }
+  .mob-back-btn {
+    display: none;
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    color: inherit;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    cursor: pointer;
+    margin-right: 8px;
   }
   .dos-banner {
     padding: 10px 18px;
@@ -891,9 +919,59 @@
   @media (max-width: 1180px) {
     .ms-grid { grid-template-columns: repeat(2, 1fr); }
     .insights-grid { grid-template-columns: 1fr; }
-    .workspace { grid-template-columns: 1fr; height: auto; }
-    .list-pane { border-right: none; border-bottom: 1px solid var(--border); max-height: 60vh; }
-    .dossier { min-height: 460px; }
+  }
+  @media (max-width: 1024px) {
+    .topbar {
+      height: auto;
+      padding: 8px 14px;
+      flex-wrap: wrap;
+      row-gap: 8px;
+      gap: 8px;
+    }
+    .brand { order: 1; }
+    .brand-title { font-size: 12.5px; }
+    .top-right { order: 2; gap: 5px; }
+    .top-right .btn { height: 27px; padding: 0 8px; font-size: 11px; }
+    .status-pill, #open-shortlist, .exp-wrap { display: none; }
+    .nav-tabs {
+      order: 3;
+      width: 100%;
+      height: auto;
+      border-top: 1px solid var(--border);
+      padding-top: 4px;
+      justify-content: space-between;
+      gap: 2px;
+    }
+    .nav-tab { padding: 6px 3px; font-size: 10.5px; gap: 3px; flex: 1; justify-content: center; }
+    .nav-cnt { font-size: 9px; padding: 0 3.5px; line-height: 14px; }
+    .telemetry { padding: 6px 14px; height: auto; flex-wrap: wrap; gap: 6px; }
+    .tel-group { gap: 8px; flex-wrap: wrap; font-size: 10.5px; }
+    .search-trigger { display: none; }
+    .analyst-strip { padding: 8px 14px; font-size: 11.5px; }
+    .filter-bar { padding: 10px 14px; }
+    .sig-row { padding: 12px 14px; grid-template-columns: 26px 1fr; gap: 8px; }
+    .sig-right {
+      grid-column: 2;
+      flex-direction: row;
+      align-items: center;
+      flex-wrap: wrap;
+      min-width: 0;
+      text-align: left;
+      margin-top: 2px;
+    }
+    .workspace { grid-template-columns: 1fr; }
+    .list-pane { border-right: none; }
+    .dossier {
+      display: none;
+      position: fixed;
+      inset: 0;
+      top: 0;
+      height: 100vh;
+      z-index: 140;
+    }
+    .dossier.mob-open { display: flex; }
+    .mob-back-btn { display: inline-flex; }
+    .ms-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -981,6 +1059,10 @@
         </div>
       </div>
       <div class="rows-scroll" id="list-rows"></div>
+      <footer class="list-footer">
+        <span>EU–FR Defense &amp; Tech Monitor · 8 official public APIs · Weekly refresh (Mon 07:00 CET)</span>
+        <span>Allan Machado · <a href="portfolio.html" data-i18n="nav_portfolio">Portfolio</a> · <a href="https://www.linkedin.com/in/allan-m-09b7912b4" target="_blank" rel="noopener">LinkedIn ↗</a></span>
+      </footer>
     </section>
 
     <aside class="dossier" id="dossier"></aside>
@@ -1066,7 +1148,7 @@
   if (lang !== "en" && lang !== "fr") lang = "en";
   let shortlist = JSON.parse(localStorage.getItem(SL_KEY) || "{}");
   let activeTab = "procurement";
-  let showInsights = true;
+  let showInsights = window.innerWidth > 960;
   let slStageFilter = "ALL";
   let selectedId = null;
 
@@ -1080,7 +1162,7 @@
     valOnly: false,
     openOnly: false,
     slOnly: false,
-    sort: "deadline_asc",
+    sort: "priority",
   };
 
   const I18N = {
@@ -1107,6 +1189,7 @@
       jur_all: "Jurisdiction: All",
       src_all: "Source: All",
       sec_all: "All Sectors",
+      sort_priority: "Sort: High-impact open",
       sort_deadline: "Sort: Soonest deadline",
       sort_value: "Sort: Highest value (€)",
       sort_recent: "Sort: Most recent",
@@ -1235,6 +1318,7 @@
       jur_all: "Juridiction : Toutes",
       src_all: "Source : Toutes",
       sec_all: "Tous secteurs",
+      sort_priority: "Tri : Enjeux prioritaires",
       sort_deadline: "Tri : Échéance proche",
       sort_value: "Tri : Montant (€)",
       sort_recent: "Tri : Plus récent",
@@ -1424,6 +1508,17 @@
     });
 
     list.sort((a, b) => {
+      if (filters.sort === "priority") {
+        const ao = isOpen(a) ? 0 : 1;
+        const bo = isOpen(b) ? 0 : 1;
+        if (ao !== bo) return ao - bo;
+        const aFlag = (a.is_sovereign_buyer ? 2 : 0) + ((a.value_eur || 0) >= 1_000_000 ? 3 : (a.value_eur || 0) >= 100_000 ? 1 : 0);
+        const bFlag = (b.is_sovereign_buyer ? 2 : 0) + ((b.value_eur || 0) >= 1_000_000 ? 3 : (b.value_eur || 0) >= 100_000 ? 1 : 0);
+        if (aFlag !== bFlag) return bFlag - aFlag;
+        if ((a.value_eur || 0) !== (b.value_eur || 0)) return (b.value_eur || 0) - (a.value_eur || 0);
+        if (ao === 0) return (a.deadline || "9999-12-31").localeCompare(b.deadline || "9999-12-31");
+        return (b.published_date || "").localeCompare(a.published_date || "");
+      }
       if (filters.sort === "value_desc") {
         return ((b.value_eur || b.value_amount || 0) - (a.value_eur || a.value_amount || 0)) || (b.published_date || "").localeCompare(a.published_date || "");
       }
@@ -1647,7 +1742,7 @@
     document.getElementById("f-source").innerHTML = `<option value="ALL">${t("src_all")}</option>` + srcs.map((sc) => `<option value="${esc(sc)}" ${filters.source === sc ? "selected" : ""}>${esc(srcMap[sc])}</option>`).join("");
 
     const sortOpts = activeTab === "procurement"
-      ? [["deadline_asc", t("sort_deadline")], ["value_desc", t("sort_value")], ["date_desc", t("sort_recent")]]
+      ? [["priority", t("sort_priority")], ["deadline_asc", t("sort_deadline")], ["value_desc", t("sort_value")], ["date_desc", t("sort_recent")]]
       : activeTab === "awards"
       ? [["value_desc", t("sort_value")], ["date_desc", t("sort_recent")], ["source_asc", t("sort_source")]]
       : [["date_desc", t("sort_recent")], ["source_asc", t("sort_source")]];
@@ -1718,6 +1813,7 @@
       selectedId = row.dataset.id;
       box.querySelectorAll(".sig-row").forEach((r) => r.classList.toggle("selected", r.dataset.id === selectedId));
       renderDossier();
+      if (window.innerWidth <= 1024) document.getElementById("dossier").classList.add("mob-open");
     }));
     box.querySelectorAll("[data-star]").forEach((btn) => btn.addEventListener("click", (e) => toggleSL(btn.dataset.star, e)));
   }
@@ -1748,7 +1844,7 @@
     const durLots = [s.duration_display, s.lots_count ? `${s.lots_count} lots` : ""].filter(Boolean).join(" · ");
 
     el.innerHTML = `
-      <div class="dos-banner ${bCls}"><span>${bTxt}</span><span>${esc(s.id)}</span></div>
+      <div class="dos-banner ${bCls}"><span style="display:inline-flex;align-items:center;"><button class="mob-back-btn" id="mob-dos-back">← ${lang === "fr" ? "Liste" : "Back"}</button>${bTxt}</span><span>${esc(s.id)}</span></div>
       <div class="dos-body">
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
           <span class="pill ${srcPillCls(s.source)}">${esc(s.source_label)}</span>
@@ -1797,6 +1893,8 @@
       </div>
     `;
 
+    const backBtn = document.getElementById("mob-dos-back");
+    if (backBtn) backBtn.addEventListener("click", () => document.getElementById("dossier").classList.remove("mob-open"));
     el.querySelectorAll("[data-dos-ent]").forEach((b) => b.addEventListener("click", () => {
       filters.q = b.dataset.dosEnt; renderControls(); renderList();
     }));
@@ -1827,7 +1925,8 @@
     if (!keepFilters) {
       Object.assign(filters, { q: "", sector: "ALL", country: "ALL", source: "ALL", horizon: "ALL", sovOnly: false, valOnly: false, openOnly: false, slOnly: false });
     }
-    filters.sort = tab === "procurement" ? "deadline_asc" : tab === "awards" ? "value_desc" : "date_desc";
+    filters.sort = tab === "procurement" ? "priority" : tab === "awards" ? "value_desc" : "date_desc";
+    document.getElementById("dossier").classList.remove("mob-open");
     document.querySelectorAll(".nav-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
     selectedId = null;
     renderInsights();

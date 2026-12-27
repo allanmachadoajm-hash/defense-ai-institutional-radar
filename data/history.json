@@ -2,12 +2,12 @@
   {
     "date": "2026-12-27",
     "total": 137,
-    "open_tenders": 30,
-    "p1_count": 22,
+    "open_tenders": 27,
+    "p1_count": 20,
     "awards": 24,
     "funding": 20,
     "regulatory": 22,
-    "disclosed_value_eur": 1405939828,
+    "disclosed_value_eur": 1404634228,
     "by_source": {
       "EU FUNDING": 20,
       "US BIS": 12,
@@ -19,9 +19,9 @@
       "TED EU": 28
     },
     "by_sector": {
-      "Semiconductors & Critical Tech": 36,
-      "Defense & Dual-Use": 56,
-      "AI & Cyber": 38,
+      "Semiconductors & Critical Tech": 35,
+      "Defense & Dual-Use": 58,
+      "AI & Cyber": 37,
       "Energy & Sovereignty": 7
     }
   }
