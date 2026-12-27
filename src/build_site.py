@@ -256,27 +256,97 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   }
   .exp-menu button:hover { background: var(--orange-soft); color: var(--orange); }
 
-  /* SUB-STATUS STRIP */
+  /* SUB-STATUS STRIP WITH DISCREET WHITE LIVE TAPE */
   .subbar {
     height: 28px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 0 18px;
-    background: #07080A;
+    background: #050608;
     border-bottom: 1px solid var(--border);
     font-family: var(--mono);
     font-size: 10.5px;
     color: var(--muted);
+    overflow: hidden;
   }
+  .tape-anchor-left, .tape-anchor-right {
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 14px;
+    background: #050608;
+    white-space: nowrap;
+  }
+  .tape-anchor-left { border-right: 1px solid var(--border); font-size: 10px; letter-spacing: 0.05em; }
+  .tape-anchor-right { border-left: 1px solid var(--border); font-size: 10px; }
   .live-dot {
     display: inline-block;
-    width: 7px; height: 7px;
+    width: 6px; height: 6px;
     border-radius: 50%;
     background: var(--green);
-    margin-right: 6px;
   }
-  .subbar strong { color: var(--white); }
+  .subbar strong { color: var(--white); font-weight: 600; }
+  .tape-viewport {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+  }
+  .tape-track {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    white-space: nowrap;
+    padding-left: 20px;
+    animation: tape-scroll 75s linear infinite;
+  }
+  .tape-viewport:hover .tape-track,
+  .tape-track.paused {
+    animation-play-state: paused;
+  }
+  @keyframes tape-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .tape-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: #E5E7EB;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.12s;
+  }
+  .tape-item:hover { color: #FFFFFF; }
+  .tape-src { color: #8A91A0; font-size: 9.5px; }
+  .tape-score { color: var(--orange); font-weight: 700; font-size: 10px; }
+  .tape-sep { color: #34394A; }
+  .tape-toggle {
+    background: transparent;
+    border: 1px solid #242733;
+    color: #9CA3AF;
+    border-radius: 2px;
+    width: 20px;
+    height: 18px;
+    font-size: 8.5px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tape-toggle:hover { border-color: var(--orange); color: var(--white); }
 
   /* MAIN CONTENT */
   .content {
@@ -693,10 +763,21 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </div>
   </header>
 
-  <!-- STATUS STRIP -->
+  <!-- DISCREET WHITE LIVE TAPE SUBBAR -->
   <div class="subbar">
-    <div><span class="live-dot"></span><strong>OFFICIAL FEEDS LIVE</strong> &nbsp;·&nbsp; Last Sync: <strong id="sb-sync">—</strong> &nbsp;·&nbsp; Auto-Refresh: <strong>Mon 07:00 CET</strong></div>
-    <div>Verified Public Sources: <strong>BOAMP (FR) · TED Europa v3 (EU) · data.gouv.fr</strong></div>
+    <div class="tape-anchor-left">
+      <span class="live-dot"></span>
+      <span>LIVE TAPE</span>
+      <span style="color:#34394A;">|</span>
+      <strong id="sb-sync">—</strong>
+    </div>
+    <div class="tape-viewport">
+      <div class="tape-track" id="tape-track"></div>
+    </div>
+    <div class="tape-anchor-right">
+      <span>MON 07:00 CET</span>
+      <button class="tape-toggle" id="tape-toggle" title="Pause / Resume live tape">❚❚</button>
+    </div>
   </div>
 
   <!-- MAIN -->
@@ -1013,8 +1094,33 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     return list;
   }
 
+  function renderTape() {
+    const top = [...SIGNALS].sort((a, b) => (isOpen(b) - isOpen(a)) || (b.score - a.score)).slice(0, 12);
+    const items = top.map((s) => {
+      const label = s.title.length > 52 ? s.title.slice(0, 52) + "…" : s.title;
+      return `<button class="tape-item" data-tape-id="${esc(s.id)}"><span class="tape-src">${esc(s.source)}·${esc(s.country)}</span><span class="tape-score">${s.score}%</span><span>${esc(label)}</span></button><span class="tape-sep">·</span>`;
+    }).join("");
+    const track = document.getElementById("tape-track");
+    track.innerHTML = items + items;
+    track.querySelectorAll("[data-tape-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedId = btn.dataset.tapeId;
+        switchView("desk");
+      });
+    });
+    const toggle = document.getElementById("tape-toggle");
+    if (toggle && !toggle.dataset.bound) {
+      toggle.dataset.bound = "1";
+      toggle.addEventListener("click", () => {
+        const paused = track.classList.toggle("paused");
+        toggle.textContent = paused ? "▶" : "❚❚";
+        toggle.title = paused ? "Resume live tape" : "Pause live tape";
+      });
+    }
+  }
+
   function renderBriefing() {
-    document.getElementById("sb-sync").textContent = (STATS.generated_at_utc || "").replace("T", " ").slice(0, 16) + " UTC";
+    document.getElementById("sb-sync").textContent = (STATS.reference_date || (STATS.generated_at_utc || "").slice(0, 10));
     const openList = SIGNALS.filter(isOpen);
     const closing14 = openList.filter((s) => daysTo(s.deadline) <= 14).length;
     const highFit = SIGNALS.filter((s) => s.score >= 70).length;
@@ -1511,6 +1617,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
   saveStore();
   initDeskControls();
+  renderTape();
   renderBriefing();
   renderGeo();
   renderSources();
