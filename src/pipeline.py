@@ -67,8 +67,16 @@ CPV_LABEL_MAP: dict[str, str] = {
     "0931": "Electricity",
     "0933": "Solar Energy",
     "3112": "Generators & Transformers",
+    "3115": "Power & UPS Systems",
     "3168": "Electrical Supplies",
+    "3360": "Pharmaceutical Products",
+    "4523": "Pipeline & Grid Infra",
+    "6510": "Water Distribution",
     "7131": "Energy & Environment Eng.",
+    "7311": "Research Laboratory Services",
+    "7710": "Agricultural Services",
+    "8510": "Health Services",
+    "9050": "Environmental & Waste Services",
 }
 
 
@@ -273,18 +281,14 @@ SECTOR_KEYWORDS: dict[str, list[str]] = {
         "alimentation",
         "pac ",
         "biodiversit",
-        "senat",
-        "assemblee",
-        "parlement",
-        "decret",
-        "loi ",
-        "reforme",
         "transition ecologique",
         "etude d'impact",
         "public policy",
         "mutuelle",
         "assurance maladie",
         "france 2030",
+        "mercosur",
+        "pesticid",
     ],
 }
 
@@ -386,6 +390,18 @@ NOISE_EXCLUSION_PATTERNS: tuple[str, ...] = (
     "stand du departement",
     "salon international",
     "evenementiel",
+    "fruits et legumes",
+    "pains et viennoiseries",
+    "denrees alimentaires",
+    "carrosserie",
+    "cartes d'approvisionnement",
+    "reamenagement des locaux",
+    "renovation et isolation",
+    "telephonie mobile",
+    "impression et",
+    "food to go",
+    "weight management",
+    "patient transport",
 )
 
 HORIZON_EXCLUSION_PATTERNS: tuple[str, ...] = (
@@ -499,7 +515,7 @@ ENTITY_PATTERNS: list[tuple[str, str]] = [
     (r"entity list", "Entity List"),
     (r"critical raw|critical minerals", "Critical Raw Materials"),
     (r"\bcbam\b|\bcsrd\b", "CBAM / CSRD"),
-    (r"agricult|\bcap\b|\bpac\b", "CAP / Agriculture"),
+    (r"common agricultural policy|politique agricole commune|chambre.*agriculture|mercosur|souverainete alimentaire|transition agricole", "CAP / Agriculture"),
     (r"\bairbus\b", "Airbus"),
     (r"\bthales\b", "Thales"),
     (r"\bnexter\b|\bknds\b", "KNDS / Nexter"),
@@ -624,7 +640,7 @@ def _format_value(amount: float | None, currency: str) -> str:
 
 def _classify_sector(title: str, summary: str, hint: str) -> str:
     clean_summary = re.sub(
-        r"(primary record via dila boamp opendata\.?|official eu public procurement notice via ted v3 api\.?|official ec funding & tenders portal \(sedia api\)\.?)",
+        r"(primary record via dila boamp opendata\.?|official eu public procurement notice via ted v3 api\.?|official ec funding & tenders portal \(sedia api\)\.?|official french senate atom feed\.?|official [a-z0-9. -]+ feed\.?)",
         "",
         summary,
         flags=re.IGNORECASE,
@@ -964,9 +980,14 @@ def run_pipeline() -> None:
         if notice_kind in ("TENDER", "AWARD") and val_eur is not None and val_eur < 100_000:
             dropped_dupes += 1
             continue
-        val_display = _format_value(val_amount, val_cur)
         buyer_clean = " ".join(str(raw.get("buyer") or "").split())
         is_sovereign = _is_sovereign_buyer(buyer_clean)
+        # Guard against corrupted single-hospital/local >€1B amount typos (e.g. TED €4.01B hospital supply)
+        if notice_kind in ("TENDER", "AWARD") and val_eur is not None and val_eur > 1_000_000_000 and not is_sovereign:
+            val_amount = None
+            val_eur = None
+            val_cur = ""
+        val_display = _format_value(val_amount, val_cur)
         cpv_code = str(raw.get("cpv_code") or "").strip()
         cpv_label = _resolve_cpv_label(cpv_code)
         pub_dt = _parse_date(str(raw.get("published_date") or ""))
@@ -1009,6 +1030,26 @@ def run_pipeline() -> None:
                 "extra": raw.get("extra") or {},
             }
         )
+
+    # Cross-source exact title deduplication within same notice_kind (keep richest record)
+    dedup_cross: dict[str, dict[str, Any]] = {}
+    passthrough: list[dict[str, Any]] = []
+    for rec in normalized:
+        fp = _fingerprint(rec["title"])
+        if len(fp) < 28:
+            passthrough.append(rec)
+            continue
+        k = f"{rec['notice_kind']}|{fp}"
+        prev = dedup_cross.get(k)
+        if prev is None:
+            dedup_cross[k] = rec
+            continue
+        prev_rank = (1 if prev.get("value_eur") else 0, 1 if prev.get("is_sovereign_buyer") else 0, prev.get("score", 0))
+        cur_rank = (1 if rec.get("value_eur") else 0, 1 if rec.get("is_sovereign_buyer") else 0, rec.get("score", 0))
+        if cur_rank > prev_rank:
+            dedup_cross[k] = rec
+        dropped_dupes += 1
+    normalized = passthrough + list(dedup_cross.values())
 
     batch_signals = _select_balanced(
         normalized,
@@ -1130,7 +1171,7 @@ def run_pipeline() -> None:
     p1_count = sum(1 for x in final_signals if _priority_tier(x, today) == "P1")
     awards_count = sum(1 for x in final_signals if x["notice_kind"] == "AWARD")
     funding_count = sum(1 for x in final_signals if x["notice_kind"] == "FUNDING")
-    regulatory_count = sum(1 for x in final_signals if x["notice_kind"] in ("EXPORT_CONTROL", "REGULATORY"))
+    regulatory_count = sum(1 for x in final_signals if x["notice_kind"] in ("EXPORT_CONTROL", "REGULATORY", "INSTITUTIONAL"))
     eur_values = [x["value_eur"] for x in final_signals if x["value_eur"] is not None]
     disclosed_eur_total = round(sum(eur_values), 2)
 

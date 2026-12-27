@@ -16,6 +16,7 @@ Zero fabricated records. Every record retains its canonical primary-source URL.
 from __future__ import annotations
 
 import datetime as dt
+import html
 import json
 import re
 import time
@@ -99,8 +100,9 @@ BOAMP_BUCKETS: list[dict[str, Any]] = [
         "sector": "Health, Agri & Public Affairs",
         "objet_where": (
             '(search(objet, "sante numerique") OR search(objet, "hopital numerique") '
-            'OR search(objet, "agriculture") OR search(objet, "traitement de l\'eau") '
-            'OR search(objet, "biodiversite") OR search(objet, "france 2030") '
+            'OR search(objet, "transition agricole") OR search(objet, "souverainete alimentaire") '
+            'OR search(objet, "biotechnologie") OR search(objet, "e-sante") '
+            'OR search(objet, "donnees de sante") OR search(objet, "france 2030") '
             'OR search(objet, "etude d\'impact") OR search(objet, "transition ecologique"))'
         ),
         "limit": 30,
@@ -579,12 +581,21 @@ def collect_ted(session: requests.Session) -> tuple[list[dict[str, Any]], dict[s
             "page": 1,
         }
         try:
+            time.sleep(0.35)
             resp = session.post(
                 TED_ENDPOINT,
                 json=payload,
                 headers={"Content-Type": "application/json", "Accept": "application/json"},
                 timeout=REQUEST_TIMEOUT,
             )
+            if resp.status_code == 429:
+                time.sleep(1.5)
+                resp = session.post(
+                    TED_ENDPOINT,
+                    json=payload,
+                    headers={"Content-Type": "application/json", "Accept": "application/json"},
+                    timeout=REQUEST_TIMEOUT,
+                )
             resp.raise_for_status()
             data = resp.json()
             for item in data.get("notices", []):
@@ -676,12 +687,21 @@ def collect_ted_awards(session: requests.Session) -> tuple[list[dict[str, Any]],
             "page": 1,
         }
         try:
+            time.sleep(0.35)
             resp = session.post(
                 TED_ENDPOINT,
                 json=payload,
                 headers={"Content-Type": "application/json", "Accept": "application/json"},
                 timeout=REQUEST_TIMEOUT,
             )
+            if resp.status_code == 429:
+                time.sleep(1.5)
+                resp = session.post(
+                    TED_ENDPOINT,
+                    json=payload,
+                    headers={"Content-Type": "application/json", "Accept": "application/json"},
+                    timeout=REQUEST_TIMEOUT,
+                )
             resp.raise_for_status()
             data = resp.json()
             for item in data.get("notices", []):
@@ -916,6 +936,7 @@ def collect_eurlex(session: requests.Session) -> tuple[list[dict[str, Any]], dic
     errors: list[str] = []
 
     since_iso = (dt.date.today() - dt.timedelta(days=120)).isoformat()
+    today_iso = dt.date.today().isoformat()
     sparql = f"""PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
 SELECT DISTINCT ?celex ?date ?title WHERE {{
   ?work cdm:resource_legal_id_celex ?celex .
@@ -927,7 +948,7 @@ SELECT DISTINCT ?celex ?date ?title WHERE {{
   FILTER(REGEX(STR(?title), "artificial intelligence|dual-use|semiconductor|defence|cybersecurity|critical raw|chips|space|energy|nuclear|trade|tariff|sanction|health|medicine|agriculture|sustainability|cloud|financial|competition", "i"))
 }}
 ORDER BY DESC(?date)
-LIMIT 25"""
+LIMIT 60"""
 
     for attempt in range(2):
         try:
@@ -945,6 +966,13 @@ LIMIT 25"""
                 title = " ".join(str(row.get("title", {}).get("value") or "").split())
                 if not celex or not title:
                     continue
+                # Filter consolidated future-dated texts, future dates, and noisy agency budgets in Python
+                if celex.startswith("0") or (pub_date and pub_date > today_iso):
+                    continue
+                if re.search(r"statement of revenue and expenditure|order of the general court", title, re.IGNORECASE):
+                    continue
+                if len(records) >= 20:
+                    break
                 canonical_url = f"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:{celex}"
                 records.append(
                     {
@@ -975,6 +1003,8 @@ LIMIT 25"""
                 EURLEX_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
                 EURLEX_CACHE_PATH.write_text(json.dumps(records, ensure_ascii=False, indent=2), encoding="utf-8")
                 break
+            if attempt == 0:
+                time.sleep(0.5)
         except Exception as exc:
             if attempt == 1:
                 errors.append(str(exc))
@@ -1081,6 +1111,8 @@ def collect_datagouv(session: requests.Session) -> tuple[list[dict[str, Any]], d
                 org = item.get("organization") or {}
                 buyer = str(org.get("name") or "French Public Open Data").strip()
                 last_mod = _clean_date(item.get("last_modified") or item.get("created_at"))
+                if last_mod and last_mod < "2023-01-01":
+                    continue
                 desc_raw = str(item.get("description") or "").replace("\r", " ").replace("\n", " ")
                 desc_clean = " ".join(desc_raw.split())
                 if len(desc_clean) > 220:
@@ -1131,10 +1163,15 @@ def collect_uk_fts(session: requests.Session) -> tuple[list[dict[str, Any]], dic
         "ministry of defence", "dstl", "defence", "defense", "military", "cyber",
         "radar", "drone", "uav", "satellite", "space", "semiconductor", "quantum",
         "artificial intelligence", "nuclear", "c-uas", "electronic warfare", "sovereign",
-        "energy", "health", "nhs", "data", "cloud", "digital", "gambling",
-        "trade", "transport", "water",
+        "digital health", "nhs digital", "genomic", "pharma", "cloud", "data platform",
+        "energy security", "smart grid", "gambling",
     )
-    excl_kws = ("furniture", "tent", "boiler", "plant room", "catering", "cleaning", "asbestos", "roofing", "plumbing", "painting")
+    excl_kws = (
+        "furniture", "tent", "boiler", "plant room", "catering", "cleaning", "asbestos",
+        "roofing", "plumbing", "painting", "food to go", "weight management",
+        "patient transport", "neighborhood service", "dispensing service",
+        "teledermatology", "decontamination", "mental health", "wellbeing",
+    )
     url: str | None = f"{UK_FTS_ENDPOINT}?limit=100&stages=tender"
 
     try:
@@ -1164,17 +1201,15 @@ def collect_uk_fts(session: requests.Session) -> tuple[list[dict[str, Any]], dic
                 cpv = str((tnd.get("classification") or {}).get("id") or "").strip()
                 notice_url = f"https://www.find-tender.service.gov.uk/Notice/{rel_id}" if rel_id else "https://www.find-tender.service.gov.uk/"
 
-                sector = "Defense & Space"
-                if any(k in blob for k in ("cyber", "artificial intelligence", "data", "cloud", "digital", "gambling")):
+                sector = "Energy, Nuclear & Industry"
+                if any(k in blob for k in ("defence", "defense", "military", "mod", "dstl", "radar", "drone", "uav", "satellite", "space", "c-uas")):
+                    sector = "Defense & Space"
+                elif any(k in blob for k in ("cyber", "artificial intelligence", "cloud", "data platform", "digital", "gambling")):
                     sector = "AI, Cyber & Digital Policy"
                 elif any(k in blob for k in ("semiconductor", "quantum")):
                     sector = "Semiconductors & Critical Tech"
-                elif any(k in blob for k in ("nuclear", "energy", "water")):
-                    sector = "Energy, Nuclear & Industry"
-                elif any(k in blob for k in ("health", "nhs")):
+                elif any(k in blob for k in ("digital health", "nhs digital", "genomic", "pharma")):
                     sector = "Health, Agri & Public Affairs"
-                elif "trade" in blob:
-                    sector = "Trade, Sanctions & Geopolitics"
 
                 records.append(
                     {
@@ -1463,9 +1498,9 @@ def collect_cert_fr(session: requests.Session) -> tuple[list[dict[str, Any]], di
         parsed = []
         for it in root.findall(".//item"):
             pub_raw = it.findtext("pubDate") or ""
-            title = " ".join((it.findtext("title") or "").split())
+            title = " ".join(html.unescape(it.findtext("title") or "").split())
             link = (it.findtext("link") or "").strip()
-            desc = " ".join((it.findtext("description") or "").split())
+            desc = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", it.findtext("description") or "")).split())
             if not title or not link:
                 continue
             try:
@@ -1542,10 +1577,10 @@ def _parse_rss_feed(
         root = ET.fromstring(resp.content)
         parsed = []
         for it in root.findall(".//item"):
-            title = " ".join((it.findtext("title") or "").split())
+            title = " ".join(re.sub(r"<[^>]+>", " ", html.unescape(html.unescape(it.findtext("title") or ""))).split())
             link = (it.findtext("link") or "").strip()
             pub_raw = it.findtext("pubDate") or it.findtext("{http://purl.org/dc/elements/1.1/}date") or ""
-            desc = " ".join(re.sub(r"<[^>]+>", " ", (it.findtext("description") or "")).split())
+            desc = " ".join(re.sub(r"<[^>]+>", " ", html.unescape(html.unescape(it.findtext("description") or ""))).split())
             if not title or not link:
                 continue
             if upgrade_https and link.startswith("http://"):
@@ -1711,39 +1746,61 @@ def collect_cisa_kev(session: requests.Session) -> tuple[list[dict[str, Any]], d
 
 
 def collect_gov_uk(session: requests.Session) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """GOV.UK Search API — UK AI/cyber/Ofcom, sanctions/trade, defence/nuclear, digital/gambling policy."""
+    """GOV.UK Search API — filtered to strategic UK regulators & ministries (>= 2025)."""
     t0 = time.perf_counter()
     records: list[dict[str, Any]] = []
     errors: list[str] = []
     seen_links: set[str] = set()
     queries = [
-        ("artificial intelligence OR cyber OR ofcom", "AI, Cyber & Digital Policy"),
-        ("sanctions OR export control OR trade tariff", "Trade, Sanctions & Geopolitics"),
-        ("defence OR nuclear OR energy security", "Energy, Nuclear & Industry"),
-        ("gambling regulation OR digital policy", "AI, Cyber & Digital Policy"),
+        (
+            "artificial intelligence OR cyber security OR digital standards",
+            ["department-for-science-innovation-and-technology", "ofcom", "department-for-culture-media-and-sport"],
+            "AI, Cyber & Digital Policy",
+        ),
+        (
+            "sanctions OR export control OR trade strategy OR tariff",
+            ["foreign-commonwealth-development-office", "department-for-business-and-trade", "hm-treasury"],
+            "Trade, Sanctions & Geopolitics",
+        ),
+        (
+            "defence OR nuclear OR energy security",
+            ["ministry-of-defence", "department-for-energy-security-and-net-zero"],
+            "Energy, Nuclear & Industry",
+        ),
     ]
-    noise_paths = ("/foreign-travel-advice/", "small-boats", "channel-in-small-boats", "passport")
-    for q, sector_hint in queries:
+    title_terms = (
+        "ai", "artificial intelligence", "cyber", "digital", "semiconductor", "quantum",
+        "sanction", "export", "trade", "tariff", "budget", "defence", "defense",
+        "nuclear", "energy", "grid", "ofcom", "gambling", "space", "security",
+    )
+    for q, orgs, sector_hint in queries:
         try:
             resp = session.get(
                 GOV_UK_SEARCH_ENDPOINT,
-                params={"q": q, "count": 6, "order": "-public_timestamp"},
+                params={
+                    "q": q,
+                    "filter_organisations": orgs,
+                    "filter_content_store_document_type": ["news_story", "press_release", "consultation", "policy_paper"],
+                    "count": 8,
+                },
                 timeout=REQUEST_TIMEOUT,
             )
             resp.raise_for_status()
             for item in resp.json().get("results", []):
                 link = str(item.get("link") or "").strip()
-                title = " ".join(str(item.get("title") or "").split())
+                title = " ".join(html.unescape(str(item.get("title") or "")).split())
+                pub_date = _clean_date(item.get("public_timestamp"))
                 if not link or not title or link in seen_links:
                     continue
-                if any(np in link.lower() for np in noise_paths):
+                if pub_date and pub_date < "2025-01-01":
+                    continue
+                if not any(tt in title.lower() for tt in title_terms):
                     continue
                 seen_links.add(link)
                 full_url = f"https://www.gov.uk{link}" if link.startswith("/") else link
-                pub_date = _clean_date(item.get("public_timestamp"))
-                orgs = item.get("organisations") or []
-                buyer = str(orgs[0].get("title") if orgs and isinstance(orgs[0], dict) else "UK Government").strip()
-                desc = " ".join(str(item.get("description") or "").split())
+                org_list = item.get("organisations") or []
+                buyer = str(org_list[0].get("title") if org_list and isinstance(org_list[0], dict) else "UK Government").strip()
+                desc = " ".join(html.unescape(str(item.get("description") or "")).split())
                 if len(desc) > 210:
                     desc = desc[:207].rstrip() + "..."
                 slug = re.sub(r"[^A-Za-z0-9]+", "-", link.strip("/").split("/")[-1])[:18].strip("-")
@@ -1815,15 +1872,23 @@ def collect_senat_fr(session: requests.Session) -> tuple[list[dict[str, Any]], d
         resp.raise_for_status()
         root = ET.fromstring(resp.content)
         entries = root.findall("a:entry", ns)
-        for idx, entry in enumerate(entries[:15], start=1):
-            title = " ".join((entry.findtext("a:title", default="", namespaces=ns) or "").split())
+        local_excl = (
+            "indemnites des maires", "indemnités des maires", "débroussaillement",
+            "grand gibier", "dépôts illégaux", "boisement", "communes de moins de cent",
+        )
+        for idx, entry in enumerate(entries[:25], start=1):
+            title = " ".join(html.unescape(entry.findtext("a:title", default="", namespaces=ns) or "").split())
             link_el = entry.find("a:link", ns)
             link = (link_el.attrib.get("href", "") if link_el is not None else "").strip()
             updated = entry.findtext("a:updated", default="", namespaces=ns) or entry.findtext("a:published", default="", namespaces=ns) or ""
             summary_raw = entry.findtext("a:summary", default="", namespaces=ns) or entry.findtext("a:content", default="", namespaces=ns) or ""
-            desc = " ".join(re.sub(r"<[^>]+>", " ", summary_raw).split())
+            desc = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", summary_raw)).split())
             if not title or not link:
                 continue
+            if any(ex in title.lower() for ex in local_excl):
+                continue
+            if len(records) >= 15:
+                break
             if len(desc) > 210:
                 desc = desc[:207].rstrip() + "..."
             slug = re.sub(r"[^A-Za-z0-9]+", "-", link.rstrip("/").split("/")[-1])[:18].strip("-")
@@ -1892,7 +1957,7 @@ def collect_cnil_fr(session: requests.Session) -> tuple[list[dict[str, Any]], di
 
 
 def collect_ema_eu(session: requests.Session) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    return _parse_rss_feed(
+    recs, health = _parse_rss_feed(
         session,
         EMA_RSS_ENDPOINT,
         "EMA_EU",
@@ -1901,11 +1966,15 @@ def collect_ema_eu(session: requests.Session) -> tuple[list[dict[str, Any]], dic
         "European Medicines Agency (EMA)",
         "EUR",
         "Health, Agri & Public Affairs",
-        limit=12,
+        limit=16,
         id_prefix="EMA",
         proc_label="EU Health / Pharma Release",
         contract_type="Regulatory News",
     )
+    skip = ("business hours", "holiday period", "end-of-year message")
+    recs = [r for r in recs if not any(k in r["title"].lower() for k in skip)][:12]
+    health["raw_count"] = len(recs)
+    return recs, health
 
 
 def collect_iaea_nuc(session: requests.Session) -> tuple[list[dict[str, Any]], dict[str, Any]]:

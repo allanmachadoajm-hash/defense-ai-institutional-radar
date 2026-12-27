@@ -25,7 +25,7 @@
     ],
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/388734568",
     "match_method": "NAME_STRICT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "enriched_at_utc": "2026-12-27T16:28:09+00:00",
     "status": "MATCHED"
   },
   {
@@ -54,7 +54,7 @@
     ],
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/338112733",
     "match_method": "SIRET_EXACT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "enriched_at_utc": "2026-12-27T16:28:09+00:00",
     "status": "MATCHED"
   },
   {
@@ -83,7 +83,7 @@
     ],
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/308250570",
     "match_method": "NAME_STRICT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "enriched_at_utc": "2026-12-27T16:28:09+00:00",
     "status": "MATCHED"
   },
   {
@@ -112,7 +112,7 @@
     ],
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/323159715",
     "match_method": "NAME_STRICT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "enriched_at_utc": "2026-12-27T16:28:09+00:00",
     "status": "MATCHED"
   },
   {
@@ -141,7 +141,7 @@
     ],
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/440734887",
     "match_method": "NAME_STRICT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "enriched_at_utc": "2026-12-27T16:28:09+00:00",
     "status": "MATCHED"
   },
   {
@@ -170,7 +170,7 @@
     ],
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/537934630",
     "match_method": "SIRET_EXACT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "enriched_at_utc": "2026-12-27T16:28:09+00:00",
     "status": "MATCHED"
   },
   {
@@ -199,7 +199,7 @@
     ],
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/808488050",
     "match_method": "NAME_STRICT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "enriched_at_utc": "2026-12-27T16:28:09+00:00",
     "status": "MATCHED"
   },
   {
@@ -228,36 +228,7 @@
     ],
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/480937366",
     "match_method": "NAME_STRICT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
-    "status": "MATCHED"
-  },
-  {
-    "org_key": "BIOTOPE",
-    "raw_name": "BIOTOPE",
-    "siren": "390613610",
-    "siret": "39061361000117",
-    "legal_name": "BIOTOPE (BIOTOPE SAS)",
-    "naf_code": "71.12B",
-    "hq_city": "MEZE",
-    "hq_dept": "34",
-    "headcount_band": "250–499",
-    "founded_date": "1993-03-18",
-    "latest_fin_year": "2025",
-    "revenue_eur": 50456019.0,
-    "net_income_eur": 6585805.0,
-    "executives": [
-      {
-        "name": "FREDERIC MELKI",
-        "role": "Président de SAS"
-      },
-      {
-        "name": "ANNE-LISE MELKI (UGHETTO)",
-        "role": "Directeur Général"
-      }
-    ],
-    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/390613610",
-    "match_method": "NAME_STRICT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "enriched_at_utc": "2026-12-27T16:28:09+00:00",
     "status": "MATCHED"
   },
   {
@@ -286,7 +257,7 @@
     ],
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/632044145",
     "match_method": "SIRET_EXACT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "enriched_at_utc": "2026-12-27T16:28:09+00:00",
     "status": "MATCHED"
   },
   {
@@ -315,7 +286,7 @@
     ],
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/429356884",
     "match_method": "NAME_STRICT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "enriched_at_utc": "2026-12-27T16:28:09+00:00",
     "status": "MATCHED"
   },
   {
@@ -340,7 +311,7 @@
     ],
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/391116191",
     "match_method": "NAME_STRICT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "enriched_at_utc": "2026-12-27T16:28:09+00:00",
     "status": "MATCHED"
   },
   {
@@ -365,7 +336,7 @@
     ],
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/521436949",
     "match_method": "NAME_STRICT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "enriched_at_utc": "2026-12-27T16:28:09+00:00",
     "status": "MATCHED"
   },
   {
@@ -394,7 +365,7 @@
     ],
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/821999489",
     "match_method": "SIRET_EXACT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "enriched_at_utc": "2026-12-27T16:28:09+00:00",
     "status": "MATCHED"
   },
   {
@@ -419,7 +390,7 @@
     ],
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/484766308",
     "match_method": "SIRET_EXACT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "enriched_at_utc": "2026-12-27T16:28:09+00:00",
     "status": "MATCHED"
   },
   {
@@ -448,7 +419,7 @@
     ],
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/342726163",
     "match_method": "NAME_STRICT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "enriched_at_utc": "2026-12-27T16:28:09+00:00",
     "status": "MATCHED"
   },
   {
@@ -473,36 +444,27 @@
     ],
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/480429323",
     "match_method": "NAME_STRICT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "enriched_at_utc": "2026-12-27T16:28:09+00:00",
     "status": "MATCHED"
   },
   {
-    "org_key": "BIP GO",
-    "raw_name": "BIP & GO",
-    "siren": "750535288",
-    "siret": "75053528800013",
-    "legal_name": "BIP & GO",
-    "naf_code": "52.21Z",
-    "hq_city": "ISSY-LES-MOULINEAUX",
-    "hq_dept": "92",
-    "headcount_band": "50–99",
-    "founded_date": "2012-03-22",
-    "latest_fin_year": "2025",
-    "revenue_eur": 37282.0,
-    "net_income_eur": 7245.0,
-    "executives": [
-      {
-        "name": "SANEF",
-        "role": "Président de SAS"
-      },
-      {
-        "name": "KPMG S.A",
-        "role": "Commissaire aux comptes titulaire"
-      }
-    ],
-    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/750535288",
+    "org_key": "ACCORD",
+    "raw_name": "ACCORD",
+    "siren": "328906011",
+    "siret": "32890601100049",
+    "legal_name": "ACCORD (ACCORD)",
+    "naf_code": "88.99B",
+    "hq_city": "LODEVE",
+    "hq_dept": "34",
+    "headcount_band": "1–2",
+    "founded_date": "1984-01-01",
+    "latest_fin_year": "",
+    "revenue_eur": null,
+    "net_income_eur": null,
+    "executives": [],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/328906011",
     "match_method": "NAME_STRICT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "enriched_at_utc": "2026-12-27T16:28:09+00:00",
     "status": "MATCHED"
   },
   {
@@ -527,7 +489,7 @@
     ],
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/501097216",
     "match_method": "NAME_STRICT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "enriched_at_utc": "2026-12-27T16:28:09+00:00",
     "status": "MATCHED"
   },
   {
@@ -556,7 +518,7 @@
     ],
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/993905934",
     "match_method": "NAME_STRICT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "enriched_at_utc": "2026-12-27T16:28:09+00:00",
     "status": "MATCHED"
   },
   {
@@ -581,7 +543,7 @@
     ],
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/435021951",
     "match_method": "SIRET_EXACT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "enriched_at_utc": "2026-12-27T16:28:09+00:00",
     "status": "MATCHED"
   },
   {
@@ -610,32 +572,7 @@
     ],
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/813749926",
     "match_method": "NAME_STRICT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
-    "status": "MATCHED"
-  },
-  {
-    "org_key": "BREMAUD GAETAN",
-    "raw_name": "BREMAUD GAETAN",
-    "siren": "878514264",
-    "siret": "87851426400018",
-    "legal_name": "BREMAUD GAETAN",
-    "naf_code": "10.71C",
-    "hq_city": "SAINTES",
-    "hq_dept": "17",
-    "headcount_band": "20–49",
-    "founded_date": "2019-10-24",
-    "latest_fin_year": "2024",
-    "revenue_eur": null,
-    "net_income_eur": null,
-    "executives": [
-      {
-        "name": "GAETAN BREMAUD",
-        "role": "Gérant"
-      }
-    ],
-    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/878514264",
-    "match_method": "NAME_STRICT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "enriched_at_utc": "2026-12-27T16:28:09+00:00",
     "status": "MATCHED"
   },
   {
@@ -664,7 +601,7 @@
     ],
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/500477682",
     "match_method": "NAME_STRICT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "enriched_at_utc": "2026-12-27T16:28:09+00:00",
     "status": "MATCHED"
   },
   {
@@ -693,7 +630,7 @@
     ],
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/432562395",
     "match_method": "SIRET_EXACT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "enriched_at_utc": "2026-12-27T16:28:09+00:00",
     "status": "MATCHED"
   },
   {
@@ -722,7 +659,7 @@
     ],
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/927220343",
     "match_method": "NAME_STRICT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "enriched_at_utc": "2026-12-27T16:28:09+00:00",
     "status": "MATCHED"
   },
   {
@@ -751,7 +688,7 @@
     ],
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/381976448",
     "match_method": "SIRET_EXACT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "enriched_at_utc": "2026-12-27T16:28:09+00:00",
     "status": "MATCHED"
   },
   {
@@ -776,7 +713,7 @@
     ],
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/880859988",
     "match_method": "NAME_STRICT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "enriched_at_utc": "2026-12-27T16:28:09+00:00",
     "status": "MATCHED"
   },
   {
@@ -805,7 +742,7 @@
     ],
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/497832667",
     "match_method": "NAME_STRICT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "enriched_at_utc": "2026-12-27T16:28:09+00:00",
     "status": "MATCHED"
   },
   {
@@ -825,7 +762,7 @@
     "executives": [],
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/130004278",
     "match_method": "SIRET_EXACT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "enriched_at_utc": "2026-12-27T16:28:09+00:00",
     "status": "MATCHED"
   },
   {
@@ -850,7 +787,7 @@
     ],
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/414450288",
     "match_method": "NAME_STRICT",
-    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "enriched_at_utc": "2026-12-27T16:28:09+00:00",
     "status": "MATCHED"
   }
 ]

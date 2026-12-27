@@ -468,9 +468,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <!-- FLOATING MULTI-SELECT BAR -->
 <div class="sel-bar" id="sel-bar">
   <span class="num" id="sel-bar-cnt" style="color:var(--accent-hi);font-weight:700;">0</span>
-  <span id="sel-bar-lbl">selected</span>
-  <button class="btn btn-primary btn-sm" id="sel-build-memo">Build Intelligence Memo</button>
-  <button class="btn btn-subtle btn-sm" id="sel-clear">Clear</button>
+  <span id="sel-bar-lbl" data-i18n="sel_selected">selected</span>
+  <button class="btn btn-primary btn-sm" id="sel-build-memo" data-i18n="sel_build_memo">Build Intelligence Memo</button>
+  <button class="btn btn-subtle btn-sm" id="sel-clear" data-i18n="btn_clear">Clear</button>
 </div>
 
 <!-- SHORTLIST DRAWER -->
@@ -632,6 +632,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       gr_title: "Cross-Sector Relationship Graph", gr_desc: "Click any node to isolate linked issuers, regulatory regimes, and verticals across the 25-API anthology.",
       mx_title: "2027 Cross-Sector Compliance & Export Matrix", mx_desc: "6 verticals × 6 regulatory & procurement regimes. Click any cell to inspect live evidence.",
       db_title: "Database Explorer & ETL Audit", db_desc: "Cumulative SQLite repository backing the live monitor — paginated corpus, DINUM corporate directory & ETL run log.",
+      ins_by_vert: "By Vertical", ins_by_jur: "By Jurisdiction", ins_top_win: "Top Disclosed Winners", ins_horizon: "Submission Horizon",
+      dn_title: "DINUM Corporate Registry", dn_rev: "Revenue (CA", dn_ni: "Net Income", dn_hc: "Headcount (INSEE)", dn_founded: "Founded", dn_exec: "Key Executives",
+      f_opens: "Opens", sel_selected: "selected", sel_build_memo: "Build Intelligence Memo",
+      db_kpi_tot: "Total DB Signals", db_kpi_new: "New (≤72h)", db_kpi_open: "Open Tenders/Grants", db_kpi_orgs: "DINUM Orgs", db_kpi_apis: "Live APIs OK", db_kpi_runs: "ETL Runs",
+      db_exp_csv: "Export Full DB (.csv)", db_exp_json: "Export Full DB (.json)",
+      db_tab_sig: "Signals Database", db_tab_orgs: "Corporate Directory — DINUM", db_tab_etl: "ETL Run Audit Log",
+      gr_sel_node: "SELECTED NODE", ent_linked: "Linked Notices & Rules", mx_ev: "Evidence", src_col_feed: "Official Public Feed",
     },
     fr: {
       sb_feeds: "Flux en direct", sb_intel: "Modules d’analyse", sb_wl: "Watchlists sectorielles", sb_tools: "Outils analyste",
@@ -660,12 +667,25 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       gr_title: "Graphe relationnel multi-sectoriel", gr_desc: "Cliquez un nœud pour isoler les émetteurs, régimes réglementaires et verticales liés.",
       mx_title: "Matrice d’exposition Conformité & Export 2027", mx_desc: "6 verticales × 6 régimes réglementaires et marchés. Cliquez une cellule pour afficher les preuves live.",
       db_title: "Explorateur Base SQLite & Journal ETL", db_desc: "Dépôt cumulatif SQLite du monitor — corpus paginé, annuaire DINUM enrichi et historique d’exécution ETL.",
+      ins_by_vert: "Par verticale", ins_by_jur: "Par juridiction", ins_top_win: "Principaux lauréats", ins_horizon: "Horizon de dépôt",
+      dn_title: "Registre DINUM Entreprises", dn_rev: "Chiffre d’affaires (CA", dn_ni: "Résultat net", dn_hc: "Effectifs (INSEE)", dn_founded: "Création", dn_exec: "Dirigeants clés",
+      f_opens: "Ouverture", sel_selected: "sélectionné(s)", sel_build_memo: "Créer la note d’intel",
+      db_kpi_tot: "Signaux en base", db_kpi_new: "Nouveaux (≤72h)", db_kpi_open: "Appels ouverts", db_kpi_orgs: "Orgs DINUM", db_kpi_apis: "API actives", db_kpi_runs: "Exécutions ETL",
+      db_exp_csv: "Exporter la base (.csv)", db_exp_json: "Exporter la base (.json)",
+      db_tab_sig: "Base des signaux", db_tab_orgs: "Annuaire entreprises — DINUM", db_tab_etl: "Journal d’audit ETL",
+      gr_sel_node: "NŒUD SÉLECTIONNÉ", ent_linked: "Avis & textes liés", mx_ev: "Preuves", src_col_feed: "Flux public officiel",
     },
   };
   const t = (k) => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
   const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const daysTo = (d) => d ? Math.round((new Date(d + "T00:00:00Z") - new Date(REF_DATE + "T00:00:00Z")) / 86400000) : null;
   const isOpen = (s) => { const d = daysTo(s.deadline); return d !== null && d >= 0 && (s.notice_kind === "TENDER" || s.notice_kind === "FUNDING"); };
+  const isFreshNew = (s) => {
+    if (!s.is_new_72h) return false;
+    if (RUN_LOGS.length > 1) return true;
+    const d = daysTo(s.published_date);
+    return d !== null && d <= 0 && d >= -3;
+  };
   const fmtEur = (n) => { if (n == null || n <= 0) return "—"; if (n >= 1e9) return `€${(n / 1e9).toFixed(2)}B`; if (n >= 1e6) return `€${(n / 1e6).toFixed(1)}M`; return `€${Math.round(n / 1e3)}k`; };
   const fmtSignedEur = (n) => { if (n == null || n === 0) return "—"; const abs = Math.abs(n); const s = n < 0 ? "-" : ""; if (abs >= 1e9) return `${s}€${(abs / 1e9).toFixed(2)}B`; if (abs >= 1e6) return `${s}€${(abs / 1e6).toFixed(1)}M`; return `${s}€${Math.round(abs / 1e3)}k`; };
   const normKey = (str) => String(str || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
@@ -714,17 +734,17 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     const execs = (org.executives || []).map((e) => `${esc(e.name)}${e.role ? ` (${esc(e.role)})` : ""}`).join(" · ");
     return `<div class="dinum-card">
       <div class="dinum-hd">
-        <span class="dinum-title">DINUM Corporate Registry · ${esc(org.match_method || "VERIFIED")}</span>
+        <span class="dinum-title">${t("dn_title")} · ${esc(org.match_method || "VERIFIED")}</span>
         ${org.registry_url ? `<a class="btn btn-subtle btn-sm" href="${esc(org.registry_url)}" target="_blank" rel="noopener">SIREN ${esc(org.siren)} ↗</a>` : `<span class="num" style="font-size:10px;">${esc(org.siren)}</span>`}
       </div>
       <div style="font-size:12.5px;font-weight:650;color:var(--text-hi);margin-bottom:7px;">${esc(org.legal_name || org.raw_name)}</div>
       <div class="dinum-grid">
-        <div><div class="dinum-k">Revenue (CA${org.latest_fin_year ? ` ${esc(org.latest_fin_year)}` : ""})</div><div class="dinum-v num" style="color:${org.revenue_eur ? "#34D399" : "var(--muted)"};">${org.revenue_eur ? fmtEur(org.revenue_eur) : t("undisclosed")}</div></div>
-        <div><div class="dinum-k">Net Income</div><div class="dinum-v num" style="color:${org.net_income_eur != null ? (org.net_income_eur >= 0 ? "#34D399" : "#F87171") : "var(--muted)"};">${org.net_income_eur != null ? fmtSignedEur(org.net_income_eur) : t("undisclosed")}</div></div>
-        <div><div class="dinum-k">Headcount (INSEE)</div><div class="dinum-v">${esc(org.headcount_band || "—")}</div></div>
+        <div><div class="dinum-k">${t("dn_rev")}${org.latest_fin_year ? ` ${esc(org.latest_fin_year)}` : ""})</div><div class="dinum-v num" style="color:${org.revenue_eur ? "#34D399" : "var(--muted)"};">${org.revenue_eur ? fmtEur(org.revenue_eur) : t("undisclosed")}</div></div>
+        <div><div class="dinum-k">${t("dn_ni")}</div><div class="dinum-v num" style="color:${org.net_income_eur != null ? (org.net_income_eur >= 0 ? "#34D399" : "#F87171") : "var(--muted)"};">${org.net_income_eur != null ? fmtSignedEur(org.net_income_eur) : t("undisclosed")}</div></div>
+        <div><div class="dinum-k">${t("dn_hc")}</div><div class="dinum-v">${esc(org.headcount_band || "—")}</div></div>
         <div><div class="dinum-k">NAF / HQ</div><div class="dinum-v">${esc(org.naf_code || "—")}${org.hq_city ? ` · ${esc(org.hq_city)}` : ""}${org.hq_dept ? ` (${esc(org.hq_dept)})` : ""}</div></div>
-        ${org.founded_date ? `<div><div class="dinum-k">Founded</div><div class="dinum-v num">${esc(org.founded_date)}</div></div>` : ""}
-        ${execs ? `<div style="grid-column:1/-1;"><div class="dinum-k">Key Executives</div><div class="dinum-v" style="font-weight:500;font-size:10.8px;">${execs}</div></div>` : ""}
+        ${org.founded_date ? `<div><div class="dinum-k">${t("dn_founded")}</div><div class="dinum-v num">${esc(org.founded_date)}</div></div>` : ""}
+        ${execs ? `<div style="grid-column:1/-1;"><div class="dinum-k">${t("dn_exec")}</div><div class="dinum-v" style="font-weight:500;font-size:10.8px;">${execs}</div></div>` : ""}
       </div>
     </div>`;
   }
@@ -913,11 +933,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const ccCounts = Object.entries(base.reduce((a, s) => { a[s.country] = (a[s.country] || 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]).slice(0, 5);
         const cMax = ccCounts[0] ? ccCounts[0][1] : 1;
         const thirdCard = activeView === "awards"
-          ? `<div class="ins-card"><div class="ins-title">Top Disclosed Winners</div>${[...base].filter((s) => s.value_eur).sort((a, b) => b.value_eur - a.value_eur).slice(0, 5).map((s) => `<div class="bar-row" data-jump="${esc(s.id)}"><span class="bar-lbl">${esc(s.winner || s.buyer)}</span><span class="bar-val" style="color:#34D399;">${esc(s.value_display)}</span></div>`).join("")}</div>`
-          : `<div class="ins-card"><div class="ins-title">Submission Horizon</div>${[["≤ 14d", base.filter((s) => isOpen(s) && daysTo(s.deadline) <= 14).length, "alert"], ["15–30d", base.filter((s) => { const d = daysTo(s.deadline); return isOpen(s) && d > 14 && d <= 30; }).length, "warn"], ["31–60d", base.filter((s) => { const d = daysTo(s.deadline); return isOpen(s) && d > 30 && d <= 60; }).length, ""], ["60+ d", base.filter((s) => isOpen(s) && daysTo(s.deadline) > 60).length, "ok"]].map(([l, n, c]) => `<div class="bar-row"><span class="bar-lbl">${l}</span><span class="bar-val">${n}</span><div class="bar-track"><div class="bar-fill ${c}" style="width:${(n / Math.max(base.filter(isOpen).length, 1)) * 100}%"></div></div></div>`).join("")}</div>`;
+          ? `<div class="ins-card"><div class="ins-title">${t("ins_top_win")}</div>${[...base].filter((s) => s.value_eur).sort((a, b) => b.value_eur - a.value_eur).slice(0, 5).map((s) => `<div class="bar-row" data-jump="${esc(s.id)}"><span class="bar-lbl">${esc(s.winner || s.buyer)}</span><span class="bar-val" style="color:#34D399;">${esc(s.value_display)}</span></div>`).join("")}</div>`
+          : `<div class="ins-card"><div class="ins-title">${t("ins_horizon")}</div>${[["≤ 14d", base.filter((s) => isOpen(s) && daysTo(s.deadline) <= 14).length, "alert"], ["15–30d", base.filter((s) => { const d = daysTo(s.deadline); return isOpen(s) && d > 14 && d <= 30; }).length, "warn"], ["31–60d", base.filter((s) => { const d = daysTo(s.deadline); return isOpen(s) && d > 30 && d <= 60; }).length, ""], ["60+ d", base.filter((s) => isOpen(s) && daysTo(s.deadline) > 60).length, "ok"]].map(([l, n, c]) => `<div class="bar-row"><span class="bar-lbl">${l}</span><span class="bar-val">${n}</span><div class="bar-track"><div class="bar-fill ${c}" style="width:${(n / Math.max(base.filter(isOpen).length, 1)) * 100}%"></div></div></div>`).join("")}</div>`;
         insHtml = `<div class="insights-grid">
-          <div class="ins-card"><div class="ins-title">By Vertical</div>${secCounts.map(([k, n]) => `<div class="bar-row" data-isec="${esc(k)}"><span class="bar-lbl">${esc(k)}</span><span class="bar-val">${n}</span><div class="bar-track"><div class="bar-fill" style="width:${(n / sMax) * 100}%"></div></div></div>`).join("")}</div>
-          <div class="ins-card"><div class="ins-title">By Jurisdiction</div>${ccCounts.map(([k, n]) => `<div class="bar-row" data-icc="${esc(k)}"><span class="bar-lbl">${esc(k)}</span><span class="bar-val">${n}</span><div class="bar-track"><div class="bar-fill" style="width:${(n / cMax) * 100}%"></div></div></div>`).join("")}</div>
+          <div class="ins-card"><div class="ins-title">${t("ins_by_vert")}</div>${secCounts.map(([k, n]) => `<div class="bar-row" data-isec="${esc(k)}"><span class="bar-lbl">${esc(k)}</span><span class="bar-val">${n}</span><div class="bar-track"><div class="bar-fill" style="width:${(n / sMax) * 100}%"></div></div></div>`).join("")}</div>
+          <div class="ins-card"><div class="ins-title">${t("ins_by_jur")}</div>${ccCounts.map(([k, n]) => `<div class="bar-row" data-icc="${esc(k)}"><span class="bar-lbl">${esc(k)}</span><span class="bar-val">${n}</span><div class="bar-track"><div class="bar-fill" style="width:${(n / cMax) * 100}%"></div></div></div>`).join("")}</div>
           ${thirdCard}
         </div>`;
       }
@@ -1011,7 +1031,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <input type="checkbox" class="memo-chk" data-mchk="${esc(s.id)}" ${memoSel.has(s.id) ? "checked" : ""}>
         <button class="star-btn ${inSL(s.id) ? "on" : ""}" data-star="${esc(s.id)}">${inSL(s.id) ? "★" : "☆"}</button>
         <div style="min-width:0;">
-          <div class="sig-title">${s.is_new_72h ? `<span class="pill p-new" style="margin-right:5px;vertical-align:middle;">NEW</span>` : ""}${esc(s.title)}</div>
+          <div class="sig-title">${isFreshNew(s) ? `<span class="pill p-new" style="margin-right:5px;vertical-align:middle;">NEW</span>` : ""}${esc(s.title)}</div>
           <div class="sig-sub"><span>${esc(s.buyer)}</span><span>·</span><span class="num">${esc(s.country)}</span>${s.is_sovereign_buyer ? `<span class="pill p-sov">${t("sov_badge")}</span>` : ""}${hasOrg ? `<span class="pill p-grant">DINUM</span>` : ""}${(s.entities || []).slice(0, 2).map((e) => `<span class="pill p-ent">${esc(e)}</span>`).join("")}</div>
           ${s.winner ? `<div class="sig-winner">${t("winner_lbl")}: ${esc(s.winner)}</div>` : ""}
         </div>
@@ -1065,7 +1085,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     el.innerHTML = `
       <div class="dos-banner ${bCls}"><span style="display:inline-flex;align-items:center;"><button class="mob-back-btn" id="mob-dos-back">← Back</button>${bTxt}</span><span>${esc(s.id)}</span></div>
       <div class="dos-body">
-        <div style="display:flex;gap:5px;flex-wrap:wrap;"><span class="pill ${srcPillCls(s.source)}">${esc(s.source_label)}</span><span class="pill p-src">${esc(s.country)}</span>${s.is_new_72h ? `<span class="pill p-new">NEW ≤72h</span>` : ""}${s.is_sovereign_buyer ? `<span class="pill p-sov">${t("sov_badge")}</span>` : ""}${s.value_display ? `<span class="pill p-val">${esc(s.value_display)}</span>` : ""}</div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;"><span class="pill ${srcPillCls(s.source)}">${esc(s.source_label)}</span><span class="pill p-src">${esc(s.country)}</span>${isFreshNew(s) ? `<span class="pill p-new">NEW ≤72h</span>` : ""}${s.is_sovereign_buyer ? `<span class="pill p-sov">${t("sov_badge")}</span>` : ""}${s.value_display ? `<span class="pill p-val">${esc(s.value_display)}</span>` : ""}</div>
         <div class="dos-title">${esc(s.title)}</div>
         ${s.winner ? `<div class="winner-box"><div class="fact-k" style="color:#2DD4BF;">${t("winner_lbl")}</div><div style="font-size:13px;font-weight:650;color:var(--text-hi);">${esc(s.winner)}</div>${s.winner_siret ? `<div class="num" style="font-size:10px;color:var(--muted);margin-top:2px;">SIRET: ${esc(s.winner_siret)}</div>` : ""}</div>` : ""}
         ${renderDinumCard(org)}
@@ -1074,7 +1094,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           <div class="fact"><div class="fact-k">${t("f_sec")}</div><div class="fact-v">${esc(s.sector)}</div></div>
           <div class="fact"><div class="fact-k">${t("f_val")}</div><div class="fact-v num" style="color:${s.value_display ? "#34D399" : "var(--muted)"};">${esc(s.value_display || t("undisclosed"))}</div></div>
           <div class="fact"><div class="fact-k">${t("f_proc")}</div><div class="fact-v">${esc(s.procedure_type || s.contract_type || "—")}</div></div>
-          <div class="fact"><div class="fact-k">${t("f_pub")}</div><div class="fact-v num">${esc(s.published_date || "—")}</div></div>
+          <div class="fact"><div class="fact-k">${s.source === "EU_FUNDING" && s.published_date > REF_DATE ? t("f_opens") : t("f_pub")}</div><div class="fact-v num">${esc(s.published_date || "—")}</div></div>
           <div class="fact"><div class="fact-k">${t("f_dl")}</div><div class="fact-v num">${esc(s.deadline || t("no_deadline"))}</div></div>
           ${s.duration_display ? `<div class="fact"><div class="fact-k">${t("f_dur")}</div><div class="fact-v num">${esc(s.duration_display)}</div></div>` : ""}
           ${s.lead_time_days != null ? `<div class="fact"><div class="fact-k">${t("f_lead")}</div><div class="fact-v num">${s.lead_time_days} d</div></div>` : ""}
@@ -1137,7 +1157,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
               <div class="mk"><div class="mk-k">Awards</div><div class="mk-v">${cur.awards}</div></div>
               <div class="mk"><div class="mk-k">Disclosed</div><div class="mk-v" style="color:#34D399;">${fmtEur(cur.eur)}</div></div>
             </div>
-            <div class="dos-sec-k" style="margin-top:10px;">Linked Notices &amp; Rules</div>
+            <div class="dos-sec-k" style="margin-top:10px;">${t("ent_linked")}</div>
             ${cur.items.slice(0, 20).map((s) => `<div style="padding:8px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:10px;align-items:start;">
               <div style="min-width:0;"><div style="font-size:12px;font-weight:550;color:var(--text-hi);cursor:pointer;" data-ejump="${esc(s.id)}">${esc(s.title)}</div><div style="font-size:10.5px;color:var(--muted);margin-top:2px;">${esc(s.source_label)} · ${esc(s.published_date || s.deadline || "")}${s.winner ? ` · <span style="color:#2DD4BF;">${esc(s.winner)}</span>` : ""}</div></div>
               <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">${s.value_display ? `<span class="pill p-val">${esc(s.value_display)}</span>` : ""}<a class="btn btn-subtle btn-sm" href="${esc(s.url)}" target="_blank" rel="noopener">↗</a></div>
@@ -1229,7 +1249,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             </svg>
           </div>
           <div class="graph-insp">
-            <span class="pill p-sov">SELECTED NODE</span>
+            <span class="pill p-sov">${t("gr_sel_node")}</span>
             <h2 style="font-size:17px;color:var(--text-hi);margin:8px 0 4px;">${esc(selNode.lbl)}</h2>
             <div class="num" style="font-size:11.5px;color:var(--muted);margin-bottom:12px;">${selNode.items.length} connected records · ${fmtEur(selNode.items.reduce((a, b) => a + (b.value_eur || 0), 0))}</div>
             ${selNode.items.slice(0, 14).map((s) => `<div style="padding:7px 0;border-bottom:1px solid var(--border);"><div style="font-size:12px;color:var(--text-hi);font-weight:550;cursor:pointer;" data-gjump="${esc(s.id)}">${esc(s.title)}</div><div style="font-size:10px;color:var(--muted);margin-top:2px;">${esc(s.source_label)} ${s.value_display ? `· <span style="color:#34D399;">${esc(s.value_display)}</span>` : ""} ${s.winner ? `· <span style="color:#2DD4BF;">${esc(s.winner)}</span>` : ""}</div></div>`).join("")}
@@ -1246,7 +1266,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     const regimes = [
       { id: "US", lbl: "U.S. Export & Sanctions", fn: (s) => ["US_BIS", "US_ITAR_DOD", "US_OFAC_USTR"].includes(s.source) },
       { id: "EU", lbl: "EU Law & Trade", fn: (s) => ["EURLEX", "EUROPARL", "EC_PRESS"].includes(s.source) },
-      { id: "NAT", lbl: "FR / UK / CH Policy", fn: (s) => ["SENAT_FR", "VIE_PUBLIQUE", "GOV_UK", "SWISS_FED"].includes(s.source) },
+      { id: "NAT", lbl: "FR / UK / CH Policy", fn: (s) => ["SENAT_FR", "VIE_PUBLIQUE", "GOV_UK", "SWISS_FED", "INSTITUTIONAL"].includes(s.source) },
       { id: "CYB", lbl: "Cyber & Data", fn: (s) => ["CERT_FR", "CISA_KEV", "CNIL_FR"].includes(s.source) },
       { id: "INT", lbl: "Nuclear / Health / Macro", fn: (s) => ["IAEA_NUC", "EMA_EU", "WTO_TRADE", "ECB_EU"].includes(s.source) },
       { id: "PROC", lbl: "Tenders & EU Grants", fn: (s) => ["BOAMP", "BOAMP_AWARD", "DECP_FR", "TED", "TED_AWARD", "UK_FTS", "EU_FUNDING"].includes(s.source) },
@@ -1274,7 +1294,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           </table>
         </div>
         <div class="ins-card" style="padding:14px;">
-          <div class="ins-title"><span>Evidence: ${esc(activeMatrixCell.sec)} × ${esc(selReg.lbl)} (${evidence.length})</span></div>
+          <div class="ins-title"><span>${t("mx_ev")}: ${esc(activeMatrixCell.sec)} × ${esc(selReg.lbl)} (${evidence.length})</span></div>
           ${evidence.slice(0, 30).map((s) => `<div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);align-items:start;">
             <div><div style="font-size:12.2px;font-weight:550;color:var(--text-hi);cursor:pointer;" data-mxj="${esc(s.id)}">${esc(s.title)}</div><div style="font-size:10.8px;color:var(--muted);margin-top:2px;">${esc(s.source_label)} · ${esc(s.published_date || s.deadline || "")}${s.value_display ? ` · <span style="color:#34D399;">${esc(s.value_display)}</span>` : ""}</div></div>
             <div style="display:flex;gap:5px;"><button class="btn btn-subtle btn-sm" data-mxm="${esc(s.id)}">${memoSel.has(s.id) ? "✓ Memo" : "+ Memo"}</button><a class="btn btn-sm" href="${esc(s.url)}" target="_blank" rel="noopener">↗</a></div>
@@ -1291,7 +1311,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   function renderDatabaseView() {
     const health = STATS.source_health || [];
     const okApis = health.filter((h) => h.status === "OK").length;
-    const new72 = SIGNALS.filter((s) => s.is_new_72h).length;
+    const new72 = SIGNALS.filter(isFreshNew).length;
     const openCnt = SIGNALS.filter(isOpen).length;
     const stage = document.getElementById("main-stage");
 
@@ -1301,7 +1321,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       const rows = SIGNALS.filter((s) => {
         if (dbSector !== "ALL" && s.sector !== dbSector) return false;
         if (dbSource !== "ALL" && s.source !== dbSource) return false;
-        if (dbLifecycle === "NEW72" && !s.is_new_72h) return false;
+        if (dbLifecycle === "NEW72" && !isFreshNew(s)) return false;
         if (dbLifecycle !== "ALL" && dbLifecycle !== "NEW72" && (s.lifecycle_status || "") !== dbLifecycle) return false;
         if (dbSearch) {
           const hay = `${s.id} ${s.title} ${s.buyer} ${s.winner || ""} ${s.sector} ${s.source_label} ${s.cpv_code || ""} ${s.cpv_label || ""}`.toLowerCase();
@@ -1328,7 +1348,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             <thead><tr><th>ID</th><th>Status</th><th>Vertical</th><th>Title</th><th>Authority / Winner</th><th>Source</th><th>Value</th><th>Date / DL</th></tr></thead>
             <tbody>${pageRows.map((s) => `<tr style="cursor:pointer;" data-dbjump="${esc(s.id)}">
               <td class="num" style="color:var(--muted);white-space:nowrap;font-size:10px;">${esc(s.id)}</td>
-              <td><span class="pill ${lcPillCls(s.lifecycle_status)}">${esc(s.lifecycle_status || s.notice_kind)}</span>${s.is_new_72h ? ` <span class="pill p-new">NEW</span>` : ""}</td>
+              <td><span class="pill ${lcPillCls(s.lifecycle_status)}">${esc(s.lifecycle_status || s.notice_kind)}</span>${isFreshNew(s) ? ` <span class="pill p-new">NEW</span>` : ""}</td>
               <td style="white-space:nowrap;font-size:10.5px;color:var(--muted);">${esc(s.sector)}</td>
               <td style="color:var(--text-hi);font-weight:500;max-width:340px;">${esc(s.title)}</td>
               <td style="max-width:200px;font-size:10.8px;">${esc(s.buyer)}${s.winner ? `<br><span style="color:#2DD4BF;font-weight:600;">${esc(s.winner)}</span>` : ""}</td>
@@ -1397,22 +1417,22 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <div class="mod-head">
           <div><div class="mod-kicker">INTELLIGENCE MODULE // 04</div><h1>${t("db_title")}</h1><div class="mod-desc">${t("db_desc")}</div></div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="btn btn-primary btn-sm" id="db-exp-csv">Export Full DB (.csv)</button>
-            <button class="btn btn-sm" id="db-exp-json">Export Full DB (.json)</button>
+            <button class="btn btn-primary btn-sm" id="db-exp-csv">${t("db_exp_csv")}</button>
+            <button class="btn btn-sm" id="db-exp-json">${t("db_exp_json")}</button>
           </div>
         </div>
         <div class="db-kpis">
-          <div class="db-kpi"><div class="db-kpi-k">Total DB Signals</div><div class="db-kpi-v">${SIGNALS.length}</div></div>
-          <div class="db-kpi"><div class="db-kpi-k">New (≤72h)</div><div class="db-kpi-v" style="color:var(--accent-hi);">${new72}</div></div>
-          <div class="db-kpi"><div class="db-kpi-k">Open Tenders/Grants</div><div class="db-kpi-v" style="color:#34D399;">${openCnt}</div></div>
-          <div class="db-kpi"><div class="db-kpi-k">DINUM Orgs</div><div class="db-kpi-v" style="color:#2DD4BF;">${ORGS.length}</div></div>
-          <div class="db-kpi"><div class="db-kpi-k">Live APIs OK</div><div class="db-kpi-v" style="color:#34D399;">${okApis}/${health.length || 25}</div></div>
-          <div class="db-kpi"><div class="db-kpi-k">ETL Runs</div><div class="db-kpi-v">${RUN_LOGS.length}</div></div>
+          <div class="db-kpi"><div class="db-kpi-k">${t("db_kpi_tot")}</div><div class="db-kpi-v">${SIGNALS.length}</div></div>
+          <div class="db-kpi"><div class="db-kpi-k">${t("db_kpi_new")}</div><div class="db-kpi-v" style="color:var(--accent-hi);">${new72}</div></div>
+          <div class="db-kpi"><div class="db-kpi-k">${t("db_kpi_open")}</div><div class="db-kpi-v" style="color:#34D399;">${openCnt}</div></div>
+          <div class="db-kpi"><div class="db-kpi-k">${t("db_kpi_orgs")}</div><div class="db-kpi-v" style="color:#2DD4BF;">${ORGS.length}</div></div>
+          <div class="db-kpi"><div class="db-kpi-k">${t("db_kpi_apis")}</div><div class="db-kpi-v" style="color:#34D399;">${okApis}/${health.length || 25}</div></div>
+          <div class="db-kpi"><div class="db-kpi-k">${t("db_kpi_runs")}</div><div class="db-kpi-v">${RUN_LOGS.length}</div></div>
         </div>
         <div class="sub-tabs">
-          <button class="sub-tab ${dbSubTab === "signals" ? "active" : ""}" data-dbtab="signals">Signals Database (${SIGNALS.length})</button>
-          <button class="sub-tab ${dbSubTab === "orgs" ? "active" : ""}" data-dbtab="orgs">Corporate Directory — DINUM (${ORGS.length})</button>
-          <button class="sub-tab ${dbSubTab === "etl" ? "active" : ""}" data-dbtab="etl">ETL Run Audit Log (${RUN_LOGS.length})</button>
+          <button class="sub-tab ${dbSubTab === "signals" ? "active" : ""}" data-dbtab="signals">${t("db_tab_sig")} (${SIGNALS.length})</button>
+          <button class="sub-tab ${dbSubTab === "orgs" ? "active" : ""}" data-dbtab="orgs">${t("db_tab_orgs")} (${ORGS.length})</button>
+          <button class="sub-tab ${dbSubTab === "etl" ? "active" : ""}" data-dbtab="etl">${t("db_tab_etl")} (${RUN_LOGS.length})</button>
         </div>
         ${bodyHtml}
       </div>
@@ -1513,7 +1533,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   function renderSourcesModal() {
     const health = STATS.source_health || [];
     document.getElementById("src-body").innerHTML = `
-      <table class="tbl"><thead><tr><th>Official Public Feed</th><th>Status</th><th>Pulled</th><th>Latency</th><th>Verified (UTC)</th></tr></thead>
+      <table class="tbl"><thead><tr><th>${t("src_col_feed")}</th><th>Status</th><th>Pulled</th><th>Latency</th><th>Verified (UTC)</th></tr></thead>
       <tbody>${health.map((h) => `<tr><td style="color:var(--text-hi);font-weight:550;">${esc(h.label)}</td><td><span class="pill ${h.status === "OK" ? "p-open" : h.status === "DEGRADED" ? "p-warn" : "p-alert"}">${esc(h.status)}</span></td><td class="num">${h.raw_count}</td><td class="num" style="color:var(--muted);">${h.latency_ms} ms</td><td class="num" style="color:var(--muted);font-size:10.5px;">${esc((h.checked_at_utc || "").replace("T", " ").slice(0, 19))}</td></tr>`).join("")}</tbody></table>
       <div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--border);font-size:11.5px;color:var(--muted);">Maintained by Allan Machado — Public Affairs &amp; Strategic Intelligence · Paris · <a href="https://www.linkedin.com/in/allan-m-09b7912b4" target="_blank" rel="noopener" style="color:#60A5FA;">LinkedIn ↗</a> · allan.machado.ajm@gmail.com</div>
     `;

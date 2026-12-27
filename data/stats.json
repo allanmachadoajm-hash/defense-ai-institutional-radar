@@ -1,32 +1,31 @@
 {
-  "generated_at_utc": "2026-12-27T16:13:50+00:00",
+  "generated_at_utc": "2026-12-27T16:28:19+00:00",
   "reference_date": "2026-12-27",
-  "total_signals": 604,
-  "sovereign_count": 303,
-  "raw_collected": 1106,
-  "deduplicated_out": 360,
+  "total_signals": 561,
+  "sovereign_count": 299,
+  "raw_collected": 981,
+  "deduplicated_out": 363,
   "opsec_filtered_out": 0,
-  "open_or_active": 77,
-  "p1_count": 37,
-  "high_priority_70plus": 56,
-  "awards_count": 119,
+  "open_or_active": 44,
+  "p1_count": 33,
+  "high_priority_70plus": 45,
+  "awards_count": 118,
   "funding_count": 42,
-  "regulatory_count": 244,
-  "disclosed_value_eur_total": 6192503683.77,
-  "disclosed_value_count": 116,
+  "regulatory_count": 264,
+  "disclosed_value_eur_total": 2099094102.29,
+  "disclosed_value_count": 113,
   "countries_count": 27,
   "sources_count": 25,
-  "avg_score": 58.6,
+  "avg_score": 57.6,
   "by_source": {
     "TED EU": 85,
-    "BOAMP AWARD": 55,
     "TED AWARD": 55,
-    "BOAMP FR": 49,
+    "BOAMP AWARD": 54,
+    "BOAMP FR": 46,
     "EU FUNDING": 42,
-    "INSTITUTIONAL": 35,
-    "UK GOV": 30,
-    "EUR-LEX": 24,
+    "INSTITUTIONAL": 26,
     "EUROPARL": 23,
+    "EUR-LEX": 20,
     "US ITAR/DoD": 20,
     "US BIS": 18,
     "CISA KEV": 15,
@@ -35,40 +34,41 @@
     "SWISS GOV": 15,
     "EC PRESS": 14,
     "IAEA NUCLEAR": 12,
-    "GOV.UK": 12,
     "ECB MACRO": 12,
     "EMA HEALTH": 11,
     "VIE-PUBLIQUE": 10,
     "WTO TRADE": 10,
+    "GOV.UK": 10,
     "US OFAC/USTR": 9,
     "CNIL FR": 9,
-    "DECP FR": 9
+    "DECP FR": 9,
+    "UK GOV": 6
   },
   "by_kind": {
-    "REGULATORY": 197,
-    "TENDER": 164,
-    "AWARD": 119,
+    "REGULATORY": 191,
+    "TENDER": 137,
+    "AWARD": 118,
     "EXPORT_CONTROL": 47,
     "FUNDING": 42,
-    "INSTITUTIONAL": 35
+    "INSTITUTIONAL": 26
   },
   "by_sector": {
-    "AI, Cyber & Digital Policy": 154,
-    "Defense & Space": 145,
-    "Health, Agri & Public Affairs": 107,
-    "Trade, Sanctions & Geopolitics": 79,
-    "Energy, Nuclear & Industry": 75,
-    "Semiconductors & Critical Tech": 44
+    "AI, Cyber & Digital Policy": 153,
+    "Defense & Space": 132,
+    "Health, Agri & Public Affairs": 80,
+    "Energy, Nuclear & Industry": 78,
+    "Trade, Sanctions & Geopolitics": 71,
+    "Semiconductors & Critical Tech": 47
   },
   "by_country": {
-    "FRA": 205,
-    "EUR": 138,
+    "FRA": 192,
+    "EUR": 134,
     "USA": 62,
-    "GBR": 42,
     "CHE": 26,
     "POL": 25,
     "DEU": 17,
     "ESP": 17,
+    "GBR": 16,
     "CZE": 12,
     "NOR": 9,
     "ROU": 9,
@@ -78,13 +78,12 @@
     "MLT": 3,
     "ITA": 3,
     "LVA": 3,
-    "HUN": 3
+    "GRC": 3
   },
   "by_entity": {
-    "European Parliament": 32,
-    "CAP / Agriculture": 22,
-    "IAEA / Nuclear": 21,
-    "EDF / EDIP": 20,
+    "European Parliament": 34,
+    "IAEA / Nuclear": 24,
+    "EDF / EDIP": 21,
     "US BIS": 18,
     "CISA": 16,
     "Horizon Europe": 15,
@@ -92,11 +91,12 @@
     "Sénat FR": 15,
     "Swiss Federal Council": 15,
     "Space / Spatial": 13,
-    "ECB": 13,
-    "UK Gov / Ofcom": 12,
+    "ECB": 12,
     "EMA / Health": 11,
     "DFARS": 11,
-    "WTO": 10
+    "WTO": 10,
+    "CNIL / GDPR": 10,
+    "UK Gov / Ofcom": 10
   },
   "source_health": [
     {
@@ -104,272 +104,271 @@
       "label": "BOAMP FR",
       "status": "OK",
       "raw_count": 170,
-      "latency_ms": 3028,
+      "latency_ms": 2842,
       "errors": [],
-      "checked_at_utc": "2026-12-27T16:11:57+00:00"
+      "checked_at_utc": "2026-12-27T16:26:29+00:00"
     },
     {
       "source": "BOAMP_AWARD",
       "label": "BOAMP Awards (FR)",
       "status": "OK",
       "raw_count": 150,
-      "latency_ms": 2515,
+      "latency_ms": 2334,
       "errors": [],
-      "checked_at_utc": "2026-12-27T16:11:59+00:00"
+      "checked_at_utc": "2026-12-27T16:26:31+00:00"
     },
     {
       "source": "DECP_FR",
       "label": "DECP Bercy (FR Contracts)",
       "status": "OK",
       "raw_count": 80,
-      "latency_ms": 604,
+      "latency_ms": 663,
       "errors": [],
-      "checked_at_utc": "2026-12-27T16:12:00+00:00"
+      "checked_at_utc": "2026-12-27T16:26:32+00:00"
     },
     {
       "source": "TED",
       "label": "TED EU",
       "status": "OK",
       "raw_count": 115,
-      "latency_ms": 1689,
+      "latency_ms": 3342,
       "errors": [],
-      "checked_at_utc": "2026-12-27T16:12:02+00:00"
+      "checked_at_utc": "2026-12-27T16:26:35+00:00"
     },
     {
       "source": "TED_AWARD",
       "label": "TED Awards (EU)",
       "status": "OK",
       "raw_count": 108,
-      "latency_ms": 1402,
+      "latency_ms": 5111,
       "errors": [],
-      "checked_at_utc": "2026-12-27T16:12:03+00:00"
+      "checked_at_utc": "2026-12-27T16:26:40+00:00"
     },
     {
       "source": "UK_FTS",
       "label": "UK Find a Tender (OCDS)",
       "status": "OK",
-      "raw_count": 110,
-      "latency_ms": 14032,
+      "raw_count": 6,
+      "latency_ms": 14347,
       "errors": [],
-      "checked_at_utc": "2026-12-27T16:12:17+00:00"
+      "checked_at_utc": "2026-12-27T16:26:54+00:00"
     },
     {
       "source": "EU_FUNDING",
       "label": "EU Funding (EDF/Digital/Horizon)",
       "status": "OK",
       "raw_count": 60,
-      "latency_ms": 1158,
+      "latency_ms": 1251,
       "errors": [],
-      "checked_at_utc": "2026-12-27T16:12:18+00:00"
+      "checked_at_utc": "2026-12-27T16:26:56+00:00"
     },
     {
       "source": "US_BIS",
       "label": "US BIS Export Controls",
       "status": "OK",
       "raw_count": 25,
-      "latency_ms": 612,
+      "latency_ms": 520,
       "errors": [],
-      "checked_at_utc": "2026-12-27T16:12:19+00:00"
+      "checked_at_utc": "2026-12-27T16:26:56+00:00"
     },
     {
       "source": "US_ITAR_DOD",
       "label": "US ITAR / DDTC & DoD DFARS",
       "status": "OK",
       "raw_count": 24,
-      "latency_ms": 345,
+      "latency_ms": 399,
       "errors": [],
-      "checked_at_utc": "2026-12-27T16:12:19+00:00"
+      "checked_at_utc": "2026-12-27T16:26:57+00:00"
     },
     {
       "source": "US_OFAC_USTR",
       "label": "US OFAC Sanctions & USTR Trade",
       "status": "OK",
       "raw_count": 24,
-      "latency_ms": 244,
+      "latency_ms": 200,
       "errors": [],
-      "checked_at_utc": "2026-12-27T16:12:19+00:00"
+      "checked_at_utc": "2026-12-27T16:26:57+00:00"
     },
     {
       "source": "CISA_KEV",
       "label": "CISA KEV Cyber Advisories",
       "status": "OK",
       "raw_count": 15,
-      "latency_ms": 429,
+      "latency_ms": 419,
       "errors": [],
-      "checked_at_utc": "2026-12-27T16:12:20+00:00"
+      "checked_at_utc": "2026-12-27T16:26:57+00:00"
     },
     {
       "source": "GOV_UK",
       "label": "GOV.UK Policy & Regulators",
       "status": "OK",
-      "raw_count": 12,
-      "latency_ms": 1038,
+      "raw_count": 10,
+      "latency_ms": 400,
       "errors": [],
-      "checked_at_utc": "2026-12-27T16:12:21+00:00"
+      "checked_at_utc": "2026-12-27T16:26:58+00:00"
     },
     {
       "source": "SWISS_FED",
       "label": "Swiss Federal Council (admin.ch)",
       "status": "OK",
       "raw_count": 15,
-      "latency_ms": 1004,
+      "latency_ms": 1014,
       "errors": [],
-      "checked_at_utc": "2026-12-27T16:12:22+00:00"
+      "checked_at_utc": "2026-12-27T16:26:59+00:00"
     },
     {
       "source": "EURLEX",
       "label": "EUR-Lex Official Journal",
       "status": "OK",
-      "raw_count": 25,
-      "latency_ms": 59191,
+      "raw_count": 20,
+      "latency_ms": 52238,
       "errors": [],
-      "checked_at_utc": "2026-12-27T16:13:21+00:00"
+      "checked_at_utc": "2026-12-27T16:27:51+00:00"
     },
     {
       "source": "EC_PRESS",
       "label": "EC Presscorner (DG DEFIS/EU)",
       "status": "OK",
       "raw_count": 14,
-      "latency_ms": 3389,
+      "latency_ms": 3493,
       "errors": [],
-      "checked_at_utc": "2026-12-27T16:13:24+00:00"
+      "checked_at_utc": "2026-12-27T16:27:54+00:00"
     },
     {
       "source": "EUROPARL",
       "label": "European Parliament API v2",
       "status": "OK",
       "raw_count": 23,
-      "latency_ms": 7670,
+      "latency_ms": 8038,
       "errors": [],
-      "checked_at_utc": "2026-12-27T16:13:32+00:00"
+      "checked_at_utc": "2026-12-27T16:28:02+00:00"
     },
     {
       "source": "SENAT_FR",
       "label": "Sénat FR Legislative Feed",
       "status": "OK",
       "raw_count": 15,
-      "latency_ms": 399,
+      "latency_ms": 404,
       "errors": [],
-      "checked_at_utc": "2026-12-27T16:13:33+00:00"
+      "checked_at_utc": "2026-12-27T16:28:03+00:00"
     },
     {
       "source": "VIE_PUBLIQUE",
       "label": "Vie-Publique.fr (DILA FR)",
       "status": "OK",
       "raw_count": 10,
-      "latency_ms": 386,
+      "latency_ms": 429,
       "errors": [],
-      "checked_at_utc": "2026-12-27T16:13:33+00:00"
+      "checked_at_utc": "2026-12-27T16:28:03+00:00"
     },
     {
       "source": "CNIL_FR",
       "label": "CNIL (FR Data & AI Regulator)",
       "status": "OK",
       "raw_count": 10,
-      "latency_ms": 415,
+      "latency_ms": 405,
       "errors": [],
-      "checked_at_utc": "2026-12-27T16:13:33+00:00"
+      "checked_at_utc": "2026-12-27T16:28:04+00:00"
     },
     {
       "source": "CERT_FR",
       "label": "ANSSI / CERT-FR Alerts",
       "status": "OK",
       "raw_count": 15,
-      "latency_ms": 793,
+      "latency_ms": 804,
       "errors": [],
-      "checked_at_utc": "2026-12-27T16:13:34+00:00"
+      "checked_at_utc": "2026-12-27T16:28:04+00:00"
     },
     {
       "source": "EMA_EU",
       "label": "European Medicines Agency (EMA)",
       "status": "OK",
       "raw_count": 12,
-      "latency_ms": 372,
+      "latency_ms": 386,
       "errors": [],
-      "checked_at_utc": "2026-12-27T16:13:35+00:00"
+      "checked_at_utc": "2026-12-27T16:28:05+00:00"
     },
     {
       "source": "IAEA_NUC",
       "label": "IAEA Nuclear Policy & Safety",
       "status": "OK",
       "raw_count": 12,
-      "latency_ms": 370,
+      "latency_ms": 363,
       "errors": [],
-      "checked_at_utc": "2026-12-27T16:13:35+00:00"
+      "checked_at_utc": "2026-12-27T16:28:05+00:00"
     },
     {
       "source": "WTO_TRADE",
       "label": "WTO Global Trade & Tariffs",
       "status": "OK",
       "raw_count": 10,
-      "latency_ms": 381,
+      "latency_ms": 388,
       "errors": [],
-      "checked_at_utc": "2026-12-27T16:13:35+00:00"
+      "checked_at_utc": "2026-12-27T16:28:06+00:00"
     },
     {
       "source": "ECB_EU",
       "label": "European Central Bank (ECB)",
       "status": "OK",
       "raw_count": 12,
-      "latency_ms": 426,
+      "latency_ms": 425,
       "errors": [],
-      "checked_at_utc": "2026-12-27T16:13:36+00:00"
+      "checked_at_utc": "2026-12-27T16:28:06+00:00"
     },
     {
       "source": "INSTITUTIONAL",
       "label": "data.gouv.fr (FR)",
       "status": "OK",
-      "raw_count": 40,
-      "latency_ms": 1251,
+      "raw_count": 26,
+      "latency_ms": 1176,
       "errors": [],
-      "checked_at_utc": "2026-12-27T16:13:37+00:00"
+      "checked_at_utc": "2026-12-27T16:28:07+00:00"
     }
   ],
   "history": [
     {
       "date": "2026-12-27",
-      "total": 604,
-      "open_tenders": 77,
-      "p1_count": 37,
-      "awards": 119,
+      "total": 561,
+      "open_tenders": 44,
+      "p1_count": 33,
+      "awards": 118,
       "funding": 42,
-      "regulatory": 244,
-      "disclosed_value_eur": 6192503684,
+      "regulatory": 264,
+      "disclosed_value_eur": 2099094102,
       "by_source": {
         "EU FUNDING": 42,
         "US BIS": 18,
-        "BOAMP AWARD": 55,
-        "EUR-LEX": 24,
+        "BOAMP AWARD": 54,
+        "EUR-LEX": 20,
         "CISA KEV": 15,
         "EC PRESS": 14,
         "CERT-FR": 15,
-        "SÉNAT FR": 15,
         "IAEA NUCLEAR": 12,
+        "SÉNAT FR": 15,
         "US ITAR/DoD": 20,
         "SWISS GOV": 15,
         "VIE-PUBLIQUE": 10,
         "EUROPARL": 23,
         "EMA HEALTH": 11,
-        "BOAMP FR": 49,
+        "BOAMP FR": 46,
         "US OFAC/USTR": 9,
-        "GOV.UK": 12,
         "ECB MACRO": 12,
         "WTO TRADE": 10,
         "CNIL FR": 9,
         "TED AWARD": 55,
+        "GOV.UK": 10,
         "DECP FR": 9,
-        "INSTITUTIONAL": 35,
         "TED EU": 85,
-        "UK GOV": 30
+        "UK GOV": 6,
+        "INSTITUTIONAL": 26
       },
       "by_sector": {
-        "Defense & Space": 136,
-        "Energy, Nuclear & Industry": 75,
-        "AI, Cyber & Digital Policy": 154,
-        "Semiconductors & Critical Tech": 44,
-        "Health, Agri & Public Affairs": 107,
-        "Trade, Sanctions & Geopolitics": 79,
-        "Defense & Dual-Use": 9
+        "Defense & Space": 132,
+        "Energy, Nuclear & Industry": 78,
+        "AI, Cyber & Digital Policy": 153,
+        "Semiconductors & Critical Tech": 47,
+        "Health, Agri & Public Affairs": 80,
+        "Trade, Sanctions & Geopolitics": 71
       }
     }
   ],
@@ -419,20 +418,20 @@
     }
   ],
   "db_stats": {
-    "total_signals": 604,
-    "new_72h": 604,
-    "matched_orgs": 31,
+    "total_signals": 561,
+    "new_72h": 561,
+    "matched_orgs": 29,
     "total_runs": 1,
     "by_lifecycle": {
-      "ACTIVE_RULE": 244,
-      "AWARDED": 119,
-      "CLOSED": 122,
-      "CLOSING_SOON": 2,
-      "OPEN": 82,
-      "PUBLISHED": 35
+      "ACTIVE_RULE": 238,
+      "AWARDED": 118,
+      "CLOSED": 128,
+      "CLOSING_SOON": 3,
+      "OPEN": 41,
+      "PUBLISHED": 33
     }
   },
-  "organizations_count": 31,
+  "organizations_count": 29,
   "organizations": [
     {
       "org_key": "COMPUTACENTER FRANCE",
@@ -460,7 +459,7 @@
       ],
       "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/388734568",
       "match_method": "NAME_STRICT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "enriched_at_utc": "2026-12-27T16:28:09+00:00",
       "status": "MATCHED"
     },
     {
@@ -489,7 +488,7 @@
       ],
       "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/338112733",
       "match_method": "SIRET_EXACT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "enriched_at_utc": "2026-12-27T16:28:09+00:00",
       "status": "MATCHED"
     },
     {
@@ -518,7 +517,7 @@
       ],
       "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/308250570",
       "match_method": "NAME_STRICT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "enriched_at_utc": "2026-12-27T16:28:09+00:00",
       "status": "MATCHED"
     },
     {
@@ -547,7 +546,7 @@
       ],
       "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/323159715",
       "match_method": "NAME_STRICT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "enriched_at_utc": "2026-12-27T16:28:09+00:00",
       "status": "MATCHED"
     },
     {
@@ -576,7 +575,7 @@
       ],
       "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/440734887",
       "match_method": "NAME_STRICT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "enriched_at_utc": "2026-12-27T16:28:09+00:00",
       "status": "MATCHED"
     },
     {
@@ -605,7 +604,7 @@
       ],
       "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/537934630",
       "match_method": "SIRET_EXACT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "enriched_at_utc": "2026-12-27T16:28:09+00:00",
       "status": "MATCHED"
     },
     {
@@ -634,7 +633,7 @@
       ],
       "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/808488050",
       "match_method": "NAME_STRICT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "enriched_at_utc": "2026-12-27T16:28:09+00:00",
       "status": "MATCHED"
     },
     {
@@ -663,36 +662,7 @@
       ],
       "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/480937366",
       "match_method": "NAME_STRICT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
-      "status": "MATCHED"
-    },
-    {
-      "org_key": "BIOTOPE",
-      "raw_name": "BIOTOPE",
-      "siren": "390613610",
-      "siret": "39061361000117",
-      "legal_name": "BIOTOPE (BIOTOPE SAS)",
-      "naf_code": "71.12B",
-      "hq_city": "MEZE",
-      "hq_dept": "34",
-      "headcount_band": "250–499",
-      "founded_date": "1993-03-18",
-      "latest_fin_year": "2025",
-      "revenue_eur": 50456019.0,
-      "net_income_eur": 6585805.0,
-      "executives": [
-        {
-          "name": "FREDERIC MELKI",
-          "role": "Président de SAS"
-        },
-        {
-          "name": "ANNE-LISE MELKI (UGHETTO)",
-          "role": "Directeur Général"
-        }
-      ],
-      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/390613610",
-      "match_method": "NAME_STRICT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "enriched_at_utc": "2026-12-27T16:28:09+00:00",
       "status": "MATCHED"
     },
     {
@@ -721,7 +691,7 @@
       ],
       "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/632044145",
       "match_method": "SIRET_EXACT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "enriched_at_utc": "2026-12-27T16:28:09+00:00",
       "status": "MATCHED"
     },
     {
@@ -750,7 +720,7 @@
       ],
       "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/429356884",
       "match_method": "NAME_STRICT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "enriched_at_utc": "2026-12-27T16:28:09+00:00",
       "status": "MATCHED"
     },
     {
@@ -775,7 +745,7 @@
       ],
       "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/391116191",
       "match_method": "NAME_STRICT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "enriched_at_utc": "2026-12-27T16:28:09+00:00",
       "status": "MATCHED"
     },
     {
@@ -800,7 +770,7 @@
       ],
       "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/521436949",
       "match_method": "NAME_STRICT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "enriched_at_utc": "2026-12-27T16:28:09+00:00",
       "status": "MATCHED"
     },
     {
@@ -829,7 +799,7 @@
       ],
       "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/821999489",
       "match_method": "SIRET_EXACT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "enriched_at_utc": "2026-12-27T16:28:09+00:00",
       "status": "MATCHED"
     },
     {
@@ -854,7 +824,7 @@
       ],
       "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/484766308",
       "match_method": "SIRET_EXACT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "enriched_at_utc": "2026-12-27T16:28:09+00:00",
       "status": "MATCHED"
     },
     {
@@ -883,7 +853,7 @@
       ],
       "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/342726163",
       "match_method": "NAME_STRICT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "enriched_at_utc": "2026-12-27T16:28:09+00:00",
       "status": "MATCHED"
     },
     {
@@ -908,36 +878,27 @@
       ],
       "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/480429323",
       "match_method": "NAME_STRICT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "enriched_at_utc": "2026-12-27T16:28:09+00:00",
       "status": "MATCHED"
     },
     {
-      "org_key": "BIP GO",
-      "raw_name": "BIP & GO",
-      "siren": "750535288",
-      "siret": "75053528800013",
-      "legal_name": "BIP & GO",
-      "naf_code": "52.21Z",
-      "hq_city": "ISSY-LES-MOULINEAUX",
-      "hq_dept": "92",
-      "headcount_band": "50–99",
-      "founded_date": "2012-03-22",
-      "latest_fin_year": "2025",
-      "revenue_eur": 37282.0,
-      "net_income_eur": 7245.0,
-      "executives": [
-        {
-          "name": "SANEF",
-          "role": "Président de SAS"
-        },
-        {
-          "name": "KPMG S.A",
-          "role": "Commissaire aux comptes titulaire"
-        }
-      ],
-      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/750535288",
+      "org_key": "ACCORD",
+      "raw_name": "ACCORD",
+      "siren": "328906011",
+      "siret": "32890601100049",
+      "legal_name": "ACCORD (ACCORD)",
+      "naf_code": "88.99B",
+      "hq_city": "LODEVE",
+      "hq_dept": "34",
+      "headcount_band": "1–2",
+      "founded_date": "1984-01-01",
+      "latest_fin_year": "",
+      "revenue_eur": null,
+      "net_income_eur": null,
+      "executives": [],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/328906011",
       "match_method": "NAME_STRICT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "enriched_at_utc": "2026-12-27T16:28:09+00:00",
       "status": "MATCHED"
     },
     {
@@ -962,7 +923,7 @@
       ],
       "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/501097216",
       "match_method": "NAME_STRICT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "enriched_at_utc": "2026-12-27T16:28:09+00:00",
       "status": "MATCHED"
     },
     {
@@ -991,7 +952,7 @@
       ],
       "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/993905934",
       "match_method": "NAME_STRICT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "enriched_at_utc": "2026-12-27T16:28:09+00:00",
       "status": "MATCHED"
     },
     {
@@ -1016,7 +977,7 @@
       ],
       "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/435021951",
       "match_method": "SIRET_EXACT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "enriched_at_utc": "2026-12-27T16:28:09+00:00",
       "status": "MATCHED"
     },
     {
@@ -1045,32 +1006,7 @@
       ],
       "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/813749926",
       "match_method": "NAME_STRICT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
-      "status": "MATCHED"
-    },
-    {
-      "org_key": "BREMAUD GAETAN",
-      "raw_name": "BREMAUD GAETAN",
-      "siren": "878514264",
-      "siret": "87851426400018",
-      "legal_name": "BREMAUD GAETAN",
-      "naf_code": "10.71C",
-      "hq_city": "SAINTES",
-      "hq_dept": "17",
-      "headcount_band": "20–49",
-      "founded_date": "2019-10-24",
-      "latest_fin_year": "2024",
-      "revenue_eur": null,
-      "net_income_eur": null,
-      "executives": [
-        {
-          "name": "GAETAN BREMAUD",
-          "role": "Gérant"
-        }
-      ],
-      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/878514264",
-      "match_method": "NAME_STRICT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "enriched_at_utc": "2026-12-27T16:28:09+00:00",
       "status": "MATCHED"
     },
     {
@@ -1099,7 +1035,7 @@
       ],
       "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/500477682",
       "match_method": "NAME_STRICT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "enriched_at_utc": "2026-12-27T16:28:09+00:00",
       "status": "MATCHED"
     },
     {
@@ -1128,7 +1064,7 @@
       ],
       "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/432562395",
       "match_method": "SIRET_EXACT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "enriched_at_utc": "2026-12-27T16:28:09+00:00",
       "status": "MATCHED"
     },
     {
@@ -1157,7 +1093,7 @@
       ],
       "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/927220343",
       "match_method": "NAME_STRICT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "enriched_at_utc": "2026-12-27T16:28:09+00:00",
       "status": "MATCHED"
     },
     {
@@ -1186,7 +1122,7 @@
       ],
       "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/381976448",
       "match_method": "SIRET_EXACT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "enriched_at_utc": "2026-12-27T16:28:09+00:00",
       "status": "MATCHED"
     },
     {
@@ -1211,7 +1147,7 @@
       ],
       "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/880859988",
       "match_method": "NAME_STRICT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "enriched_at_utc": "2026-12-27T16:28:09+00:00",
       "status": "MATCHED"
     },
     {
@@ -1240,7 +1176,7 @@
       ],
       "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/497832667",
       "match_method": "NAME_STRICT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "enriched_at_utc": "2026-12-27T16:28:09+00:00",
       "status": "MATCHED"
     },
     {
@@ -1260,7 +1196,7 @@
       "executives": [],
       "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/130004278",
       "match_method": "SIRET_EXACT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "enriched_at_utc": "2026-12-27T16:28:09+00:00",
       "status": "MATCHED"
     },
     {
@@ -1285,23 +1221,23 @@
       ],
       "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/414450288",
       "match_method": "NAME_STRICT",
-      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "enriched_at_utc": "2026-12-27T16:28:09+00:00",
       "status": "MATCHED"
     }
   ],
   "run_logs": [
     {
       "run_id": 1,
-      "run_at_utc": "2026-12-27T16:11:54+00:00",
-      "raw_collected": 1106,
-      "normalized_count": 604,
-      "db_total_signals": 604,
-      "new_signals_count": 604,
+      "run_at_utc": "2026-12-27T16:26:26+00:00",
+      "raw_collected": 981,
+      "normalized_count": 561,
+      "db_total_signals": 561,
+      "new_signals_count": 561,
       "apis_ok": 25,
       "apis_total": 25,
-      "orgs_enriched": 31,
+      "orgs_enriched": 29,
       "dropped_opsec": 0,
-      "duration_ms": 116288
+      "duration_ms": 113518
     }
   ]
 }

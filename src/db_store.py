@@ -157,7 +157,7 @@ def compute_lifecycle_status(rec: dict[str, Any], today_iso: str) -> str:
     today = _parse_iso_date(today_iso) or dt.date.today()
     dl = _parse_iso_date(str(rec.get("deadline") or ""))
     if dl is None:
-        return "OPEN"
+        return "PUBLISHED"
     days_left = (dl - today).days
     if days_left < 0:
         return "CLOSED"
