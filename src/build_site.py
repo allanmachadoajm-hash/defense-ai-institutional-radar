@@ -26,28 +26,28 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <title>SIGNAL RADAR // v2.4 — Defense &amp; Institutional Intelligence Terminal</title>
 <style>
   :root {
-    --bg: #05080F;
-    --panel: #0A0F1A;
-    --elev: #0E1523;
-    --elev-hover: #141E30;
-    --border: #172235;
-    --border-bright: #25344E;
-    --text: #CBD5E1;
-    --strong: #F8FAFC;
-    --muted: #7B8BA5;
-    --dim: #4E5E78;
-    --cyan: #22D3EE;
-    --cyan-soft: rgba(34, 211, 238, 0.11);
-    --emerald: #10B981;
-    --emerald-soft: rgba(16, 185, 129, 0.12);
-    --amber: #F59E0B;
-    --amber-soft: rgba(245, 158, 11, 0.12);
-    --crimson: #F43F5E;
-    --crimson-soft: rgba(244, 63, 94, 0.12);
-    --indigo: #818CF8;
-    --indigo-soft: rgba(129, 140, 248, 0.12);
-    --blue: #3B82F6;
-    --blue-soft: rgba(59, 130, 246, 0.12);
+    --bg: #090A0D;
+    --panel: #101217;
+    --elev: #171A21;
+    --elev-hover: #1E222C;
+    --border: #232732;
+    --border-bright: #323846;
+    --text: #D4D7DF;
+    --strong: #F4F6FA;
+    --muted: #868D9D;
+    --dim: #585F70;
+    --cyan: #E5A93B;
+    --cyan-soft: rgba(229, 169, 59, 0.13);
+    --emerald: #22C55E;
+    --emerald-soft: rgba(34, 197, 94, 0.12);
+    --amber: #EAB308;
+    --amber-soft: rgba(234, 179, 8, 0.12);
+    --crimson: #EF4444;
+    --crimson-soft: rgba(239, 68, 68, 0.13);
+    --indigo: #2DD4BF;
+    --indigo-soft: rgba(45, 212, 191, 0.12);
+    --blue: #60A5FA;
+    --blue-soft: rgba(96, 165, 250, 0.12);
     --mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
     --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --row-py: 7px;
@@ -67,8 +67,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   }
   body {
     background-image:
-      linear-gradient(rgba(34, 211, 238, 0.018) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(34, 211, 238, 0.018) 1px, transparent 1px);
+      linear-gradient(rgba(229, 169, 59, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(229, 169, 59, 0.02) 1px, transparent 1px);
     background-size: 28px 28px;
   }
   .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
@@ -89,7 +89,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     justify-content: space-between;
     gap: 12px;
     padding: 0 12px;
-    background: #070B14;
+    background: #0C0D11;
     border-bottom: 1px solid var(--border);
     z-index: 20;
   }
@@ -109,7 +109,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     letter-spacing: 0.06em;
     color: var(--emerald);
     background: var(--emerald-soft);
-    border: 1px solid rgba(16, 185, 129, 0.35);
+    border: 1px solid rgba(34, 197, 94, 0.35);
     padding: 2px 7px;
     border-radius: 3px;
     white-space: nowrap;
@@ -149,14 +149,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   .ctrl-btn:hover { border-color: var(--cyan); color: var(--cyan); }
   .ctrl-btn.primary {
     background: var(--cyan-soft);
-    border-color: rgba(34, 211, 238, 0.45);
+    border-color: rgba(229, 169, 59, 0.45);
     color: var(--cyan);
   }
   .kbd {
     font-family: var(--mono);
     font-size: 9.5px;
     color: var(--muted);
-    background: #05080F;
+    background: #090A0D;
     border: 1px solid var(--border-bright);
     padding: 0 4px;
     border-radius: 3px;
@@ -196,7 +196,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   .ticker {
     display: flex;
     align-items: center;
-    background: #090E18;
+    background: #0F1116;
     border-bottom: 1px solid var(--border);
     overflow: hidden;
     font-family: var(--mono);
@@ -210,8 +210,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     display: flex;
     align-items: center;
     padding: 0 10px;
-    background: #1B0F18;
-    color: #FDA4AF;
+    background: #1E160A;
+    color: #FCD34D;
     border-right: 1px solid var(--border);
     font-weight: 700;
     letter-spacing: 0.06em;
@@ -258,7 +258,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
   /* Sidebar */
   .sidebar {
-    background: #070B14;
+    background: #0C0D11;
     border-right: 1px solid var(--border);
     display: flex;
     flex-direction: column;
@@ -315,7 +315,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   .nav-btn:hover { background: var(--elev); color: var(--strong); }
   .nav-btn.active {
     background: var(--cyan-soft);
-    border-color: rgba(34, 211, 238, 0.35);
+    border-color: rgba(229, 169, 59, 0.38);
     color: var(--strong);
     font-weight: 600;
   }
@@ -335,13 +335,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     border-radius: 3px;
     font-variant-numeric: tabular-nums;
   }
-  .nav-btn.active .wl-count { color: var(--cyan); border-color: rgba(34, 211, 238, 0.35); }
+  .nav-btn.active .wl-count { color: var(--cyan); border-color: rgba(229, 169, 59, 0.38); }
 
   .sidebar-health {
     margin-top: auto;
     padding: 10px 12px;
     border-top: 1px solid var(--border);
-    background: #060911;
+    background: #0B0C10;
   }
   .sh-row {
     display: flex;
@@ -452,7 +452,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     justify-content: space-between;
     gap: 8px;
     padding: 8px 12px;
-    background: #080D17;
+    background: #111318;
     border-bottom: 1px solid var(--border);
     font-family: var(--mono);
     font-size: 10.5px;
@@ -472,7 +472,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   }
   .map-wrap {
     position: relative;
-    background: #060A12;
+    background: #0D0F14;
     border: 1px solid var(--border);
     border-radius: 4px;
     overflow: hidden;
@@ -480,7 +480,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   .map-tooltip {
     position: absolute;
     pointer-events: none;
-    background: rgba(10, 15, 26, 0.96);
+    background: rgba(16, 18, 23, 0.96);
     border: 1px solid var(--cyan);
     color: var(--strong);
     padding: 5px 8px;
@@ -500,7 +500,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     gap: 8px;
     align-items: center;
     padding: 6px 0;
-    border-bottom: 1px solid rgba(23, 34, 53, 0.8);
+    border-bottom: 1px solid rgba(35, 39, 50, 0.8);
     cursor: pointer;
   }
   .urg-item:last-child { border-bottom: none; }
@@ -513,9 +513,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     padding: 2px 4px;
     border-radius: 3px;
   }
-  .urg-crit { background: var(--crimson-soft); color: #FDA4AF; border: 1px solid rgba(244,63,94,0.35); }
-  .urg-warn { background: var(--amber-soft); color: #FCD34D; border: 1px solid rgba(245,158,11,0.35); }
-  .urg-ok   { background: var(--cyan-soft); color: #67E8F9; border: 1px solid rgba(34,211,238,0.3); }
+  .urg-crit { background: var(--crimson-soft); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.38); }
+  .urg-warn { background: var(--amber-soft); color: #FCD34D; border: 1px solid rgba(234,179,8,0.35); }
+  .urg-ok   { background: var(--cyan-soft); color: #F5C76B; border: 1px solid rgba(229,169,59,0.3); }
   .urg-title {
     font-size: 11.5px;
     color: var(--strong);
@@ -531,7 +531,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     position: sticky;
     top: 0;
     z-index: 5;
-    background: #080D17;
+    background: #111318;
     color: var(--muted);
     font-family: var(--mono);
     font-size: 10px;
@@ -545,12 +545,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   }
   thead th:hover { color: var(--cyan); }
   tbody tr {
-    border-bottom: 1px solid rgba(23, 34, 53, 0.72);
+    border-bottom: 1px solid rgba(35, 39, 50, 0.72);
     cursor: pointer;
     transition: background 0.1s;
   }
   tbody tr:hover { background: var(--elev); }
-  tbody tr.selected { background: rgba(34, 211, 238, 0.09); box-shadow: inset 2px 0 0 var(--cyan); }
+  tbody tr.selected { background: rgba(229, 169, 59, 0.10); box-shadow: inset 2px 0 0 var(--cyan); }
   tbody td { padding: var(--row-py) 9px; vertical-align: middle; font-size: 12px; }
 
   .score-cell { display: flex; flex-direction: column; gap: 3px; width: 48px; }
@@ -562,10 +562,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     padding: 1px 4px;
     border-radius: 3px;
   }
-  .s-high { background: var(--emerald-soft); color: #34D399; border: 1px solid rgba(16,185,129,0.38); }
-  .s-mid  { background: var(--cyan-soft); color: #67E8F9; border: 1px solid rgba(34,211,238,0.35); }
-  .s-low  { background: var(--amber-soft); color: #FCD34D; border: 1px solid rgba(245,158,11,0.32); }
-  .micro-bar { height: 2px; background: #172235; border-radius: 2px; overflow: hidden; }
+  .s-high { background: var(--emerald-soft); color: #4ADE80; border: 1px solid rgba(34,197,94,0.38); }
+  .s-mid  { background: var(--cyan-soft); color: #F5C76B; border: 1px solid rgba(229,169,59,0.35); }
+  .s-low  { background: var(--amber-soft); color: #FCD34D; border: 1px solid rgba(234,179,8,0.32); }
+  .micro-bar { height: 2px; background: #232732; border-radius: 2px; overflow: hidden; }
   .micro-bar span { display: block; height: 100%; }
 
   .badge {
@@ -577,10 +577,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     border-radius: 3px;
     white-space: nowrap;
   }
-  .b-BOAMP { background: var(--blue-soft); color: #60A5FA; border: 1px solid rgba(59,130,246,0.35); }
-  .b-TED   { background: var(--indigo-soft); color: #A5B4FC; border: 1px solid rgba(129,140,248,0.35); }
-  .b-INSTITUTIONAL { background: var(--amber-soft); color: #FCD34D; border: 1px solid rgba(245,158,11,0.35); }
-  .b-cc { background: #111A2B; color: #E2E8F0; border: 1px solid var(--border-bright); }
+  .b-BOAMP { background: var(--blue-soft); color: #60A5FA; border: 1px solid rgba(96,165,250,0.35); }
+  .b-TED   { background: rgba(229,169,59,0.13); color: #F5C76B; border: 1px solid rgba(229,169,59,0.42); }
+  .b-INSTITUTIONAL { background: rgba(45,212,191,0.12); color: #5EEAD4; border: 1px solid rgba(45,212,191,0.35); }
+  .b-cc { background: #181B24; color: #E2E8F0; border: 1px solid var(--border-bright); }
   .b-sec { background: rgba(148,163,184,0.08); color: #CBD5E1; border: 1px solid rgba(148,163,184,0.2); }
 
   .star-btn {
@@ -605,7 +605,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   }
   .filter-bar {
     padding: 10px 12px;
-    background: #080D17;
+    background: #111318;
     border-bottom: 1px solid var(--border);
     display: flex;
     flex-direction: column;
@@ -655,7 +655,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
   /* Right Docked Inspector */
   .inspector {
-    background: #070B14;
+    background: #0C0D11;
     display: flex;
     flex-direction: column;
     min-height: 0;
@@ -667,13 +667,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: #090E19;
+    background: #111318;
   }
   .insp-bd { flex: 1; overflow-y: auto; padding: 14px; }
   .insp-ft {
     padding: 10px 14px;
     border-top: 1px solid var(--border);
-    background: #060911;
+    background: #0B0C10;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 6px;
@@ -686,16 +686,16 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   .box { background: var(--panel); border: 1px solid var(--border); border-radius: 4px; padding: 10px 11px; margin-bottom: 10px; }
   .box-k { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); margin-bottom: 7px; }
   .bd-row { display: grid; grid-template-columns: 112px 1fr 34px; align-items: center; gap: 8px; margin-bottom: 5px; font-family: var(--mono); font-size: 10.5px; }
-  .bd-bar { height: 5px; background: #141E30; border-radius: 2px; overflow: hidden; }
-  .bd-fill { height: 100%; background: linear-gradient(90deg, #06B6D4, #3B82F6); }
+  .bd-bar { height: 5px; background: #1D212B; border-radius: 2px; overflow: hidden; }
+  .bd-fill { height: 100%; background: linear-gradient(90deg, #D97706, #E5A93B); }
   .raw-pre {
-    background: #04070D;
+    background: #08090C;
     border: 1px solid var(--border);
     padding: 8px;
     border-radius: 4px;
     font-family: var(--mono);
     font-size: 10px;
-    color: #93C5FD;
+    color: #D4D7DF;
     overflow-x: auto;
     white-space: pre-wrap;
     word-break: break-word;
@@ -711,8 +711,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   .hm-cell { border-radius: 3px; font-weight: 700; cursor: pointer !important; }
   .hm-cell:hover { outline: 1px solid var(--cyan); }
   .funnel-row { display: grid; grid-template-columns: 140px 1fr 56px; align-items: center; gap: 10px; margin-bottom: 8px; font-family: var(--mono); font-size: 11px; }
-  .funnel-bar { height: 16px; background: #0B1220; border: 1px solid var(--border); border-radius: 3px; overflow: hidden; }
-  .funnel-fill { height: 100%; display: flex; align-items: center; padding-left: 6px; font-size: 9.5px; color: #05080F; font-weight: 800; }
+  .funnel-bar { height: 16px; background: #11141B; border: 1px solid var(--border); border-radius: 3px; overflow: hidden; }
+  .funnel-fill { height: 100%; display: flex; align-items: center; padding-left: 6px; font-size: 9.5px; color: #090A0D; font-weight: 800; }
 
   /* Command Palette */
   .cmdk-bg {
@@ -728,7 +728,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   .cmdk-bg.open { display: flex; }
   .cmdk {
     width: min(620px, 92vw);
-    background: #0A101D;
+    background: #12151C;
     border: 1px solid var(--border-bright);
     border-radius: 7px;
     box-shadow: 0 28px 60px rgba(0, 0, 0, 0.75);
@@ -737,7 +737,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   .cmdk input {
     width: 100%;
     padding: 13px 16px;
-    background: #070B14;
+    background: #0C0D11;
     border: none;
     border-bottom: 1px solid var(--border);
     color: var(--strong);
@@ -763,7 +763,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     position: fixed;
     right: 18px;
     bottom: 18px;
-    background: #065F46;
+    background: #14532D;
     border: 1px solid var(--emerald);
     color: #ECFDF5;
     padding: 7px 12px;
@@ -826,12 +826,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <aside class="sidebar">
       <div class="brand-box">
         <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <rect x="1" y="1" width="26" height="26" rx="5" fill="#0A1628" stroke="#22D3EE" stroke-opacity="0.5"/>
-          <circle cx="14" cy="14" r="9" stroke="#22D3EE" stroke-opacity="0.3" stroke-width="1"/>
-          <circle cx="14" cy="14" r="5" stroke="#22D3EE" stroke-opacity="0.55" stroke-width="1"/>
-          <line x1="14" y1="14" x2="21" y2="8" stroke="#22D3EE" stroke-width="1.5"/>
-          <circle cx="14" cy="14" r="1.8" fill="#10B981"/>
-          <circle cx="19" cy="10" r="1.6" fill="#F43F5E"/>
+          <rect x="1" y="1" width="26" height="26" rx="5" fill="#17140E" stroke="#E5A93B" stroke-opacity="0.5"/>
+          <circle cx="14" cy="14" r="9" stroke="#E5A93B" stroke-opacity="0.3" stroke-width="1"/>
+          <circle cx="14" cy="14" r="5" stroke="#E5A93B" stroke-opacity="0.55" stroke-width="1"/>
+          <line x1="14" y1="14" x2="21" y2="8" stroke="#E5A93B" stroke-width="1.5"/>
+          <circle cx="14" cy="14" r="1.8" fill="#22C55E"/>
+          <circle cx="19" cy="10" r="1.6" fill="#EF4444"/>
         </svg>
         <div>
           <div class="brand-name">SIGNAL<span>RADAR</span></div>
@@ -1055,38 +1055,38 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             <svg viewBox="0 0 980 124" width="100%" height="124">
               <defs>
                 <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M0,1 L9,5 L0,9 Z" fill="#22D3EE"/>
+                  <path d="M0,1 L9,5 L0,9 Z" fill="#E5A93B"/>
                 </marker>
               </defs>
-              <rect x="10" y="18" width="155" height="88" rx="5" fill="#0B1322" stroke="#3B82F6"/>
+              <rect x="10" y="18" width="155" height="88" rx="5" fill="#12151C" stroke="#60A5FA"/>
               <text x="87" y="42" fill="#60A5FA" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">PUBLIC APIS</text>
               <text x="87" y="61" fill="#CBD5E1" font-family="monospace" font-size="10" text-anchor="middle">BOAMP OpenData</text>
               <text x="87" y="76" fill="#CBD5E1" font-family="monospace" font-size="10" text-anchor="middle">TED Europa v3</text>
               <text x="87" y="91" fill="#CBD5E1" font-family="monospace" font-size="10" text-anchor="middle">data.gouv.fr</text>
 
-              <line x1="165" y1="62" x2="195" y2="62" stroke="#22D3EE" stroke-width="1.5" marker-end="url(#arr)"/>
-              <rect x="198" y="18" width="155" height="88" rx="5" fill="#0B1322" stroke="#22D3EE"/>
-              <text x="275" y="42" fill="#22D3EE" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">NORMALIZE &amp; DEDUP</text>
+              <line x1="165" y1="62" x2="195" y2="62" stroke="#E5A93B" stroke-width="1.5" marker-end="url(#arr)"/>
+              <rect x="198" y="18" width="155" height="88" rx="5" fill="#12151C" stroke="#E5A93B"/>
+              <text x="275" y="42" fill="#E5A93B" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">NORMALIZE &amp; DEDUP</text>
               <text x="275" y="62" fill="#CBD5E1" font-family="monospace" font-size="10" text-anchor="middle">Unified JSON schema</text>
               <text x="275" y="77" fill="#CBD5E1" font-family="monospace" font-size="10" text-anchor="middle">URL / ID fingerprint</text>
               <text x="275" y="92" fill="#CBD5E1" font-family="monospace" font-size="10" text-anchor="middle">Country ISO-3 map</text>
 
-              <line x1="353" y1="62" x2="383" y2="62" stroke="#22D3EE" stroke-width="1.5" marker-end="url(#arr)"/>
-              <rect x="386" y="18" width="155" height="88" rx="5" fill="#0B1322" stroke="#818CF8"/>
-              <text x="463" y="42" fill="#A5B4FC" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">4-FACTOR SCORER</text>
+              <line x1="353" y1="62" x2="383" y2="62" stroke="#E5A93B" stroke-width="1.5" marker-end="url(#arr)"/>
+              <rect x="386" y="18" width="155" height="88" rx="5" fill="#12151C" stroke="#60A5FA"/>
+              <text x="463" y="42" fill="#F5C76B" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">4-FACTOR SCORER</text>
               <text x="463" y="62" fill="#CBD5E1" font-family="monospace" font-size="10" text-anchor="middle">Keyword fit (35 pts)</text>
               <text x="463" y="77" fill="#CBD5E1" font-family="monospace" font-size="10" text-anchor="middle">Recency &amp; Window</text>
               <text x="463" y="92" fill="#CBD5E1" font-family="monospace" font-size="10" text-anchor="middle">Source priority</text>
 
-              <line x1="541" y1="62" x2="571" y2="62" stroke="#22D3EE" stroke-width="1.5" marker-end="url(#arr)"/>
-              <rect x="574" y="18" width="155" height="88" rx="5" fill="#0B1322" stroke="#10B981"/>
-              <text x="651" y="42" fill="#34D399" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">OPSEC &amp; QA GATE</text>
+              <line x1="541" y1="62" x2="571" y2="62" stroke="#E5A93B" stroke-width="1.5" marker-end="url(#arr)"/>
+              <rect x="574" y="18" width="155" height="88" rx="5" fill="#12151C" stroke="#22C55E"/>
+              <text x="651" y="42" fill="#4ADE80" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">OPSEC &amp; QA GATE</text>
               <text x="651" y="62" fill="#CBD5E1" font-family="monospace" font-size="10" text-anchor="middle">Denylist scan</text>
               <text x="651" y="77" fill="#CBD5E1" font-family="monospace" font-size="10" text-anchor="middle">Canonical link check</text>
               <text x="651" y="92" fill="#CBD5E1" font-family="monospace" font-size="10" text-anchor="middle">Zero-PII validation</text>
 
-              <line x1="729" y1="62" x2="759" y2="62" stroke="#22D3EE" stroke-width="1.5" marker-end="url(#arr)"/>
-              <rect x="762" y="18" width="206" height="88" rx="5" fill="#0B1322" stroke="#F59E0B"/>
+              <line x1="729" y1="62" x2="759" y2="62" stroke="#E5A93B" stroke-width="1.5" marker-end="url(#arr)"/>
+              <rect x="762" y="18" width="206" height="88" rx="5" fill="#12151C" stroke="#EAB308"/>
               <text x="865" y="42" fill="#FCD34D" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">AUTO-PUBLISH EDGE</text>
               <text x="865" y="62" fill="#CBD5E1" font-family="monospace" font-size="10" text-anchor="middle">GitHub Actions Cron</text>
               <text x="865" y="77" fill="#CBD5E1" font-family="monospace" font-size="10" text-anchor="middle">Mon 07:00 CET (06 UTC)</text>
@@ -1232,7 +1232,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   };
 
   const scoreCls = (n) => n >= 70 ? "s-high" : n >= 55 ? "s-mid" : "s-low";
-  const scoreColor = (n) => n >= 70 ? "#10B981" : n >= 55 ? "#22D3EE" : "#F59E0B";
+  const scoreColor = (n) => n >= 70 ? "#22C55E" : n >= 55 ? "#E5A93B" : "#EAB308";
 
   function toggleSave(id, e) {
     if (e) e.stopPropagation();
@@ -1375,18 +1375,18 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     const byC = STATS.by_country || {};
     const maxC = Math.max(...Object.values(byC), 1);
     const gridLines = [];
-    for (let x = 40; x < 640; x += 60) gridLines.push(`<line x1="${x}" y1="0" x2="${x}" y2="310" stroke="#111C2D" stroke-width="1"/>`);
-    for (let y = 30; y < 310; y += 50) gridLines.push(`<line x1="0" y1="${y}" x2="640" y2="${y}" stroke="#111C2D" stroke-width="1"/>`);
-    const landmass = `<path d="M112,248 L145,212 L195,198 L225,165 L258,136 L300,118 L322,92 L352,48 L412,30 L478,42 L510,92 L505,152 L538,200 L520,256 L472,276 L432,248 L398,218 L368,242 L348,274 L322,240 L292,226 L236,232 L194,268 L138,276 Z" fill="#0B1322" stroke="#1E304D" stroke-width="1.2"/>`;
-    const ukPath = `<path d="M180,104 L212,92 L226,134 L196,154 L176,138 Z" fill="#0B1322" stroke="#1E304D" stroke-width="1.2"/>`;
+    for (let x = 40; x < 640; x += 60) gridLines.push(`<line x1="${x}" y1="0" x2="${x}" y2="310" stroke="#1A1E28" stroke-width="1"/>`);
+    for (let y = 30; y < 310; y += 50) gridLines.push(`<line x1="0" y1="${y}" x2="640" y2="${y}" stroke="#1A1E28" stroke-width="1"/>`);
+    const landmass = `<path d="M112,248 L145,212 L195,198 L225,165 L258,136 L300,118 L322,92 L352,48 L412,30 L478,42 L510,92 L505,152 L538,200 L520,256 L472,276 L432,248 L398,218 L368,242 L348,274 L322,240 L292,226 L236,232 L194,268 L138,276 Z" fill="#12151C" stroke="#2E3444" stroke-width="1.2"/>`;
+    const ukPath = `<path d="M180,104 L212,92 L226,134 L196,154 L176,138 Z" fill="#12151C" stroke="#2E3444" stroke-width="1.2"/>`;
     const links = Object.keys(byC).filter((c) => c !== "FRA" && COUNTRY_COORDS[c]).map((c) => {
       const [tx, ty] = COUNTRY_COORDS[c];
-      return `<line x1="242" y1="198" x2="${tx}" y2="${ty}" stroke="#22D3EE" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 3"/>`;
+      return `<line x1="242" y1="198" x2="${tx}" y2="${ty}" stroke="#E5A93B" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 3"/>`;
     }).join("");
     const nodes = Object.entries(byC).filter(([c]) => COUNTRY_COORDS[c]).map(([c, count]) => {
       const [x, y, name] = COUNTRY_COORDS[c];
       const r = 6 + Math.sqrt(count / maxC) * 16;
-      const col = c === "FRA" ? "#22D3EE" : count >= 4 ? "#10B981" : "#818CF8";
+      const col = c === "FRA" ? "#E5A93B" : count >= 4 ? "#22C55E" : "#60A5FA";
       return `<g class="geo-node" data-country="${c}" data-name="${esc(name)}" data-count="${count}">
         <circle cx="${x}" cy="${y}" r="${r + 5}" fill="${col}" fill-opacity="0.12"/>
         <circle cx="${x}" cy="${y}" r="${r}" fill="${col}" fill-opacity="0.32" stroke="${col}" stroke-width="1.4"/>
@@ -1418,17 +1418,17 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     // Deadline Horizon SVG + Urgent 6
     const openSigs = SIGNALS.filter(isOpen).sort((a, b) => a.deadline.localeCompare(b.deadline));
     const buckets = [
-      { label: "≤14d", count: openSigs.filter((s) => daysUntil(s.deadline) <= 14).length, col: "#F43F5E" },
-      { label: "15–30d", count: openSigs.filter((s) => { const d = daysUntil(s.deadline); return d > 14 && d <= 30; }).length, col: "#F59E0B" },
-      { label: "31–60d", count: openSigs.filter((s) => { const d = daysUntil(s.deadline); return d > 30 && d <= 60; }).length, col: "#22D3EE" },
-      { label: "60d+", count: openSigs.filter((s) => daysUntil(s.deadline) > 60).length, col: "#10B981" },
+      { label: "≤14d", count: openSigs.filter((s) => daysUntil(s.deadline) <= 14).length, col: "#EF4444" },
+      { label: "15–30d", count: openSigs.filter((s) => { const d = daysUntil(s.deadline); return d > 14 && d <= 30; }).length, col: "#EAB308" },
+      { label: "31–60d", count: openSigs.filter((s) => { const d = daysUntil(s.deadline); return d > 30 && d <= 60; }).length, col: "#E5A93B" },
+      { label: "60d+", count: openSigs.filter((s) => daysUntil(s.deadline) > 60).length, col: "#22C55E" },
     ];
     const hMax = Math.max(...buckets.map((b) => b.count), 1);
     document.getElementById("horizon-svg").innerHTML = buckets.map((b, i) => {
       const y = 6 + i * 17;
       const w = Math.max((b.count / hMax) * 280, 3);
       return `<text x="0" y="${y + 10}" fill="#94A3B8" font-family="monospace" font-size="10">${b.label}</text>
-              <rect x="52" y="${y}" width="280" height="11" rx="2" fill="#101827"/>
+              <rect x="52" y="${y}" width="280" height="11" rx="2" fill="#171A21"/>
               <rect x="52" y="${y}" width="${w}" height="11" rx="2" fill="${b.col}"/>
               <text x="342" y="${y + 10}" fill="#F8FAFC" font-family="monospace" font-size="10" font-weight="700">${b.count}</text>`;
     }).join("");
@@ -1639,7 +1639,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const v = matrix[`${cc}|${sec}`] || 0;
         const alpha = v === 0 ? 0.03 : 0.14 + (v / maxVal) * 0.62;
         const col = v === 0 ? "var(--dim)" : "#F8FAFC";
-        return `<td class="hm-cell" data-cc="${esc(cc)}" data-sec="${esc(sec)}" style="background:rgba(34,211,238,${alpha.toFixed(2)});color:${col};">${v || "·"}</td>`;
+        return `<td class="hm-cell" data-cc="${esc(cc)}" data-sec="${esc(sec)}" style="background:rgba(229,169,59,${alpha.toFixed(2)});color:${col};">${v || "·"}</td>`;
       }).join("");
       return `<tr><td><span class="badge b-cc">${esc(cc)}</span></td>${cells}<td style="color:var(--cyan);font-weight:700;">${tot}</td></tr>`;
     }).join("")}</tbody>`;
@@ -1667,11 +1667,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       const x = 32 + i * 68;
       const h = (b.n / maxN) * 150;
       const y = 180 - h;
-      const col = b.lo >= 70 ? "#10B981" : b.lo >= 50 ? "#22D3EE" : "#F59E0B";
+      const col = b.lo >= 70 ? "#22C55E" : b.lo >= 50 ? "#E5A93B" : "#EAB308";
       return `<rect x="${x}" y="${y}" width="46" height="${h}" rx="3" fill="${col}" fill-opacity="0.78"/>
               <text x="${x + 23}" y="${y - 6}" fill="#F8FAFC" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">${b.n}</text>
               <text x="${x + 23}" y="198" fill="#94A3B8" font-family="monospace" font-size="10" text-anchor="middle">${b.l}</text>`;
-    }).join("") + `<line x1="20" y1="180" x2="444" y2="180" stroke="#25344E" stroke-width="1"/>`;
+    }).join("") + `<line x1="20" y1="180" x2="444" y2="180" stroke="#323846" stroke-width="1"/>`;
 
     // Top buyers leaderboard
     const buyerCounts = Object.entries(SIGNALS.reduce((acc, s) => {
@@ -1686,7 +1686,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           <span style="color:var(--strong);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:85%;">${esc(name)}</span>
           <span class="num" style="color:var(--cyan);font-weight:700;">${cnt}</span>
         </div>
-        <div class="micro-bar" style="height:4px;"><span style="width:${(cnt / maxB) * 100}%;background:#22D3EE;"></span></div>
+        <div class="micro-bar" style="height:4px;"><span style="width:${(cnt / maxB) * 100}%;background:#E5A93B;"></span></div>
       </div>`
     ).join("");
 
@@ -1696,10 +1696,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     const ops = ded - (STATS.opsec_filtered_out || 0);
     const live = STATS.total_signals || SIGNALS.length;
     const steps = [
-      ["Raw API Records", raw, "#3B82F6"],
-      ["Post-Deduplication", ded, "#818CF8"],
-      ["Post-OPSEC Gate", ops, "#22D3EE"],
-      ["Published Signals", live, "#10B981"],
+      ["Raw API Records", raw, "#60A5FA"],
+      ["Post-Deduplication", ded, "#60A5FA"],
+      ["Post-OPSEC Gate", ops, "#E5A93B"],
+      ["Published Signals", live, "#22C55E"],
     ];
     document.getElementById("funnel-box").innerHTML = steps.map(([label, val, col]) =>
       `<div class="funnel-row">
