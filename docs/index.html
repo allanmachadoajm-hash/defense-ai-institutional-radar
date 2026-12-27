@@ -375,37 +375,144 @@
   /* KPI CARDS */
   .kpi-strip {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-bottom: 18px;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
   }
   .kpi {
     background: var(--surface);
     border: 1px solid var(--border);
     border-top: 3px solid var(--orange);
     border-radius: 3px;
-    padding: 14px 16px;
+    padding: 11px 12px;
   }
   .kpi.green { border-top-color: var(--green); }
   .kpi.red { border-top-color: var(--red); }
   .kpi.blue { border-top-color: var(--blue); }
   .kpi-label {
     font-family: var(--mono);
-    font-size: 10.5px;
+    font-size: 9.5px;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     color: var(--muted);
   }
   .kpi-val {
     font-family: var(--mono);
-    font-size: 28px;
+    font-size: 22px;
     font-weight: 800;
     color: var(--white);
-    line-height: 1.15;
-    margin: 4px 0 3px;
+    line-height: 1.2;
+    margin: 3px 0 2px;
     font-variant-numeric: tabular-nums;
   }
-  .kpi-sub { font-size: 11.5px; color: var(--dim); }
+  .kpi-sub { font-size: 10.5px; color: var(--dim); }
+
+  /* AUTO EXECUTIVE BRIEFING BAR */
+  .exec-brief-bar {
+    background: linear-gradient(90deg, rgba(255,128,0,0.08), #0D0E12 45%);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--orange);
+    border-radius: 3px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    font-size: 12px;
+  }
+  .eb-col strong { color: var(--white); }
+  .eb-k {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--orange);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 2px;
+  }
+  .eb-link {
+    background: transparent;
+    border: none;
+    color: var(--orange);
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 12px;
+    padding: 0;
+  }
+
+  /* PRIORITY P1 / P2 / P3 PILLS */
+  .p-p1 { background: var(--red-soft); color: #FF6B63; border: 1px solid rgba(255,59,48,0.45); }
+  .p-p2 { background: var(--orange-soft); color: var(--orange); border: 1px solid rgba(255,128,0,0.42); }
+  .p-p3 { background: #1B1E28; color: #9CA3AF; border: 1px solid var(--border-hi); }
+  .p-meta { background: #10131B; color: #93C5FD; border: 1px solid #263146; }
+
+  /* TAG CLOUD */
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 9px;
+    border-radius: 3px;
+    background: #14161D;
+    border: 1px solid var(--border-hi);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .tag-btn:hover { border-color: var(--orange); color: var(--white); background: var(--orange-soft); }
+  .tag-btn span { color: var(--orange); font-weight: 700; }
+
+  /* CODIR PRINT MODAL */
+  .codir-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.86);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 250;
+  }
+  .codir-bg.open { display: flex; }
+  .codir-sheet {
+    width: min(980px, 96vw);
+    max-height: 92vh;
+    overflow-y: auto;
+    background: #FFFFFF;
+    color: #0F172A;
+    border-radius: 4px;
+    box-shadow: 0 28px 70px rgba(0,0,0,0.85);
+    padding: 24px 28px;
+  }
+  .codir-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    border-bottom: 3px solid #FF8000;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+  }
+  .codir-sheet h2 { font-size: 20px; color: #0F172A; margin-bottom: 2px; }
+  .codir-kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 14px; }
+  .codir-kpi { background: #F8FAFC; border: 1px solid #CBD5E1; border-top: 2px solid #0F172A; padding: 7px 9px; border-radius: 3px; }
+  .codir-kpi .ck { font-size: 9px; text-transform: uppercase; color: #475569; font-weight: 700; }
+  .codir-kpi .cv { font-family: var(--mono); font-size: 16px; font-weight: 800; color: #0F172A; }
+  .codir-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 8px; }
+  .codir-table th { background: #0F172A; color: #FFFFFF; padding: 6px 7px; font-size: 9.5px; text-align: left; }
+  .codir-table td { padding: 6px 7px; border-bottom: 1px solid #E2E8F0; color: #1E293B; vertical-align: top; }
+  .codir-actions { display: flex; gap: 8px; }
+  .codir-btn { padding: 6px 12px; border-radius: 3px; border: 1px solid #0F172A; background: #0F172A; color: #FFFFFF; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .codir-btn.alt { background: #FFFFFF; color: #0F172A; }
+  @media print {
+    body { background: #FFFFFF !important; }
+    .shell, .cmd-bg, .toast { display: none !important; }
+    .codir-bg { position: static; display: block !important; background: #FFFFFF; padding: 0; }
+    .codir-sheet { width: 100%; max-height: none; box-shadow: none; padding: 0; }
+    .codir-actions { display: none !important; }
+  }
 
   /* PANELS */
   .panel {
@@ -732,6 +839,7 @@
 
     <div class="top-right">
       <button class="cmd-trigger" id="cmd-open"><span>Search tenders, agencies…</span><span class="kbd">Ctrl+K</span></button>
+      <button class="btn" id="codir-open">Brief CODIR</button>
       <div class="exp-wrap">
         <button class="btn btn-orange" id="exp-toggle">Export ▾</button>
         <div class="exp-menu" id="exp-menu">
@@ -775,6 +883,8 @@
 
       <div class="kpi-strip" id="f1-kpis"></div>
 
+      <div class="exec-brief-bar" id="f1-exec-brief"></div>
+
       <div class="brief-grid">
         <div class="panel">
           <div class="panel-hd">
@@ -795,6 +905,13 @@
             <div class="panel-bd">
               <svg id="f1-horizon" viewBox="0 0 380 86" width="100%" height="86"></svg>
               <div class="sec-grid" id="f1-shortcuts"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-hd"><span>Chronological Activity &amp; Deadlines</span><span class="meta">Dec 2026 – Mar 2027</span></div>
+            <div class="panel-bd">
+              <svg id="f1-timeline" viewBox="0 0 380 120" width="100%" height="120"></svg>
             </div>
           </div>
         </div>
@@ -822,8 +939,14 @@
           </div>
           <div class="f-row" style="justify-content:space-between;">
             <div id="sector-tabs" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
-            <div style="display:flex;align-items:center;gap:6px;">
-              <button class="tab-chip" id="f-open-only">Open to Bid Only</button>
+            <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+              <div id="prio-chips" style="display:flex;gap:4px;">
+                <button class="tab-chip active" data-prio="ALL">All P</button>
+                <button class="tab-chip" data-prio="P1">P1</button>
+                <button class="tab-chip" data-prio="P2">P2</button>
+                <button class="tab-chip" data-prio="P3">P3</button>
+              </div>
+              <button class="tab-chip" id="f-open-only">Open Only</button>
               <span class="num" style="font-size:11.5px;color:var(--muted);"><strong id="desk-count" style="color:var(--orange);">0</strong> results</span>
               <button class="btn btn-sm" id="f-reset">Clear</button>
             </div>
@@ -873,6 +996,21 @@
           <div class="panel-hd"><span>Country × Sector Matrix</span><span class="meta">Click cell to drill down</span></div>
           <div class="panel-bd" style="overflow-x:auto;">
             <table class="hm" id="f3-heatmap"></table>
+          </div>
+        </div>
+      </div>
+
+      <div class="geo-grid">
+        <div class="panel">
+          <div class="panel-hd"><span>Source × Sector Breakdown</span><span class="meta">BOAMP FR vs TED EU vs Institutional</span></div>
+          <div class="panel-bd" style="overflow-x:auto;">
+            <table class="hm" id="f3-src-sector"></table>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-hd"><span>Top Technical Tags</span><span class="meta">Click any tag to filter F2</span></div>
+          <div class="panel-bd">
+            <div class="tag-cloud" id="f3-tags"></div>
           </div>
         </div>
       </div>
@@ -966,6 +1104,11 @@
   </main>
 </div>
 
+<!-- PRINTABLE CODIR MODAL -->
+<div class="codir-bg" id="codir-modal">
+  <div class="codir-sheet" id="codir-sheet"></div>
+</div>
+
 <!-- COMMAND PALETTE -->
 <div class="cmd-bg" id="cmd-bg">
   <div class="cmd-box">
@@ -995,9 +1138,35 @@
     sector: "ALL",
     country: "ALL",
     source: "ALL",
+    prio: "ALL",
     openOnly: false,
     sort: "score_desc",
   };
+
+  function parseMeta(s) {
+    const sum = String(s.summary || "");
+    const typeM = sum.match(/Contract type:\s*([^·]+)/i);
+    const deptM = sum.match(/Dept:\s*([^·]+)/i);
+    const cpvM = sum.match(/CPV:\s*([0-9, ]+)/i);
+    const subTags = (s.tags || []).filter((t) => t && t !== s.sector);
+    return {
+      contractType: typeM ? typeM[1].trim().split(",")[0].trim() : "",
+      dept: deptM ? deptM[1].trim() : "",
+      cpv: cpvM ? cpvM[1].trim().split(",")[0].trim() : "",
+      subTags,
+    };
+  }
+
+  function getPriority(s) {
+    const du = daysTo(s.deadline);
+    if (du !== null && du >= 0 && (du <= 15 || s.score >= 73)) {
+      return { tier: "P1", label: "P1 ACTION", cls: "p-p1" };
+    }
+    if ((du !== null && du >= 0) || s.score >= 68) {
+      return { tier: "P2", label: "P2 QUALIFY", cls: "p-p2" };
+    }
+    return { tier: "P3", label: "P3 WATCH", cls: "p-p3" };
+  }
 
   const COORDS = {
     FRA: [242, 198, "France"], DEU: [338, 150, "Germany"], POL: [432, 134, "Poland"],
@@ -1059,6 +1228,7 @@
       if (filters.sector !== "ALL" && s.sector !== filters.sector) return false;
       if (filters.country !== "ALL" && s.country !== filters.country) return false;
       if (filters.source !== "ALL" && s.source !== filters.source) return false;
+      if (filters.prio !== "ALL" && getPriority(s).tier !== filters.prio) return false;
       if (filters.openOnly && !isOpen(s)) return false;
       if (filters.q) {
         const hay = `${s.id} ${s.title} ${s.buyer} ${s.sector} ${s.country} ${(s.tags || []).join(" ")}`.toLowerCase();
@@ -1102,23 +1272,51 @@
   function renderBriefing() {
     document.getElementById("sb-sync").textContent = (STATS.reference_date || (STATS.generated_at_utc || "").slice(0, 10));
     const openList = SIGNALS.filter(isOpen);
-    const closing14 = openList.filter((s) => daysTo(s.deadline) <= 14).length;
-    const highFit = SIGNALS.filter((s) => s.score >= 70).length;
-    const countries = Object.keys(STATS.by_country || {}).length;
+    const p1Count = SIGNALS.filter((s) => getPriority(s).tier === "P1").length;
+    const openDays = openList.map((s) => daysTo(s.deadline)).filter((d) => d !== null && d >= 0).sort((a, b) => a - b);
+    const medDays = openDays.length ? openDays[Math.floor(openDays.length / 2)] : 0;
+    const defCyber = SIGNALS.filter((s) => s.sector === "Defense & Dual-Use" || s.sector === "AI & Cyber").length;
+    const defCyberPct = Math.round((defCyber / Math.max(SIGNALS.length, 1)) * 100);
+    const avgOf = (src) => {
+      const arr = SIGNALS.filter((s) => s.source === src);
+      return arr.length ? Math.round(arr.reduce((a, b) => a + b.score, 0) / arr.length) : 0;
+    };
+    const countries = Object.keys(STATS.by_country || {});
+    const nonFr = SIGNALS.filter((s) => s.country !== "FRA").length;
+    const nonFrPct = Math.round((nonFr / Math.max(SIGNALS.length, 1)) * 100);
 
     const kpis = [
-      { l: "Open to Bid", v: openList.length, s: "Active submission windows", c: "green" },
-      { l: "Closing ≤ 14 Days", v: closing14, s: "Immediate review recommended", c: "red" },
-      { l: "High Strategic Fit", v: highFit, s: "Opportunities scoring 70+/100", c: "" },
-      { l: "Jurisdictions", v: countries, s: "France & European Union", c: "blue" },
+      { l: "P1 Action Immédiate", v: p1Count, s: "Urgent ≤15d or fit ≥73%", c: "red" },
+      { l: "Open to Bid", v: openList.length, s: `${Math.round((openList.length / Math.max(SIGNALS.length, 1)) * 100)}% of total corpus`, c: "green" },
+      { l: "Median Bid Window", v: `${medDays}d`, s: "Across active deadlines", c: "" },
+      { l: "Defense + Cyber", v: `${defCyberPct}%`, s: `${defCyber} / ${SIGNALS.length} signals`, c: "blue" },
+      { l: "Avg Fit FR / EU", v: `${avgOf("BOAMP")}/${avgOf("TED")}`, s: "BOAMP vs TED Europa", c: "" },
+      { l: "EU Footprint", v: `${countries.length}`, s: `${nonFrPct}% cross-border non-FR`, c: "blue" },
     ];
     document.getElementById("f1-kpis").innerHTML = kpis.map((k) =>
       `<div class="kpi ${k.c}"><div class="kpi-label">${k.l}</div><div class="kpi-val">${k.v}</div><div class="kpi-sub">${k.s}</div></div>`
     ).join("");
 
+    // Auto Executive Strategic Summary Bar
+    const secCounts = Object.entries(SIGNALS.reduce((a, s) => { a[s.sector] = (a[s.sector] || 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]);
+    const topSec = secCounts[0] || ["Defense & Dual-Use", 0];
+    const nonFrCountries = Object.entries(SIGNALS.reduce((a, s) => { if (s.country !== "FRA") a[s.country] = (a[s.country] || 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]);
+    const topNonFr = nonFrCountries[0] || ["DEU", 0];
+    const soonest = [...openList].sort((a, b) => a.deadline.localeCompare(b.deadline))[0];
+    document.getElementById("f1-exec-brief").innerHTML = `
+      <div class="eb-col"><div class="eb-k">Dominant Sector</div><strong>${esc(topSec[0])}</strong> leads with ${topSec[1]} notices (${Math.round((topSec[1] / Math.max(SIGNALS.length, 1)) * 100)}% share).</div>
+      <div class="eb-col"><div class="eb-k">Cross-Border Momentum</div><strong>${esc(topNonFr[0])}</strong> is the top non-FR hub (${topNonFr[1]} signals). ${nonFrPct}% of feed is international.</div>
+      <div class="eb-col"><div class="eb-k">Shortest Open Deadline</div>${soonest ? `<button class="eb-link" id="jump-soonest">${esc(soonest.buyer)} (${daysTo(soonest.deadline)}d left)</button> — ${esc(soonest.title.slice(0, 46))}…` : "No active deadlines."}</div>
+    `;
+    if (soonest) {
+      document.getElementById("jump-soonest").addEventListener("click", () => { selectedId = soonest.id; switchView("desk"); });
+    }
+
     const queue = [...SIGNALS].sort((a, b) => (isOpen(b) - isOpen(a)) || (b.score - a.score)).slice(0, 8);
     document.getElementById("priority-queue").innerHTML = queue.map((s) => {
       const du = daysTo(s.deadline);
+      const pr = getPriority(s);
+      const m = parseMeta(s);
       const dlBadge = du !== null && du >= 0
         ? `<span class="pill ${du <= 14 ? "p-red" : "p-green"}">OPEN · ${du}d</span>`
         : `<span class="pill p-inst">DATASET</span>`;
@@ -1128,10 +1326,11 @@
         <div style="min-width:0;">
           <div class="q-title">${esc(s.title)}</div>
           <div class="q-meta">
+            <span class="pill ${pr.cls}">${pr.tier}</span>
             <span class="pill ${srcPill(s.source)}">${esc(s.source_label)}</span>
-            <span>${esc(s.country)}</span>
-            <span>·</span>
-            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:260px;">${esc(s.buyer)}</span>
+            ${m.contractType ? `<span class="pill p-meta">${esc(m.contractType)}</span>` : ""}
+            ${m.dept ? `<span class="pill p-sec">Dept ${esc(m.dept.split(",")[0].trim())}</span>` : ""}
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:210px;">${esc(s.buyer)}</span>
             ${dlBadge}
           </div>
         </div>
@@ -1185,6 +1384,34 @@
     document.querySelectorAll("[data-sc-sec]").forEach((b) => {
       b.addEventListener("click", () => { filters.sector = b.dataset.scSec; switchView("desk"); });
     });
+
+    // Chronological Activity & Deadlines SVG Timeline (Dec 2026 - Mar 2027)
+    const months = [
+      { k: "2026-12", lbl: "Dec 26" },
+      { k: "2027-01", lbl: "Jan 27" },
+      { k: "2027-02", lbl: "Feb 27" },
+      { k: "2027-03", lbl: "Mar 27" },
+    ];
+    const pubCounts = months.map((m) => SIGNALS.filter((s) => (s.published_date || "").startsWith(m.k)).length);
+    const dlCounts = months.map((m) => SIGNALS.filter((s) => (s.deadline || "").startsWith(m.k)).length);
+    const tMax = Math.max(...pubCounts, ...dlCounts, 1);
+    const tlSvg = document.getElementById("f1-timeline");
+    if (tlSvg) {
+      tlSvg.innerHTML = months.map((m, i) => {
+        const x = 44 + i * 82;
+        const hp = Math.max(2, (pubCounts[i] / tMax) * 62);
+        const hd = Math.max(2, (dlCounts[i] / tMax) * 62);
+        return `
+          <rect x="${x}" y="${84 - hp}" width="22" height="${hp}" rx="2" fill="#3898FF"/>
+          <rect x="${x + 26}" y="${84 - hd}" width="22" height="${hd}" rx="2" fill="#FF8000"/>
+          <text x="${x + 11}" y="${79 - hp}" fill="#3898FF" font-family="monospace" font-size="9" text-anchor="middle">${pubCounts[i]}</text>
+          <text x="${x + 37}" y="${79 - hd}" fill="#FF8000" font-family="monospace" font-size="9" text-anchor="middle">${dlCounts[i]}</text>
+          <text x="${x + 24}" y="99" fill="#8A91A0" font-family="monospace" font-size="10" text-anchor="middle">${m.lbl}</text>`;
+      }).join("") + `
+        <line x1="28" y1="84" x2="366" y2="84" stroke="#34394A"/>
+        <rect x="28" y="109" width="8" height="6" fill="#3898FF"/><text x="40" y="115" fill="#8A91A0" font-family="monospace" font-size="9">Published</text>
+        <rect x="115" y="109" width="8" height="6" fill="#FF8000"/><text x="127" y="115" fill="#8A91A0" font-family="monospace" font-size="9">Submission Deadlines</text>`;
+    }
   }
 
   function initDeskControls() {
@@ -1210,6 +1437,7 @@
     document.getElementById("f-sort").value = filters.sort;
     document.getElementById("f-open-only").classList.toggle("active", filters.openOnly);
     document.querySelectorAll("[data-stab]").forEach((b) => b.classList.toggle("active", b.dataset.stab === filters.sector));
+    document.querySelectorAll("[data-prio]").forEach((b) => b.classList.toggle("active", b.dataset.prio === filters.prio));
   }
 
   function renderDesk() {
@@ -1225,13 +1453,15 @@
     tb.innerHTML = list.map((s) => {
       const trk = isTracked(s.id);
       const du = daysTo(s.deadline);
+      const pr = getPriority(s);
+      const m = parseMeta(s);
       const dlHtml = du !== null && du >= 0
         ? `<div class="num" style="color:${du <= 14 ? "#FF6B63" : "#39E75F"};font-weight:700;">${esc(s.deadline)}</div><div style="font-size:10.5px;color:var(--muted);">Closing in ${du}d</div>`
         : `<div class="num" style="color:var(--muted);">${esc(s.deadline || "Institutional")}</div>`;
       return `<tr class="${s.id === selectedId ? "selected" : ""}" data-id="${esc(s.id)}">
         <td style="text-align:center;"><button class="star ${trk ? "on" : ""}" data-star="${esc(s.id)}" title="Track in Bid Pipeline">${trk ? "★" : "☆"}</button></td>
-        <td><div class="match-box ${matchCls(s.score)}" style="font-size:11.5px;padding:3px;">${s.score}%</div></td>
-        <td><div class="t-title">${esc(s.title)}</div><div class="t-buyer">${esc(s.buyer)} · ${esc(s.sector)}</div></td>
+        <td><div class="match-box ${matchCls(s.score)}" style="font-size:11.5px;padding:3px;">${s.score}%</div><div style="text-align:center;margin-top:3px;"><span class="pill ${pr.cls}" style="font-size:9px;padding:0 4px;">${pr.tier}</span></div></td>
+        <td><div class="t-title">${esc(s.title)}</div><div class="t-buyer">${esc(s.buyer)} · ${esc(s.sector)}${m.contractType ? ` · <span style="color:#93C5FD;">${esc(m.contractType)}</span>` : ""}${m.dept ? ` · Dept ${esc(m.dept.split(",")[0].trim())}` : ""}</div></td>
         <td><span class="pill ${srcPill(s.source)}">${esc(s.source_label)}</span><div class="num" style="font-size:10.5px;color:var(--muted);margin-top:3px;">${esc(s.country)}</div></td>
         <td>${dlHtml}</td>
       </tr>`;
@@ -1262,13 +1492,18 @@
     const bd = s.score_breakdown || {};
     const entry = pipeline[s.id] || { stage: "Unreviewed", notes: "" };
     const trk = isTracked(s.id);
+    const pr = getPriority(s);
+    const meta = parseMeta(s);
 
     el.innerHTML = `
       <div class="dos-banner ${bCls}"><span>${bTxt}</span><span>${esc(s.id)}</span></div>
       <div class="dos-body">
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <span class="pill ${pr.cls}">${pr.label}</span>
           <span class="pill ${srcPill(s.source)}">${esc(s.source_label)}</span>
           <span class="pill p-sec">${esc(s.country)}</span>
+          ${meta.contractType ? `<span class="pill p-meta">${esc(meta.contractType)}</span>` : ""}
+          ${meta.dept ? `<span class="pill p-sec">Dept ${esc(meta.dept)}</span>` : ""}
           <span class="match-box ${matchCls(s.score)}" style="margin-left:auto;font-size:11.5px;padding:2px 8px;">${s.score}% FIT</span>
         </div>
         <div class="dos-title">${esc(s.title)}</div>
@@ -1436,6 +1671,55 @@
               <text x="${x + 24}" y="${174 - h}" fill="#FFFFFF" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">${b.n}</text>
               <text x="${x + 24}" y="198" fill="#8A91A0" font-family="monospace" font-size="10" text-anchor="middle">${b.l}</text>`;
     }).join("") + `<line x1="16" y1="180" x2="444" y2="180" stroke="#34394A"/>`;
+
+    // Source × Sector Matrix
+    const srcs = ["BOAMP", "TED", "INSTITUTIONAL"];
+    const srcTbl = document.getElementById("f3-src-sector");
+    if (srcTbl) {
+      srcTbl.innerHTML = `<thead><tr><th>Source</th>${sectors.map((s) => `<th>${esc(s.split(" ")[0])}</th>`).join("")}<th>Total</th><th>%</th></tr></thead><tbody>${
+        srcs.map((src) => {
+          const tot = SIGNALS.filter((s) => s.source === src).length;
+          const pct = Math.round((tot / Math.max(SIGNALS.length, 1)) * 100);
+          return `<tr><td><span class="pill ${srcPill(src)}">${src}</span></td>${
+            sectors.map((sec) => {
+              const v = SIGNALS.filter((s) => s.source === src && s.sector === sec).length;
+              return `<td class="hm-cell" data-ss-src="${src}" data-ss-sec="${esc(sec)}" style="color:${v ? "#FFFFFF" : "#5D6475"};">${v || "·"}</td>`;
+            }).join("")
+          }<td style="color:var(--orange);font-weight:700;">${tot}</td><td style="color:var(--muted);">${pct}%</td></tr>`;
+        }).join("")
+      }</tbody>`;
+      srcTbl.querySelectorAll(".hm-cell").forEach((td) => {
+        td.addEventListener("click", () => {
+          filters.source = td.dataset.ssSrc;
+          filters.sector = td.dataset.ssSec;
+          filters.country = "ALL";
+          filters.prio = "ALL";
+          switchView("desk");
+        });
+      });
+    }
+
+    // Clickable Technical Tags Cloud
+    const tagCounts = Object.entries(SIGNALS.reduce((acc, s) => {
+      (s.tags || []).forEach((t) => { acc[t] = (acc[t] || 0) + 1; });
+      return acc;
+    }, {})).sort((a, b) => b[1] - a[1]).slice(0, 14);
+    const tagBox = document.getElementById("f3-tags");
+    if (tagBox) {
+      tagBox.innerHTML = tagCounts.map(([t, n]) =>
+        `<button class="tag-btn" data-tag-q="${esc(t)}">${esc(t)} <span>${n}</span></button>`
+      ).join("");
+      tagBox.querySelectorAll("[data-tag-q]").forEach((b) => {
+        b.addEventListener("click", () => {
+          filters.q = b.dataset.tagQ;
+          filters.sector = "ALL";
+          filters.country = "ALL";
+          filters.source = "ALL";
+          filters.prio = "ALL";
+          switchView("desk");
+        });
+      });
+    }
   }
 
   function renderPipeline() {
@@ -1564,8 +1848,73 @@
   document.getElementById("f-country").addEventListener("change", (e) => { filters.country = e.target.value; renderDesk(); });
   document.getElementById("f-source").addEventListener("change", (e) => { filters.source = e.target.value; renderDesk(); });
   document.getElementById("f-sort").addEventListener("change", (e) => { filters.sort = e.target.value; renderDesk(); });
+  function openCodir() {
+    const openList = SIGNALS.filter(isOpen);
+    const p1 = SIGNALS.filter((s) => getPriority(s).tier === "P1").length;
+    const defCyber = SIGNALS.filter((s) => s.sector === "Defense & Dual-Use" || s.sector === "AI & Cyber").length;
+    const openDays = openList.map((s) => daysTo(s.deadline)).filter((d) => d !== null && d >= 0).sort((a, b) => a - b);
+    const med = openDays.length ? openDays[Math.floor(openDays.length / 2)] : 0;
+    const top10 = [...SIGNALS].sort((a, b) => (isOpen(b) - isOpen(a)) || (b.score - a.score)).slice(0, 10);
+    const sheet = document.getElementById("codir-sheet");
+    sheet.innerHTML = `
+      <div class="codir-top">
+        <div>
+          <div style="font-family:var(--mono);font-size:10px;color:#D97706;font-weight:800;letter-spacing:0.08em;">SIGNAL TERMINAL // BRIEF CODIR IMPRIMABLE</div>
+          <h2>Synthèse Exécutive — Marchés &amp; Signaux Institutionnels</h2>
+          <div style="font-size:11.5px;color:#475569;">Date de référence : <strong>${esc(REF_DATE)}</strong> · Sources publiques officielles : BOAMP (FR), TED Europa v3 (UE), data.gouv.fr</div>
+        </div>
+        <div class="codir-actions">
+          <button class="codir-btn" id="codir-print">Print / Save PDF</button>
+          <button class="codir-btn alt" id="codir-close">Close</button>
+        </div>
+      </div>
+      <div class="codir-kpis">
+        <div class="codir-kpi"><div class="ck">Total Signaux</div><div class="cv">${SIGNALS.length}</div></div>
+        <div class="codir-kpi"><div class="ck">P1 Action</div><div class="cv">${p1}</div></div>
+        <div class="codir-kpi"><div class="ck">Ouverts</div><div class="cv">${openList.length}</div></div>
+        <div class="codir-kpi"><div class="ck">Médiane Éch.</div><div class="cv">${med} j</div></div>
+        <div class="codir-kpi"><div class="ck">Défense+Cyber</div><div class="cv">${Math.round((defCyber / Math.max(SIGNALS.length, 1)) * 100)}%</div></div>
+        <div class="codir-kpi"><div class="ck">Pays</div><div class="cv">${Object.keys(STATS.by_country || {}).length}</div></div>
+      </div>
+      <table class="codir-table">
+        <thead><tr><th>Prio</th><th>Fit</th><th>Titre</th><th>Acheteur</th><th>Pays</th><th>Type</th><th>Clôture</th></tr></thead>
+        <tbody>${top10.map((s) => {
+          const pr = getPriority(s);
+          const m = parseMeta(s);
+          return `<tr>
+            <td><strong>${pr.tier}</strong></td>
+            <td class="num"><strong>${s.score}%</strong></td>
+            <td>${esc(s.title)}</td>
+            <td>${esc(s.buyer)}</td>
+            <td>${esc(s.country)}</td>
+            <td>${esc(m.contractType || "DATA")}</td>
+            <td class="num">${esc(s.deadline || "—")}</td>
+          </tr>`;
+        }).join("")}</tbody>
+      </table>
+      <div style="margin-top:14px;font-size:10px;color:#64748B;border-top:1px solid #CBD5E1;padding-top:8px;display:flex;justify-content:space-between;">
+        <span>Préparé via SIGNAL TERMINAL · Sources primaires vérifiées uniquement</span>
+        <span>https://allanmachadoajm-hash.github.io/defense-ai-institutional-radar/</span>
+      </div>
+    `;
+    document.getElementById("codir-modal").classList.add("open");
+    document.getElementById("codir-print").addEventListener("click", () => window.print());
+    document.getElementById("codir-close").addEventListener("click", () => document.getElementById("codir-modal").classList.remove("open"));
+  }
+
+  document.getElementById("codir-open").addEventListener("click", openCodir);
+  document.getElementById("codir-modal").addEventListener("click", (e) => {
+    if (e.target.id === "codir-modal") e.target.classList.remove("open");
+  });
+  document.querySelectorAll("[data-prio]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filters.prio = btn.dataset.prio;
+      syncDeskControls();
+      renderDesk();
+    });
+  });
   document.getElementById("f-open-only").addEventListener("click", () => { filters.openOnly = !filters.openOnly; syncDeskControls(); renderDesk(); });
-  document.getElementById("f-reset").addEventListener("click", () => { Object.assign(filters, { q: "", sector: "ALL", country: "ALL", source: "ALL", openOnly: false, sort: "score_desc" }); syncDeskControls(); renderDesk(); });
+  document.getElementById("f-reset").addEventListener("click", () => { Object.assign(filters, { q: "", sector: "ALL", country: "ALL", source: "ALL", prio: "ALL", openOnly: false, sort: "score_desc" }); syncDeskControls(); renderDesk(); });
   document.getElementById("pipe-seed").addEventListener("click", seedTop5);
   document.getElementById("pipe-export-btn").addEventListener("click", exportPipelineCsv);
 
