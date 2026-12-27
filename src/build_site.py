@@ -843,6 +843,55 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   .br-btn { padding: 6px 12px; border-radius: 5px; border: 1px solid #0F172A; background: #0F172A; color: #FFFFFF; font-size: 12px; font-weight: 600; cursor: pointer; }
   .br-btn.alt { background: #FFFFFF; color: #0F172A; }
 
+  /* PRIVATE APPLY DESK (HIDDEN — Ctrl+Shift+A) */
+  .ad-drawer {
+    width: min(760px, 96vw);
+    height: 100%;
+    background: var(--surface);
+    border-left: 1px solid var(--border-hi);
+    display: flex;
+    flex-direction: column;
+    box-shadow: -28px 0 70px rgba(0, 0, 0, 0.78);
+  }
+  .ad-tabs {
+    display: flex; gap: 4px; padding: 10px 18px 0;
+    border-bottom: 1px solid var(--border); background: #0C0F16;
+  }
+  .ad-tab {
+    padding: 8px 12px; background: transparent; border: none;
+    border-bottom: 2px solid transparent; color: var(--muted);
+    font-size: 12px; font-weight: 500; cursor: pointer;
+  }
+  .ad-tab.active { color: var(--text-hi); border-bottom-color: var(--accent); font-weight: 600; }
+  .ad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .ad-card {
+    background: var(--elevated); border: 1px solid var(--border);
+    border-radius: 6px; padding: 9px 11px; display: flex;
+    flex-direction: column; gap: 4px;
+  }
+  .ad-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .ad-lbl { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  .ad-val { font-size: 11.5px; color: var(--text-hi); word-break: break-all; line-height: 1.35; }
+  .ad-val.clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ad-tip {
+    background: var(--accent-soft); border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 6px; padding: 8px 11px; font-size: 11.5px; color: #BFDBFE; margin-bottom: 12px;
+  }
+  .ad-qrow {
+    background: var(--elevated); border: 1px solid var(--border);
+    border-radius: 7px; padding: 10px 12px; margin-bottom: 8px;
+  }
+  .ad-qhead { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
+  .ad-qactions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+  .ad-area {
+    width: 100%; min-height: 170px; background: var(--bg);
+    border: 1px solid var(--border-hi); border-radius: 6px;
+    padding: 11px 12px; color: var(--text-hi); font-size: 12.5px;
+    line-height: 1.5; resize: vertical; outline: none;
+  }
+  .ad-area:focus { border-color: var(--accent); }
+  @media (max-width: 720px) { .ad-grid { grid-template-columns: 1fr; } }
+
   .toast {
     position: fixed; right: 20px; bottom: 20px;
     background: var(--elevated);
@@ -1000,6 +1049,30 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <div class="cmd-box">
     <input id="cmd-in" type="text" autocomplete="off">
     <div class="cmd-list" id="cmd-list"></div>
+  </div>
+</div>
+
+<!-- PRIVATE APPLY DESK (NO VISIBLE BUTTON — Ctrl+Shift+A OR 5x LOGO CLICK) -->
+<div class="overlay drawer-wrap" id="apply-overlay" aria-hidden="true">
+  <div class="ad-drawer">
+    <div class="modal-hd">
+      <div>
+        <h2 style="font-size:14.5px;">Apply Desk <span style="font-family:var(--mono);font-size:10px;color:var(--accent-hi);font-weight:500;margin-left:6px;">Local Browser Vault</span></h2>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <input type="file" id="apply-import-input" accept=".json,application/json" style="display:none;">
+        <button class="btn btn-sm" id="apply-import-btn">Import Vault (.json)</button>
+        <button class="btn btn-subtle btn-sm" id="apply-export-btn">Export Vault</button>
+        <button class="btn btn-subtle btn-sm" id="apply-csv-btn">Export CSV</button>
+        <button class="btn btn-subtle btn-sm" id="apply-close">✕</button>
+      </div>
+    </div>
+    <div class="ad-tabs">
+      <button class="ad-tab active" data-adtab="quick">1. Quick Copy &amp; Files</button>
+      <button class="ad-tab" data-adtab="cover">2. Cover Note Generator</button>
+      <button class="ad-tab" data-adtab="queue">3. Portal Queue <span class="badge-count" id="ad-qcount">0</span></button>
+    </div>
+    <div class="modal-bd" id="apply-body"></div>
   </div>
 </div>
 
@@ -2102,6 +2175,351 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
   });
 
+  // =========================================================================
+  // PRIVATE APPLY DESK (HIDDEN — Ctrl+Shift+A / 5x logo click / ?apply=1)
+  // Zero personal data hardcoded; vault lives strictly in localStorage.
+  // =========================================================================
+  const AD_KEY = "defmonitor_v4_apply_vault";
+  let adTab = "quick";
+  let adStatusFilter = "ALL";
+  let adCoverState = {
+    company: "",
+    role: "",
+    track: "Defense & Dual-Use",
+    lang: "EN",
+    hook: "",
+  };
+  let logoClicks = [];
+
+  function loadVault() {
+    try {
+      const raw = localStorage.getItem(AD_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+  function saveVault(v) {
+    localStorage.setItem(AD_KEY, JSON.stringify(v));
+    const qc = document.getElementById("ad-qcount");
+    if (qc) qc.textContent = v && Array.isArray(v.portals) ? v.portals.length : 0;
+  }
+  function copyText(txt, msg) {
+    if (!txt) return;
+    navigator.clipboard.writeText(txt).then(() => toast(msg || "Copied"));
+  }
+  function addDaysIso(iso, days) {
+    const d = new Date(iso + "T00:00:00Z");
+    d.setUTCDate(d.getUTCDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+  function generateCoverNote(cfg, prof) {
+    const p = prof || {};
+    const comp = (cfg.company || "[Company]").trim();
+    const role = (cfg.role || (cfg.lang === "FR" ? "Affaires publiques / Stratégie" : "Public Affairs / Strategy")).trim();
+    const hook = (cfg.hook || "").trim();
+    const portfolioUrl = p.portfolio_url || (window.location.origin + window.location.pathname.replace(/[^/]*$/, "portfolio.html"));
+    const baseMon = p.monitor_url || (window.location.origin + window.location.pathname);
+    let deepUrl = baseMon;
+    if (cfg.track === "Defense & Dual-Use") deepUrl = `${baseMon}?tab=procurement&sector=Defense&sovereign=1&lang=${cfg.lang.toLowerCase()}`;
+    else if (cfg.track === "Semiconductors & Export") deepUrl = `${baseMon}?tab=regulatory&q=BIS&lang=${cfg.lang.toLowerCase()}`;
+    else deepUrl = `${baseMon}?tab=procurement&lang=${cfg.lang.toLowerCase()}`;
+
+    if (cfg.lang === "FR") {
+      return [
+        `Bonjour,`,
+        ``,
+        `Je candidate au poste « ${role} » chez ${comp}. Issu d’un parcours hybride affaires publiques et intelligence stratégique (Assemblée nationale, Préfecture des Hauts-de-Seine / France 2030, L’Oréal France, Puig Group, Master 2 Sorbonne Nouvelle sur les semi-conducteurs US–Chine), j’allie rédaction institutionnelle de niveau direction et automatisation OSINT / API.`,
+        hook ? `En vue des échéances 2027, je m’intéresse particulièrement à ${hook}.` : `En vue des échéances 2027, j’ai développé un moniteur autonome couvrant les marchés souverains (BOAMP, TED EU, EDF/EDIP), les attributions et les contrôles export U.S. BIS / EUR-Lex.`,
+        `Exemples concrets (accès direct, sans inscription) :`,
+        `— Monitor live pré-filtré pour votre secteur : ${deepUrl}`,
+        `— Portfolio & Brief Gallium/SiC (2 pages PDF) : ${portfolioUrl}`,
+        ``,
+        `Disponible immédiatement à Paris (mobilité France / UE), je serais ravi d’échanger 15 minutes.`,
+        `Bien cordialement,`,
+        `${p.name || ""}${p.phone ? " · " + p.phone : ""}${p.email ? " · " + p.email : ""}`.trim(),
+      ].join("\n");
+    }
+    return [
+      `Hello,`,
+      ``,
+      `I am applying for the ${role} role at ${comp}. My background bridges public affairs and strategic intelligence (French National Assembly, Prefecture of Hauts-de-Seine / France 2030, L’Oréal France, Puig Group, MA Political Economy on US–China wide-bandgap semiconductors) with hands-on Python, API, and OSINT automation.`,
+      hook ? `With 2027 milestones approaching, I built my work directly around issues such as ${hook}.` : `Ahead of 2027 procurement and compliance milestones, I built a live institutional monitor tracking sovereign tenders (BOAMP, TED EU, EDF/EDIP), award winners, and U.S. BIS / EUR-Lex updates.`,
+      `Direct work samples (no login required):`,
+      `— Pre-filtered live Monitor for your sector: ${deepUrl}`,
+      `— Portfolio & 2-page Gallium/SiC Brief (PDF): ${portfolioUrl}`,
+      ``,
+      `Based in Paris with unrestricted EU work authorization and immediate availability. Happy to schedule a brief 15-minute conversation.`,
+      `Best regards,`,
+      `${p.name || ""}${p.phone ? " · " + p.phone : ""}${p.email ? " · " + p.email : ""}`.trim(),
+    ].join("\n");
+  }
+
+  function renderApplyDesk() {
+    const v = loadVault();
+    const qc = document.getElementById("ad-qcount");
+    qc.textContent = v && Array.isArray(v.portals) ? v.portals.length : 0;
+    document.querySelectorAll(".ad-tab").forEach((b) => b.classList.toggle("active", b.dataset.adtab === adTab));
+    const body = document.getElementById("apply-body");
+
+    if (!v) {
+      body.innerHTML = `<div style="border:1px solid var(--border-hi);background:var(--elevated);border-radius:8px;padding:24px;text-align:center;">
+        <div style="font-size:15px;font-weight:650;color:var(--text-hi);margin-bottom:6px;">Local Vault Not Loaded</div>
+        <div style="font-size:12.5px;color:var(--muted);max-width:480px;margin:0 auto 16px;">No private data is stored on this public site. Import your local vault JSON once — it stays strictly in this browser’s localStorage.</div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-primary" id="ad-empty-import">Import Vault (.json)</button>
+          <button class="btn" id="ad-empty-blank">Start Blank Vault</button>
+        </div>
+      </div>`;
+      document.getElementById("ad-empty-import").addEventListener("click", () => document.getElementById("apply-import-input").click());
+      document.getElementById("ad-empty-blank").addEventListener("click", () => {
+        saveVault({ version: "1.0", profile: {}, files: {}, portals: [] });
+        renderApplyDesk();
+      });
+      return;
+    }
+
+    const p = v.profile || {};
+    const f = v.files || {};
+
+    if (adTab === "quick") {
+      const fileItems = [
+        ["CV EN (PDF Path)", f.cv_en],
+        ["CV FR (PDF Path)", f.cv_fr],
+        ["Gallium / SiC Brief (PDF)", f.brief_pdf],
+        ["Offer Sheet EN (PDF)", f.offer_en],
+        ["Offer Sheet FR (PDF)", f.offer_fr],
+      ].filter(([, val]) => val);
+      const fieldItems = [
+        ["Email", p.email],
+        ["Phone", p.phone],
+        ["Location", p.location],
+        ["LinkedIn URL", p.linkedin],
+        ["Portfolio URL (1-Link)", p.portfolio_url],
+        ["Monitor — Defense Deep Link", p.monitor_defense_url],
+        ["Monitor — U.S. BIS Deep Link", p.monitor_bis_url],
+        ["EU Work Auth (EN)", p.work_auth_en],
+        ["EU Work Auth (FR)", p.work_auth_fr],
+        ["Languages (EN)", p.languages_en],
+        ["Languages (FR)", p.languages_fr],
+        ["Availability (EN)", p.availability_en],
+        ["Availability (FR)", p.availability_fr],
+        ["3-Line Pitch (EN)", p.pitch_en],
+        ["3-Line Pitch (FR)", p.pitch_fr],
+      ].filter(([, val]) => val);
+
+      body.innerHTML = `
+        <div class="ad-tip"><strong>Fast Upload Tip:</strong> Click any PDF path below → in the browser file picker press <span class="kbd">Ctrl+V</span> then <span class="kbd">Enter</span> (0.5s upload).</div>
+        <div class="dos-sec-k" style="margin-bottom:8px;">Local Upload Paths</div>
+        <div class="ad-grid">${fileItems.map(([lbl, val], i) => `
+          <div class="ad-card">
+            <div class="ad-card-top"><span class="ad-lbl">${esc(lbl)}</span><button class="btn btn-primary btn-sm" data-copy-file="${i}">Copy Path</button></div>
+            <div class="ad-val clamp" style="font-family:var(--mono);font-size:10.5px;">${esc(val)}</div>
+          </div>`).join("")}
+        </div>
+        <div class="dos-sec-k" style="margin:14px 0 8px;">1-Click ATS Fields</div>
+        <div class="ad-grid">${fieldItems.map(([lbl, val], i) => `
+          <div class="ad-card">
+            <div class="ad-card-top"><span class="ad-lbl">${esc(lbl)}</span><button class="btn btn-sm" data-copy-field="${i}">Copy</button></div>
+            <div class="ad-val clamp">${esc(val)}</div>
+          </div>`).join("")}
+        </div>
+      `;
+      body.querySelectorAll("[data-copy-file]").forEach((b) => b.addEventListener("click", () => copyText(fileItems[b.dataset.copyFile][1], `${fileItems[b.dataset.copyFile][0]} copied`)));
+      body.querySelectorAll("[data-copy-field]").forEach((b) => b.addEventListener("click", () => copyText(fieldItems[b.dataset.copyField][1], `${fieldItems[b.dataset.copyField][0]} copied`)));
+      return;
+    }
+
+    if (adTab === "cover") {
+      const note = generateCoverNote(adCoverState, p);
+      body.innerHTML = `
+        <div class="ad-grid">
+          <div><label class="ad-lbl">Company</label><input class="search-in" id="ad-c-comp" style="width:100%;margin-top:4px;" value="${esc(adCoverState.company)}" placeholder="e.g. Helsing"></div>
+          <div><label class="ad-lbl">Role</label><input class="search-in" id="ad-c-role" style="width:100%;margin-top:4px;" value="${esc(adCoverState.role)}" placeholder="e.g. Government Affairs"></div>
+          <div><label class="ad-lbl">Track / Deep Link</label><select class="sel" id="ad-c-track" style="width:100%;margin-top:4px;">
+            ${["Defense & Dual-Use", "Semiconductors & Export", "Public Affairs & Cabinet"].map((tr) => `<option value="${tr}" ${adCoverState.track === tr ? "selected" : ""}>${tr}</option>`).join("")}
+          </select></div>
+          <div><label class="ad-lbl">Language</label><select class="sel" id="ad-c-lang" style="width:100%;margin-top:4px;">
+            <option value="EN" ${adCoverState.lang === "EN" ? "selected" : ""}>English (EN)</option>
+            <option value="FR" ${adCoverState.lang === "FR" ? "selected" : ""}>Français (FR)</option>
+          </select></div>
+        </div>
+        <div style="margin-bottom:10px;"><label class="ad-lbl">Specific 2027 Hook (optional)</label><input class="search-in" id="ad-c-hook" style="width:100%;margin-top:4px;" value="${esc(adCoverState.hook)}" placeholder="e.g. EDF/EDIP 2027 alignment, EU 2021/821 export licensing..."></div>
+        <textarea class="ad-area" id="ad-c-out">${esc(note)}</textarea>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <button class="btn btn-primary" id="ad-c-copy">Copy Cover Note</button>
+          <button class="btn" id="ad-c-subj">Copy Subject / Headline</button>
+        </div>
+      `;
+      const refreshOut = () => { document.getElementById("ad-c-out").value = generateCoverNote(adCoverState, p); };
+      document.getElementById("ad-c-comp").addEventListener("input", (e) => { adCoverState.company = e.target.value; refreshOut(); });
+      document.getElementById("ad-c-role").addEventListener("input", (e) => { adCoverState.role = e.target.value; refreshOut(); });
+      document.getElementById("ad-c-track").addEventListener("change", (e) => { adCoverState.track = e.target.value; refreshOut(); });
+      document.getElementById("ad-c-lang").addEventListener("change", (e) => { adCoverState.lang = e.target.value; refreshOut(); });
+      document.getElementById("ad-c-hook").addEventListener("input", (e) => { adCoverState.hook = e.target.value; refreshOut(); });
+      document.getElementById("ad-c-copy").addEventListener("click", () => copyText(document.getElementById("ad-c-out").value, "Cover note copied"));
+      document.getElementById("ad-c-subj").addEventListener("click", () => {
+        const subj = `${adCoverState.role || "Public Affairs & Strategic Intelligence"} — ${p.name || "Allan Machado"} (${adCoverState.company || "Application"})`;
+        copyText(subj, "Subject copied");
+      });
+      return;
+    }
+
+    // Tab 3: Portal Queue
+    const portals = Array.isArray(v.portals) ? v.portals : [];
+    const statuses = ["ALL", "To Apply", "Applied", "Follow-up", "Interview", "Passed"];
+    const shown = portals.filter((x) => adStatusFilter === "ALL" || x.status === adStatusFilter);
+
+    body.innerHTML = `
+      <div style="display:grid;grid-template-columns:1.1fr 1.1fr 1.3fr 0.7fr auto;gap:6px;margin-bottom:10px;">
+        <input class="search-in" id="ad-add-comp" placeholder="Company" style="height:28px;font-size:11.5px;">
+        <input class="search-in" id="ad-add-role" placeholder="Role" style="height:28px;font-size:11.5px;">
+        <input class="search-in" id="ad-add-url" placeholder="https://careers..." style="height:28px;font-size:11.5px;">
+        <select class="sel" id="ad-add-lang" style="height:28px;font-size:11px;"><option value="EN">EN</option><option value="FR">FR</option></select>
+        <button class="btn btn-primary btn-sm" id="ad-add-btn" style="height:28px;">+ Add</button>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px;">
+        ${statuses.map((st) => `<button class="chip ${adStatusFilter === st ? "active" : ""}" data-adst="${esc(st)}">${esc(st)} (${st === "ALL" ? portals.length : portals.filter((x) => x.status === st).length})</button>`).join("")}
+      </div>
+      ${shown.map((item) => `
+        <div class="ad-qrow">
+          <div class="ad-qhead">
+            <div style="min-width:0;">
+              <div style="font-size:13px;font-weight:650;color:var(--text-hi);">${esc(item.company)} <span style="font-weight:400;color:var(--muted);">· ${esc(item.role || "")}</span></div>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:3px;font-size:10.5px;color:var(--muted);">
+                <span class="pill p-src">${esc(item.lang || "EN")}</span>
+                <span class="pill p-ent">${esc(item.track || "Defense & Dual-Use")}</span>
+                ${item.applied_date ? `<span class="num">Applied: ${esc(item.applied_date)}</span>` : ""}
+                ${item.followup_date ? `<span class="num" style="color:#FBBF24;">Follow-up: ${esc(item.followup_date)}</span>` : ""}
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <select class="sel" data-q-status="${esc(item.id)}" style="height:25px;font-size:11px;">
+                ${statuses.slice(1).map((st) => `<option value="${st}" ${item.status === st ? "selected" : ""}>${st}</option>`).join("")}
+              </select>
+              <button class="btn btn-subtle btn-sm" data-q-del="${esc(item.id)}" style="height:25px;">✕</button>
+            </div>
+          </div>
+          <div class="ad-qactions">
+            <a class="btn btn-primary btn-sm" href="${esc(item.portal_url)}" target="_blank" rel="noopener">Open Portal ↗</a>
+            <button class="btn btn-sm" data-q-cover="${esc(item.id)}">Copy Cover</button>
+            <button class="btn btn-sm" data-q-cv="${esc(item.id)}">Copy CV (${esc(item.lang || "EN")})</button>
+            ${item.teardown_path ? `<button class="btn btn-sm" data-q-td="${esc(item.id)}">Copy Teardown PDF</button>` : ""}
+            <button class="btn btn-subtle btn-sm" data-q-edit="${esc(item.id)}">Edit in Generator</button>
+          </div>
+          <input class="search-in" data-q-note="${esc(item.id)}" value="${esc(item.notes || "")}" placeholder="Quick note..." style="width:100%;height:26px;font-size:11px;margin-top:7px;">
+        </div>`).join("")}
+    `;
+
+    body.querySelectorAll("[data-adst]").forEach((b) => b.addEventListener("click", () => { adStatusFilter = b.dataset.adst; renderApplyDesk(); }));
+    document.getElementById("ad-add-btn").addEventListener("click", () => {
+      const comp = document.getElementById("ad-add-comp").value.trim();
+      const role = document.getElementById("ad-add-role").value.trim();
+      const url = document.getElementById("ad-add-url").value.trim();
+      const lg = document.getElementById("ad-add-lang").value;
+      if (!comp) return;
+      v.portals.unshift({ id: "p_" + Date.now(), company: comp, role: role || "Public Affairs / Strategy", portal_url: url || "https://www.google.com/search?q=" + encodeURIComponent(comp + " careers"), track: "Defense & Dual-Use", lang: lg, hook: "", teardown_path: "", status: "To Apply", applied_date: "", followup_date: "", notes: "" });
+      saveVault(v); renderApplyDesk(); toast(`Added ${comp}`);
+    });
+    body.querySelectorAll("[data-q-status]").forEach((sel) => sel.addEventListener("change", (e) => {
+      const it = v.portals.find((x) => x.id === sel.dataset.qStatus);
+      if (!it) return;
+      it.status = e.target.value;
+      if (it.status === "Applied" && !it.applied_date) {
+        const td = new Date().toISOString().slice(0, 10);
+        it.applied_date = td;
+        it.followup_date = addDaysIso(td, 7);
+      }
+      saveVault(v); renderApplyDesk(); toast(`${it.company}: ${it.status}`);
+    }));
+    body.querySelectorAll("[data-q-note]").forEach((inp) => inp.addEventListener("change", (e) => {
+      const it = v.portals.find((x) => x.id === inp.dataset.qNote);
+      if (it) { it.notes = e.target.value; saveVault(v); toast("Note saved"); }
+    }));
+    body.querySelectorAll("[data-q-del]").forEach((btn) => btn.addEventListener("click", () => {
+      v.portals = v.portals.filter((x) => x.id !== btn.dataset.qDel);
+      saveVault(v); renderApplyDesk();
+    }));
+    body.querySelectorAll("[data-q-cover]").forEach((btn) => btn.addEventListener("click", () => {
+      const it = v.portals.find((x) => x.id === btn.dataset.qCover);
+      if (it) copyText(generateCoverNote(it, p), `${it.company} cover copied`);
+    }));
+    body.querySelectorAll("[data-q-cv]").forEach((btn) => btn.addEventListener("click", () => {
+      const it = v.portals.find((x) => x.id === btn.dataset.qCv);
+      const path = (it && it.lang === "FR") ? f.cv_fr : f.cv_en;
+      copyText(path || "", `CV ${(it && it.lang) || "EN"} path copied`);
+    }));
+    body.querySelectorAll("[data-q-td]").forEach((btn) => btn.addEventListener("click", () => {
+      const it = v.portals.find((x) => x.id === btn.dataset.qTd);
+      if (it && it.teardown_path) copyText(it.teardown_path, `${it.company} Teardown PDF path copied`);
+    }));
+    body.querySelectorAll("[data-q-edit]").forEach((btn) => btn.addEventListener("click", () => {
+      const it = v.portals.find((x) => x.id === btn.dataset.qEdit);
+      if (it) {
+        adCoverState = { company: it.company || "", role: it.role || "", track: it.track || "Defense & Dual-Use", lang: it.lang || "EN", hook: it.hook || "" };
+        adTab = "cover";
+        renderApplyDesk();
+      }
+    }));
+  }
+
+  function openApplyDesk() {
+    document.getElementById("apply-overlay").classList.add("open");
+    renderApplyDesk();
+  }
+  document.getElementById("apply-close").addEventListener("click", () => document.getElementById("apply-overlay").classList.remove("open"));
+  document.getElementById("apply-overlay").addEventListener("click", (e) => { if (e.target.id === "apply-overlay") e.target.classList.remove("open"); });
+  document.querySelectorAll(".ad-tab").forEach((b) => b.addEventListener("click", () => { adTab = b.dataset.adtab; renderApplyDesk(); }));
+  document.getElementById("apply-import-btn").addEventListener("click", () => document.getElementById("apply-import-input").click());
+  document.getElementById("apply-import-input").addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const obj = JSON.parse(String(reader.result || "{}"));
+        saveVault(obj);
+        renderApplyDesk();
+        toast("Vault imported locally");
+      } catch (_) {
+        toast("Invalid JSON vault");
+      }
+    };
+    reader.readAsText(file, "utf-8");
+    e.target.value = "";
+  });
+  document.getElementById("apply-export-btn").addEventListener("click", () => {
+    const v = loadVault();
+    if (!v) return;
+    download("apply_vault_backup.json", JSON.stringify(v, null, 2), "application/json");
+  });
+  document.getElementById("apply-csv-btn").addEventListener("click", () => {
+    const v = loadVault();
+    if (!v || !Array.isArray(v.portals)) return;
+    const cols = ["company", "role", "status", "lang", "track", "applied_date", "followup_date", "portal_url", "notes"];
+    const e = (x) => `"${String(x ?? "").replace(/"/g, '""')}"`;
+    download("portal_applications.csv", "\uFEFF" + [cols.join(","), ...v.portals.map((r) => cols.map((c) => e(r[c])).join(","))].join("\n"), "text/csv;charset=utf-8");
+  });
+
+  // Hidden triggers: Ctrl+Shift+A, 5x rapid click on brand logo, or ?apply=1
+  document.getElementById("brand-reset").addEventListener("click", () => {
+    const now = Date.now();
+    logoClicks = logoClicks.filter((ts) => now - ts < 2000);
+    logoClicks.push(now);
+    if (logoClicks.length >= 5) {
+      logoClicks = [];
+      openApplyDesk();
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "a") {
+      e.preventDefault();
+      const ov = document.getElementById("apply-overlay");
+      if (ov.classList.contains("open")) ov.classList.remove("open");
+      else openApplyDesk();
+    }
+  });
+
   // Boot
   applyUrlParams();
   saveSL();
@@ -2109,6 +2527,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   renderAnalystNote();
   renderTelemetry();
   switchTab(activeTab, true);
+  if (new URLSearchParams(window.location.search).get("apply") === "1") openApplyDesk();
 })();
 </script>
 </body>
