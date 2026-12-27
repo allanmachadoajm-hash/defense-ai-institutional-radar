@@ -1,19 +1,21 @@
 [
   {
     "date": "2026-12-27",
-    "total": 151,
+    "total": 164,
     "open_tenders": 28,
     "p1_count": 21,
     "awards": 32,
     "funding": 20,
-    "regulatory": 38,
+    "regulatory": 51,
     "disclosed_value_eur": 1422949610,
     "by_source": {
       "EU FUNDING": 20,
       "US BIS": 10,
       "BOAMP AWARD": 10,
+      "EUR-LEX": 5,
       "US ITAR/DoD": 10,
       "CERT-FR": 8,
+      "EC PRESS": 8,
       "BOAMP FR": 24,
       "EUROPARL": 10,
       "TED AWARD": 10,
@@ -23,10 +25,10 @@
       "UK GOV": 3
     },
     "by_sector": {
-      "Semiconductors & Critical Tech": 27,
-      "Defense & Dual-Use": 74,
-      "AI & Cyber": 43,
-      "Energy & Sovereignty": 7
+      "Semiconductors & Critical Tech": 32,
+      "Defense & Dual-Use": 80,
+      "AI & Cyber": 44,
+      "Energy & Sovereignty": 8
     }
   }
 ]

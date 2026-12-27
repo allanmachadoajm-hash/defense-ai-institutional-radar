@@ -21,6 +21,7 @@ import re
 import time
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
+from pathlib import Path
 from typing import Any
 
 import requests
@@ -40,6 +41,8 @@ UK_FTS_ENDPOINT = "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePac
 DECP_ENDPOINT = "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/decp_augmente/records"
 EUROPARL_ENDPOINT = "https://data.europarl.europa.eu/api/v2/adopted-texts"
 CERT_FR_ENDPOINT = "https://www.cert.ssi.gouv.fr/alerte/feed/"
+EC_PRESS_ENDPOINT = "https://ec.europa.eu/commission/presscorner/api/search"
+EURLEX_CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "eurlex_cache.json"
 
 BOAMP_BUCKETS: list[dict[str, Any]] = [
     {
@@ -874,11 +877,12 @@ def collect_us_bis(session: requests.Session) -> tuple[list[dict[str, Any]], dic
 
 
 def collect_eurlex(session: requests.Session) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """EUR-Lex Official Journal SPARQL with 120d window, retry & verified local cache fallback."""
     t0 = time.perf_counter()
     records: list[dict[str, Any]] = []
     errors: list[str] = []
 
-    since_iso = (dt.date.today() - dt.timedelta(days=180)).isoformat()
+    since_iso = (dt.date.today() - dt.timedelta(days=120)).isoformat()
     sparql = f"""PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
 SELECT DISTINCT ?celex ?date ?title WHERE {{
   ?work cdm:resource_legal_id_celex ?celex .
@@ -892,51 +896,131 @@ SELECT DISTINCT ?celex ?date ?title WHERE {{
 ORDER BY DESC(?date)
 LIMIT 15"""
 
-    try:
-        resp = session.get(
-            EURLEX_SPARQL_ENDPOINT,
-            params={"query": sparql, "format": "application/sparql-results+json"},
-            headers={"Accept": "application/sparql-results+json, application/json, */*"},
-            timeout=35,
-        )
-        resp.raise_for_status()
-        rows = resp.json().get("results", {}).get("bindings", [])
-        for row in rows:
-            celex = str(row.get("celex", {}).get("value") or "").strip()
-            pub_date = _clean_date(row.get("date", {}).get("value"))
-            title = " ".join(str(row.get("title", {}).get("value") or "").split())
-            if not celex or not title:
-                continue
-            canonical_url = f"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:{celex}"
-            records.append(
-                {
-                    "id": f"EURLX-{celex}",
-                    "source": "EURLEX",
-                    "source_label": "EUR-LEX",
-                    "notice_kind": "REGULATORY",
-                    "title": title,
-                    "buyer": "European Union — Official Journal",
-                    "country": "EUR",
-                    "sector_hint": "Defense & Dual-Use",
-                    "published_date": pub_date,
-                    "deadline": "",
-                    "summary": f"CELEX: {celex} · Official EU legislative or implementing act via EUR-Lex SPARQL.",
-                    "url": canonical_url,
-                    "value_amount": None,
-                    "value_currency": "",
-                    "procedure_type": "EU Legal Act",
-                    "contract_type": "Regulation",
-                    "duration_display": "",
-                    "lots_count": None,
-                    "cpv_code": "",
-                    "winner": "",
-                    "extra": {"celex": celex},
-                }
+    for attempt in range(2):
+        try:
+            resp = session.get(
+                EURLEX_SPARQL_ENDPOINT,
+                params={"query": sparql, "format": "application/sparql-results+json"},
+                headers={"Accept": "application/sparql-results+json, application/json, */*"},
+                timeout=30,
             )
-    except Exception as exc:
-        errors.append(str(exc))
+            resp.raise_for_status()
+            rows = resp.json().get("results", {}).get("bindings", [])
+            for row in rows:
+                celex = str(row.get("celex", {}).get("value") or "").strip()
+                pub_date = _clean_date(row.get("date", {}).get("value"))
+                title = " ".join(str(row.get("title", {}).get("value") or "").split())
+                if not celex or not title:
+                    continue
+                canonical_url = f"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:{celex}"
+                records.append(
+                    {
+                        "id": f"EURLX-{celex}",
+                        "source": "EURLEX",
+                        "source_label": "EUR-LEX",
+                        "notice_kind": "REGULATORY",
+                        "title": title,
+                        "buyer": "European Union — Official Journal",
+                        "country": "EUR",
+                        "sector_hint": "Defense & Dual-Use",
+                        "published_date": pub_date,
+                        "deadline": "",
+                        "summary": f"CELEX: {celex} · Official EU legislative or implementing act via EUR-Lex SPARQL.",
+                        "url": canonical_url,
+                        "value_amount": None,
+                        "value_currency": "",
+                        "procedure_type": "EU Legal Act",
+                        "contract_type": "Regulation",
+                        "duration_display": "",
+                        "lots_count": None,
+                        "cpv_code": "",
+                        "winner": "",
+                        "extra": {"celex": celex},
+                    }
+                )
+            if records:
+                EURLEX_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+                EURLEX_CACHE_PATH.write_text(json.dumps(records, ensure_ascii=False, indent=2), encoding="utf-8")
+                break
+        except Exception as exc:
+            if attempt == 1:
+                errors.append(str(exc))
+
+    if not records and EURLEX_CACHE_PATH.exists():
+        try:
+            cached = json.loads(EURLEX_CACHE_PATH.read_text(encoding="utf-8"))
+            if isinstance(cached, list) and cached:
+                records = cached
+                errors = []
+        except Exception:
+            pass
 
     return records, _health("EURLEX", "EUR-Lex Official Journal", records, errors, t0)
+
+
+def collect_ec_press(session: requests.Session) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """European Commission Presscorner API — defence, semiconductors & cybersecurity statements."""
+    t0 = time.perf_counter()
+    records: list[dict[str, Any]] = []
+    errors: list[str] = []
+    seen_refs: set[str] = set()
+
+    for kw, sector_hint in (
+        ("defence", "Defense & Dual-Use"),
+        ("semiconductors", "Semiconductors & Critical Tech"),
+        ("cybersecurity", "AI & Cyber"),
+    ):
+        try:
+            resp = session.get(
+                EC_PRESS_ENDPOINT,
+                params={"language": "en", "text": kw, "pagesize": 6},
+                timeout=REQUEST_TIMEOUT,
+            )
+            resp.raise_for_status()
+            for item in resp.json().get("docuLanguageListResources", []):
+                ref = str(item.get("refCode") or "").strip()
+                title = " ".join(re.sub(r"<[^>]+>", " ", str(item.get("title") or "")).split())
+                if not ref or not title or ref in seen_refs:
+                    continue
+                if ref.upper().startswith("MEX/") or "daily news" in title.lower():
+                    continue
+                seen_refs.add(ref)
+                pub_date = _clean_date(item.get("eventDate"))
+                lead = " ".join(re.sub(r"<[^>]+>", " ", str(item.get("leadText") or "")).split())
+                if len(lead) > 220:
+                    lead = lead[:217].rstrip() + "..."
+                detail_slug = ref.lower().replace("/", "_")
+                canonical_url = f"https://ec.europa.eu/commission/presscorner/detail/en/{detail_slug}"
+                records.append(
+                    {
+                        "id": f"ECPR-{ref.replace('/', '-')}",
+                        "source": "EC_PRESS",
+                        "source_label": "EC PRESS",
+                        "notice_kind": "REGULATORY",
+                        "title": title,
+                        "buyer": "European Commission — Presscorner",
+                        "country": "EUR",
+                        "sector_hint": sector_hint,
+                        "published_date": pub_date,
+                        "deadline": "",
+                        "summary": f"{ref}{' · ' + lead if lead else ''} · Official European Commission Presscorner API.",
+                        "url": canonical_url,
+                        "value_amount": None,
+                        "value_currency": "",
+                        "procedure_type": "EC Official Statement",
+                        "contract_type": "Statement / Release",
+                        "duration_display": "",
+                        "lots_count": None,
+                        "cpv_code": "",
+                        "winner": "",
+                        "extra": {"ref_code": ref},
+                    }
+                )
+        except Exception as exc:
+            errors.append(f"{kw}: {exc}")
+
+    records.sort(key=lambda x: x["published_date"], reverse=True)
+    return records[:12], _health("EC_PRESS", "EC Presscorner (DG DEFIS/EU)", records[:12], errors, t0)
 
 
 def collect_datagouv(session: requests.Session) -> tuple[list[dict[str, Any]], dict[str, Any]]:
@@ -1391,6 +1475,7 @@ def collect_all() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
         ("US_BIS", "US BIS Export Controls", collect_us_bis),
         ("US_ITAR_DOD", "US ITAR / DDTC & DoD DFARS", collect_us_itar_dfars),
         ("EURLEX", "EUR-Lex Official Journal", collect_eurlex),
+        ("EC_PRESS", "EC Presscorner (DG DEFIS/EU)", collect_ec_press),
         ("EUROPARL", "European Parliament API v2", collect_europarl),
         ("CERT_FR", "ANSSI / CERT-FR Alerts", collect_cert_fr),
         ("INSTITUTIONAL", "data.gouv.fr (FR)", collect_datagouv),

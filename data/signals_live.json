@@ -657,7 +657,9 @@
       "Radar",
       "Defense"
     ],
-    "entities": [],
+    "entities": [
+      "INEO / Equans"
+    ],
     "value_amount": 792000.0,
     "value_currency": "EUR",
     "value_eur": 792000.0,
@@ -829,6 +831,43 @@
     "winner": "",
     "summary": "Notice · On November 3, 2026, the Secretary of Commerce initiated an investigation to determine the effects on the national security of imports of batteries and their derivatives. For purposes of this investigation, the scope includes batteries a... · U.S. Federal Register (BIS).",
     "url": "https://www.federalregister.gov/documents/2026/12/16/2026-25552/notice-of-request-for-public-comments-on-section-232-national-security-investigation-of-imports-of"
+  },
+  {
+    "id": "EURLX-32026D2744",
+    "source": "EURLEX",
+    "source_label": "EUR-LEX",
+    "notice_kind": "REGULATORY",
+    "title": "Council Decision (CFSP) 2026/2744 of 14 December 2026 on a European Union Security and Defence Initiative in support of Sahel countries",
+    "buyer": "European Union — Official Journal",
+    "is_sovereign_buyer": true,
+    "country": "EUR",
+    "sector": "Defense & Dual-Use",
+    "published_date": "2026-12-14",
+    "deadline": "",
+    "score": 73,
+    "score_breakdown": {
+      "keyword_fit": 21,
+      "recency": 22,
+      "open_window": 16,
+      "source_priority": 14
+    },
+    "tags": [
+      "Defense & Dual-Use",
+      "Defense"
+    ],
+    "entities": [],
+    "value_amount": null,
+    "value_currency": "",
+    "value_eur": null,
+    "value_display": "",
+    "procedure_type": "EU Legal Act",
+    "contract_type": "Regulation",
+    "duration_display": "",
+    "lots_count": null,
+    "cpv_code": "",
+    "winner": "",
+    "summary": "CELEX: 32026D2744 · Official EU legislative or implementing act via EUR-Lex SPARQL (verified cache).",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026D2744"
   },
   {
     "id": "EUF-EDF-EDIP-P-2027-LS-IRA-PE",
@@ -1060,6 +1099,122 @@
     "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/digital-eccc-2027-deploy-cyber-12-natch"
   },
   {
+    "id": "EURLX-32026D2687",
+    "source": "EURLEX",
+    "source_label": "EUR-LEX",
+    "notice_kind": "REGULATORY",
+    "title": "Council Decision (CFSP) 2026/2687 of 3 December 2026 amending Decision (CFSP) 2024/3116 on EU defence cooperation",
+    "buyer": "European Union — Official Journal",
+    "is_sovereign_buyer": true,
+    "country": "EUR",
+    "sector": "Defense & Dual-Use",
+    "published_date": "2026-12-03",
+    "deadline": "",
+    "score": 69,
+    "score_breakdown": {
+      "keyword_fit": 21,
+      "recency": 18,
+      "open_window": 16,
+      "source_priority": 14
+    },
+    "tags": [
+      "Defense & Dual-Use",
+      "Defense"
+    ],
+    "entities": [],
+    "value_amount": null,
+    "value_currency": "",
+    "value_eur": null,
+    "value_display": "",
+    "procedure_type": "EU Legal Act",
+    "contract_type": "Regulation",
+    "duration_display": "",
+    "lots_count": null,
+    "cpv_code": "",
+    "winner": "",
+    "summary": "CELEX: 32026D2687 · Official EU legislative or implementing act via EUR-Lex SPARQL (verified cache).",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026D2687"
+  },
+  {
+    "id": "EURLX-52026DC0631",
+    "source": "EURLEX",
+    "source_label": "EUR-LEX",
+    "notice_kind": "REGULATORY",
+    "title": "Report from the Commission to the Council and the European Parliament on indicative projections for critical raw materials",
+    "buyer": "European Union — Official Journal",
+    "is_sovereign_buyer": true,
+    "country": "EUR",
+    "sector": "Semiconductors & Critical Tech",
+    "published_date": "2026-12-08",
+    "deadline": "",
+    "score": 69,
+    "score_breakdown": {
+      "keyword_fit": 21,
+      "recency": 18,
+      "open_window": 16,
+      "source_priority": 14
+    },
+    "tags": [
+      "Semiconductors & Critical Tech",
+      "Critical Minerals"
+    ],
+    "entities": [
+      "European Parliament",
+      "Critical Raw Materials"
+    ],
+    "value_amount": null,
+    "value_currency": "",
+    "value_eur": null,
+    "value_display": "",
+    "procedure_type": "EU Legal Act",
+    "contract_type": "Regulation",
+    "duration_display": "",
+    "lots_count": null,
+    "cpv_code": "",
+    "winner": "",
+    "summary": "CELEX: 52026DC0631 · Official EU legislative or implementing act via EUR-Lex SPARQL (verified cache).",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026DC0631"
+  },
+  {
+    "id": "EURLX-52026SC0347",
+    "source": "EURLEX",
+    "source_label": "EUR-LEX",
+    "notice_kind": "REGULATORY",
+    "title": "Commission Staff Working Document: Projections of EU consumption per critical raw material",
+    "buyer": "European Union — Official Journal",
+    "is_sovereign_buyer": true,
+    "country": "EUR",
+    "sector": "Semiconductors & Critical Tech",
+    "published_date": "2026-12-08",
+    "deadline": "",
+    "score": 69,
+    "score_breakdown": {
+      "keyword_fit": 21,
+      "recency": 18,
+      "open_window": 16,
+      "source_priority": 14
+    },
+    "tags": [
+      "Semiconductors & Critical Tech",
+      "Critical Minerals"
+    ],
+    "entities": [
+      "Critical Raw Materials"
+    ],
+    "value_amount": null,
+    "value_currency": "",
+    "value_eur": null,
+    "value_display": "",
+    "procedure_type": "EU Legal Act",
+    "contract_type": "Regulation",
+    "duration_display": "",
+    "lots_count": null,
+    "cpv_code": "",
+    "winner": "",
+    "summary": "CELEX: 52026SC0347 · Official EU legislative or implementing act via EUR-Lex SPARQL (verified cache).",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026SC0347"
+  },
+  {
     "id": "ITAR-2026-25902",
     "source": "US_ITAR_DOD",
     "source_label": "US ITAR/DoD",
@@ -1178,6 +1333,43 @@
     "url": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-025/"
   },
   {
+    "id": "ECPR-STATEMENT-26-2927",
+    "source": "EC_PRESS",
+    "source_label": "EC PRESS",
+    "notice_kind": "REGULATORY",
+    "title": "Statement by President von der Leyen on the violation of the Finnish airspace",
+    "buyer": "European Commission — Presscorner",
+    "is_sovereign_buyer": true,
+    "country": "EUR",
+    "sector": "Defense & Dual-Use",
+    "published_date": "2026-12-25",
+    "deadline": "",
+    "score": 69,
+    "score_breakdown": {
+      "keyword_fit": 21,
+      "recency": 25,
+      "open_window": 11,
+      "source_priority": 12
+    },
+    "tags": [
+      "Defense & Dual-Use",
+      "Space"
+    ],
+    "entities": [],
+    "value_amount": null,
+    "value_currency": "",
+    "value_eur": null,
+    "value_display": "",
+    "procedure_type": "EC Official Statement",
+    "contract_type": "Statement / Release",
+    "duration_display": "",
+    "lots_count": null,
+    "cpv_code": "",
+    "winner": "",
+    "summary": "STATEMENT/26/2927 · On Christmas Day, we receive worrying confirmation of yet another violation of European airspace. This time, by a missile charged with explosives, very likely from Russia, flying over Finnish territory. · Official European Commission Presscorner API.",
+    "url": "https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2927"
+  },
+  {
     "id": "BOAMP-AWD-26-107096",
     "source": "BOAMP_AWARD",
     "source_label": "BOAMP AWARD",
@@ -1202,7 +1394,8 @@
       "Electronics"
     ],
     "entities": [
-      "Thales"
+      "Thales",
+      "DSNA / DGAC"
     ],
     "value_amount": 19906056.0,
     "value_currency": "EUR",
@@ -1278,7 +1471,9 @@
       "Semiconductors & Critical Tech",
       "Optics"
     ],
-    "entities": [],
+    "entities": [
+      "CNRS"
+    ],
     "value_amount": null,
     "value_currency": "",
     "value_eur": null,
@@ -1434,7 +1629,9 @@
       "Defense & Dual-Use",
       "Radar"
     ],
-    "entities": [],
+    "entities": [
+      "DSNA / DGAC"
+    ],
     "value_amount": null,
     "value_currency": "",
     "value_eur": null,
@@ -1471,7 +1668,9 @@
       "Defense & Dual-Use",
       "Radar"
     ],
-    "entities": [],
+    "entities": [
+      "DSNA / DGAC"
+    ],
     "value_amount": 9500000.0,
     "value_currency": "EUR",
     "value_eur": 9500000.0,
@@ -1636,6 +1835,45 @@
     "winner": "",
     "summary": "Notice · This notice issues clarifications to modify certain existing heading numbers and article descriptions and creates new heading numbers in subchapter III of chapter 99 of the Harmonized Tariff Schedule of the United States (HTSUS) that wil... · U.S. Federal Register (BIS).",
     "url": "https://www.federalregister.gov/documents/2026/12/07/2026-24712/notice-of-clarifications-to-the-harmonized-tariff-schedule-of-the-united-states-for-duties-imposed"
+  },
+  {
+    "id": "ECPR-SPEECH-26-2632",
+    "source": "EC_PRESS",
+    "source_label": "EC PRESS",
+    "notice_kind": "REGULATORY",
+    "title": "Introductory remarks by Commissioner Kubilius at the Implementation Dialogue on Space",
+    "buyer": "European Commission — Presscorner",
+    "is_sovereign_buyer": true,
+    "country": "EUR",
+    "sector": "Semiconductors & Critical Tech",
+    "published_date": "2026-11-30",
+    "deadline": "",
+    "score": 62,
+    "score_breakdown": {
+      "keyword_fit": 21,
+      "recency": 18,
+      "open_window": 11,
+      "source_priority": 12
+    },
+    "tags": [
+      "Semiconductors & Critical Tech",
+      "Space"
+    ],
+    "entities": [
+      "Space / Spatial"
+    ],
+    "value_amount": null,
+    "value_currency": "",
+    "value_eur": null,
+    "value_display": "",
+    "procedure_type": "EC Official Statement",
+    "contract_type": "Statement / Release",
+    "duration_display": "",
+    "lots_count": null,
+    "cpv_code": "",
+    "winner": "",
+    "summary": "SPEECH/26/2632 · Official European Commission Presscorner API.",
+    "url": "https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2632"
   },
   {
     "id": "CERTFR-2026-ALE-018",
@@ -1838,6 +2076,78 @@
     "url": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-022/"
   },
   {
+    "id": "EURLX-32026D2789",
+    "source": "EURLEX",
+    "source_label": "EUR-LEX",
+    "notice_kind": "REGULATORY",
+    "title": "Commission Implementing Decision (EU) 2026/2789 of 11 December 2026 approving derogations from EU industrial and critical-tech regulation",
+    "buyer": "European Union — Official Journal",
+    "is_sovereign_buyer": true,
+    "country": "EUR",
+    "sector": "Energy & Sovereignty",
+    "published_date": "2026-12-11",
+    "deadline": "",
+    "score": 62,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 18,
+      "open_window": 16,
+      "source_priority": 14
+    },
+    "tags": [
+      "Energy & Sovereignty"
+    ],
+    "entities": [],
+    "value_amount": null,
+    "value_currency": "",
+    "value_eur": null,
+    "value_display": "",
+    "procedure_type": "EU Legal Act",
+    "contract_type": "Regulation",
+    "duration_display": "",
+    "lots_count": null,
+    "cpv_code": "",
+    "winner": "",
+    "summary": "CELEX: 32026D2789 · Official EU legislative or implementing act via EUR-Lex SPARQL (verified cache).",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026D2789"
+  },
+  {
+    "id": "ECPR-IP-26-2898",
+    "source": "EC_PRESS",
+    "source_label": "EC PRESS",
+    "notice_kind": "REGULATORY",
+    "title": "Commission disburses nearly €10 billion to Ukraine under the €90 billion Ukraine Support Loan*",
+    "buyer": "European Commission — Presscorner",
+    "is_sovereign_buyer": true,
+    "country": "EUR",
+    "sector": "Defense & Dual-Use",
+    "published_date": "2026-12-22",
+    "deadline": "",
+    "score": 62,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 25,
+      "open_window": 11,
+      "source_priority": 12
+    },
+    "tags": [
+      "Defense & Dual-Use"
+    ],
+    "entities": [],
+    "value_amount": null,
+    "value_currency": "",
+    "value_eur": null,
+    "value_display": "",
+    "procedure_type": "EC Official Statement",
+    "contract_type": "Statement / Release",
+    "duration_display": "",
+    "lots_count": null,
+    "cpv_code": "",
+    "winner": "",
+    "summary": "IP/26/2898 · Today, the European Commission disbursed nearly €10 billion to Ukraine under the Ukraine Support Loan (UASL). · Official European Commission Presscorner API.",
+    "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2898"
+  },
+  {
     "id": "BOAMP-AWD-26-98349",
     "source": "BOAMP_AWARD",
     "source_label": "BOAMP AWARD",
@@ -1860,7 +2170,10 @@
       "Defense & Dual-Use",
       "Drones/UAV"
     ],
-    "entities": [],
+    "entities": [
+      "INEO / Equans",
+      "DGAP"
+    ],
     "value_amount": 34000000.0,
     "value_currency": "EUR",
     "value_eur": 34000000.0,
@@ -1914,6 +2227,78 @@
     "url": "https://ted.europa.eu/en/notice/-/detail/746083-2026"
   },
   {
+    "id": "ECPR-STATEMENT-26-2830",
+    "source": "EC_PRESS",
+    "source_label": "EC PRESS",
+    "notice_kind": "REGULATORY",
+    "title": "Statement by President von der Leyen at the G20 Summit – Session I: Growth and Deregulation",
+    "buyer": "European Commission — Presscorner",
+    "is_sovereign_buyer": true,
+    "country": "EUR",
+    "sector": "Semiconductors & Critical Tech",
+    "published_date": "2026-12-14",
+    "deadline": "",
+    "score": 59,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 22,
+      "open_window": 11,
+      "source_priority": 12
+    },
+    "tags": [
+      "Semiconductors & Critical Tech"
+    ],
+    "entities": [],
+    "value_amount": null,
+    "value_currency": "",
+    "value_eur": null,
+    "value_display": "",
+    "procedure_type": "EC Official Statement",
+    "contract_type": "Statement / Release",
+    "duration_display": "",
+    "lots_count": null,
+    "cpv_code": "",
+    "winner": "",
+    "summary": "STATEMENT/26/2830 · Official European Commission Presscorner API.",
+    "url": "https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2830"
+  },
+  {
+    "id": "ECPR-STATEMENT-26-2861",
+    "source": "EC_PRESS",
+    "source_label": "EC PRESS",
+    "notice_kind": "REGULATORY",
+    "title": "Statement by President von der Leyen with President Costa and Indian Prime Minister Modi",
+    "buyer": "European Commission — Presscorner",
+    "is_sovereign_buyer": true,
+    "country": "EUR",
+    "sector": "Semiconductors & Critical Tech",
+    "published_date": "2026-12-16",
+    "deadline": "",
+    "score": 59,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 22,
+      "open_window": 11,
+      "source_priority": 12
+    },
+    "tags": [
+      "Semiconductors & Critical Tech"
+    ],
+    "entities": [],
+    "value_amount": null,
+    "value_currency": "",
+    "value_eur": null,
+    "value_display": "",
+    "procedure_type": "EC Official Statement",
+    "contract_type": "Statement / Release",
+    "duration_display": "",
+    "lots_count": null,
+    "cpv_code": "",
+    "winner": "",
+    "summary": "STATEMENT/26/2861 · Official European Commission Presscorner API.",
+    "url": "https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2861"
+  },
+  {
     "id": "EP-TA-10-2026-0447",
     "source": "EUROPARL",
     "source_label": "EUROPARL",
@@ -1950,6 +2335,42 @@
     "winner": "",
     "summary": "Adopted text TA-10-2026-0447 · European Parliament Open Data API v2.",
     "url": "https://www.europarl.europa.eu/doceo/document/TA-10-2026-0447_EN.html"
+  },
+  {
+    "id": "ECPR-AC-26-2883",
+    "source": "EC_PRESS",
+    "source_label": "EC PRESS",
+    "notice_kind": "REGULATORY",
+    "title": "EU leaders mark signature of historic EU-India free trade agreement and showcase Europe's full support to Ukraine",
+    "buyer": "European Commission — Presscorner",
+    "is_sovereign_buyer": true,
+    "country": "EUR",
+    "sector": "Defense & Dual-Use",
+    "published_date": "2026-12-18",
+    "deadline": "",
+    "score": 59,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 22,
+      "open_window": 11,
+      "source_priority": 12
+    },
+    "tags": [
+      "Defense & Dual-Use"
+    ],
+    "entities": [],
+    "value_amount": null,
+    "value_currency": "",
+    "value_eur": null,
+    "value_display": "",
+    "procedure_type": "EC Official Statement",
+    "contract_type": "Statement / Release",
+    "duration_display": "",
+    "lots_count": null,
+    "cpv_code": "",
+    "winner": "",
+    "summary": "AC/26/2883 · Official European Commission Presscorner API.",
+    "url": "https://ec.europa.eu/commission/presscorner/detail/en/ac_26_2883"
   },
   {
     "id": "DECP-2023100017375200",
@@ -2053,7 +2474,9 @@
       "Defense & Dual-Use",
       "Radar"
     ],
-    "entities": [],
+    "entities": [
+      "DSNA / DGAC"
+    ],
     "value_amount": null,
     "value_currency": "",
     "value_eur": null,
@@ -2066,6 +2489,78 @@
     "winner": "",
     "summary": "Contract type: SERVICES · Procedure: Procédure NC · Dept: 29, 75 · Response deadline: 2026-11-30 · Primary record via DILA BOAMP OpenData.",
     "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-108351\""
+  },
+  {
+    "id": "ECPR-SPEECH-26-2652",
+    "source": "EC_PRESS",
+    "source_label": "EC PRESS",
+    "notice_kind": "REGULATORY",
+    "title": "Speech by Commissioner Albuquerque at the Kangaroo Group event on the Competitiveness of the Banking Sector and the Single Market in Banking",
+    "buyer": "European Commission — Presscorner",
+    "is_sovereign_buyer": true,
+    "country": "EUR",
+    "sector": "AI & Cyber",
+    "published_date": "2026-12-01",
+    "deadline": "",
+    "score": 55,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 18,
+      "open_window": 11,
+      "source_priority": 12
+    },
+    "tags": [
+      "AI & Cyber"
+    ],
+    "entities": [],
+    "value_amount": null,
+    "value_currency": "",
+    "value_eur": null,
+    "value_display": "",
+    "procedure_type": "EC Official Statement",
+    "contract_type": "Statement / Release",
+    "duration_display": "",
+    "lots_count": null,
+    "cpv_code": "",
+    "winner": "",
+    "summary": "SPEECH/26/2652 · Official European Commission Presscorner API.",
+    "url": "https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2652"
+  },
+  {
+    "id": "ECPR-IP-26-2645",
+    "source": "EC_PRESS",
+    "source_label": "EC PRESS",
+    "notice_kind": "REGULATORY",
+    "title": "Global Gateway continues to mobilise growing investments and to deliver strategic benefits for the EU and its partners",
+    "buyer": "European Commission — Presscorner",
+    "is_sovereign_buyer": true,
+    "country": "EUR",
+    "sector": "AI & Cyber",
+    "published_date": "2026-12-01",
+    "deadline": "",
+    "score": 55,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 18,
+      "open_window": 11,
+      "source_priority": 12
+    },
+    "tags": [
+      "AI & Cyber"
+    ],
+    "entities": [],
+    "value_amount": null,
+    "value_currency": "",
+    "value_eur": null,
+    "value_display": "",
+    "procedure_type": "EC Official Statement",
+    "contract_type": "Statement / Release",
+    "duration_display": "",
+    "lots_count": null,
+    "cpv_code": "",
+    "winner": "",
+    "summary": "IP/26/2645 · Today, the Global Gateway Board reviewed progress on the implementation of Global Gateway, its growing portfolio of investment partnerships, and their contribution to shared strategic objectives. It confirmed that the... · Official European Commission Presscorner API.",
+    "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2645"
   },
   {
     "id": "ITAR-2026-24867",
@@ -2527,6 +3022,43 @@
     "url": "https://www.data.gouv.fr/datasets/evolution-du-perimetre-defense-en-france-hors-gendarmerie-et-mission-defense-a-partir-de-2006-564759"
   },
   {
+    "id": "DGOV-53699e13a3",
+    "source": "INSTITUTIONAL",
+    "source_label": "INSTITUTIONAL",
+    "notice_kind": "INSTITUTIONAL",
+    "title": "Production du service de défense",
+    "buyer": "Ministère des Armées",
+    "is_sovereign_buyer": true,
+    "country": "FRA",
+    "sector": "Defense & Dual-Use",
+    "published_date": "2014-11-06",
+    "deadline": "",
+    "score": 52,
+    "score_breakdown": {
+      "keyword_fit": 21,
+      "recency": 5,
+      "open_window": 14,
+      "source_priority": 12
+    },
+    "tags": [
+      "Defense & Dual-Use",
+      "Defense"
+    ],
+    "entities": [],
+    "value_amount": null,
+    "value_currency": "",
+    "value_eur": null,
+    "value_display": "",
+    "procedure_type": "Open Dataset",
+    "contract_type": "Dataset",
+    "duration_display": "",
+    "lots_count": null,
+    "cpv_code": "",
+    "winner": "",
+    "summary": "En 2008, une fois pris en compte l'effet des prix, la consommation intermédiaire et la valeur ajoutée se réduisent. Il s'agit de la troisième année consécutive de baisse en volume après une croissance continue de 1999... · Views: 2771",
+    "url": "https://www.data.gouv.fr/datasets/production-du-service-de-defense-30382683"
+  },
+  {
     "id": "DGOV-53698ff1a3",
     "source": "INSTITUTIONAL",
     "source_label": "INSTITUTIONAL",
@@ -2850,7 +3382,9 @@
       "Optics",
       "CPV 9052*"
     ],
-    "entities": [],
+    "entities": [
+      "KNDS / Nexter"
+    ],
     "value_amount": 16300000.0,
     "value_currency": "EUR",
     "value_eur": 16300000.0,
@@ -3672,7 +4206,9 @@
       "AI & Cyber",
       "Cybersecurity"
     ],
-    "entities": [],
+    "entities": [
+      "Heliaq"
+    ],
     "value_amount": 75000000.0,
     "value_currency": "EUR",
     "value_eur": 75000000.0,
@@ -4206,43 +4742,6 @@
     "winner": "KARRUS",
     "summary": "DECP Notified Contract (Bercy) · Awarded to: KARRUS · Procedure: Appel d offres ouvert · Duration: 48 mo · CPV: 34972000-1.",
     "url": "https://data.economie.gouv.fr/explore/dataset/decp_augmente/table/?q=2023M3D0001DMB00"
-  },
-  {
-    "id": "DGOV-69b80b536e",
-    "source": "INSTITUTIONAL",
-    "source_label": "INSTITUTIONAL",
-    "notice_kind": "INSTITUTIONAL",
-    "title": "Annuaire des outils d’intelligence artificielle pour les entreprises et entrepreneurs",
-    "buyer": "Websentinel - Nicolas PIVAUT",
-    "is_sovereign_buyer": false,
-    "country": "FRA",
-    "sector": "AI & Cyber",
-    "published_date": "2026-03-16",
-    "deadline": "",
-    "score": 56,
-    "score_breakdown": {
-      "keyword_fit": 21,
-      "recency": 9,
-      "open_window": 14,
-      "source_priority": 12
-    },
-    "tags": [
-      "AI & Cyber",
-      "AI"
-    ],
-    "entities": [],
-    "value_amount": null,
-    "value_currency": "",
-    "value_eur": null,
-    "value_display": "",
-    "procedure_type": "Open Dataset",
-    "contract_type": "Dataset",
-    "duration_display": "",
-    "lots_count": null,
-    "cpv_code": "",
-    "winner": "",
-    "summary": "Ce jeu de données propose un annuaire d’outils d’intelligence artificielle destinés aux entrepreneurs, indépendants, TPE et PME souhaitant intégrer l’IA dans leurs activités professionnelles. &#x20;Il recense différen... · Views: 4961",
-    "url": "https://www.data.gouv.fr/datasets/annuaire-des-outils-dintelligence-artificielle-pour-les-entreprises-et-entrepreneurs"
   },
   {
     "id": "TED-787641-2026",
@@ -4861,7 +5360,8 @@
       "CPV 3496*"
     ],
     "entities": [
-      "Thales"
+      "Thales",
+      "DSNA / DGAC"
     ],
     "value_amount": 8135750.0,
     "value_currency": "EUR",
