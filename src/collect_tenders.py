@@ -29,61 +29,65 @@ BOAMP_BUCKETS: list[dict[str, Any]] = [
     {
         "sector": "Defense & Dual-Use",
         "where": (
-            'search(objet, "defense") OR search(objet, "securite") '
-            'OR search(objet, "drone") OR search(objet, "radar") '
-            'OR search(objet, "militaire")'
+            'search(objet, "drone") OR search(objet, "radar") '
+            'OR search(objet, "militaire") OR search(objet, "balistique") '
+            'OR search(objet, "optronique") OR search(objet, "defense nationale") '
+            'OR search(objet, "anti-drone") OR search(objet, "c-uas")'
         ),
-        "limit": 12,
+        "limit": 25,
     },
     {
         "sector": "AI & Cyber",
         "where": (
             'search(objet, "cybersecurite") OR search(objet, "intelligence artificielle") '
-            'OR search(objet, "donnees") OR search(objet, "cloud") '
-            'OR search(objet, "logiciel")'
+            'OR search(objet, "siem") OR search(objet, "cloud souverain") '
+            'OR search(objet, "cryptographie") OR search(objet, "pentest") '
+            'OR search(objet, "cyberdefense") OR search(objet, "analyse de la menace")'
         ),
-        "limit": 12,
+        "limit": 25,
     },
     {
         "sector": "Semiconductors & Critical Tech",
         "where": (
-            'search(objet, "electronique") OR search(objet, "optique") '
-            'OR search(objet, "capteur") OR search(objet, "telecom") '
-            'OR search(objet, "photonique") OR search(objet, "semi-conducteur")'
+            'search(objet, "semi-conducteur") OR search(objet, "photonique") '
+            'OR search(objet, "laser") OR search(objet, "quantique") '
+            'OR search(objet, "satellite") OR search(objet, "spatial") '
+            'OR search(objet, "microelectronique") OR search(objet, "optronique")'
         ),
-        "limit": 12,
+        "limit": 25,
     },
     {
         "sector": "Energy & Sovereignty",
         "where": (
-            'search(objet, "energie") OR search(objet, "hydrogene") '
+            'search(objet, "hydrogene") OR search(objet, "nucleaire") '
             'OR search(objet, "decarbonation") OR search(objet, "batterie") '
-            'OR search(objet, "nucleaire") OR search(objet, "souverainete")'
+            'OR search(objet, "souverainete") OR search(objet, "france 2030") '
+            'OR search(objet, "smart grid") OR search(objet, "photovoltaique")'
         ),
-        "limit": 12,
+        "limit": 25,
     },
 ]
 
 TED_BUCKETS: list[dict[str, Any]] = [
     {
         "sector": "Defense & Dual-Use",
-        "cpv": ["35100000", "35200000", "35300000", "35400000", "35600000", "35700000"],
-        "limit": 10,
+        "cpv": ["35200000", "35300000", "35400000", "35600000", "35700000"],
+        "limit": 15,
     },
     {
         "sector": "AI & Cyber",
-        "cpv": ["72200000", "72222000", "72260000", "72500000", "72600000", "72800000"],
-        "limit": 10,
+        "cpv": ["72212730", "72222300", "72260000", "72500000", "72800000", "48730000"],
+        "limit": 15,
     },
     {
         "sector": "Semiconductors & Critical Tech",
-        "cpv": ["31710000", "32200000", "32300000", "32400000", "38600000", "73100000"],
-        "limit": 10,
+        "cpv": ["31710000", "32200000", "32500000", "38100000", "38600000", "73100000"],
+        "limit": 15,
     },
     {
         "sector": "Energy & Sovereignty",
-        "cpv": ["09300000", "31100000", "31200000", "71314000", "73200000"],
-        "limit": 10,
+        "cpv": ["09310000", "09330000", "31120000", "31682000", "71314000", "73200000"],
+        "limit": 15,
     },
 ]
 

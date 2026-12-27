@@ -1,673 +1,194 @@
 [
   {
-    "id": "BOAMP-26-124100",
+    "id": "BOAMP-26-121558",
     "source": "BOAMP",
     "source_label": "BOAMP FR",
-    "title": "2026-104 - Acquisition, hébergement, infogérance et maintenance du Système d'Archivage Électronique (SAE) pour les Hôpitaux publics de l'Artois",
-    "buyer": "Centre Hospitalier de Lens",
+    "title": "La présente consultation a pour objet la fourniture de prestations de Cybersécurité pour MOSELLE FIBRE, qui agit en tant que Centrale d'Achat pour ses adhérents. Le périmètre de base du marché conc...",
+    "buyer": "MOSELLE FIBRE",
     "country": "FRA",
-    "sector": "Semiconductors & Critical Tech",
-    "published_date": "2026-12-24",
+    "sector": "AI & Cyber",
+    "published_date": "2026-12-16",
+    "deadline": "2027-01-13",
+    "score": 77,
+    "score_breakdown": {
+      "keyword_fit": 21,
+      "recency": 22,
+      "open_window": 20,
+      "source_priority": 14
+    },
+    "tags": [
+      "AI & Cyber",
+      "Cybersecurity"
+    ],
+    "summary": "Contract type: SERVICES · Dept: 57 · Response deadline: 2027-01-13 · Primary record via DILA BOAMP OpenData.",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-121558\""
+  },
+  {
+    "id": "BOAMP-26-122055",
+    "source": "BOAMP",
+    "source_label": "BOAMP FR",
+    "title": "CPER RACAM 2025 - drone de surface",
+    "buyer": "UNIVERSITÉ BRETAGNE SUD",
+    "country": "FRA",
+    "sector": "Defense & Dual-Use",
+    "published_date": "2026-12-17",
+    "deadline": "2027-02-03",
+    "score": 77,
+    "score_breakdown": {
+      "keyword_fit": 21,
+      "recency": 22,
+      "open_window": 20,
+      "source_priority": 14
+    },
+    "tags": [
+      "Defense & Dual-Use",
+      "Drones/UAV"
+    ],
+    "summary": "Contract type: FOURNITURES · Dept: 56 · Response deadline: 2027-02-03 · Primary record via DILA BOAMP OpenData.",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-122055\""
+  },
+  {
+    "id": "BOAMP-26-116406",
+    "source": "BOAMP",
+    "source_label": "BOAMP FR",
+    "title": "MISE A JOUR DES RÉFÉRENTIEL TOPOGRAPHIQUES ET SURVOLS PAR DRONES",
+    "buyer": "Grand port fluvio maritime de l'axe Seine - Direction territoriale du Havre",
+    "country": "FRA",
+    "sector": "Defense & Dual-Use",
+    "published_date": "2026-12-03",
     "deadline": "2027-01-11",
-    "score": 80,
+    "score": 73,
+    "score_breakdown": {
+      "keyword_fit": 21,
+      "recency": 18,
+      "open_window": 20,
+      "source_priority": 14
+    },
+    "tags": [
+      "Defense & Dual-Use",
+      "Drones/UAV"
+    ],
+    "summary": "Contract type: SERVICES · Dept: 76 · Response deadline: 2027-01-11 · Primary record via DILA BOAMP OpenData.",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-116406\""
+  },
+  {
+    "id": "BOAMP-26-116362",
+    "source": "BOAMP",
+    "source_label": "BOAMP FR",
+    "title": "Prestations de conduite de véhicules radars Zone Ouest",
+    "buyer": "SAILMI",
+    "country": "FRA",
+    "sector": "Defense & Dual-Use",
+    "published_date": "2026-12-03",
+    "deadline": "2027-02-03",
+    "score": 73,
+    "score_breakdown": {
+      "keyword_fit": 21,
+      "recency": 18,
+      "open_window": 20,
+      "source_priority": 14
+    },
+    "tags": [
+      "Defense & Dual-Use",
+      "Radar"
+    ],
+    "summary": "Contract type: SERVICES · Dept: 75 · Response deadline: 2027-02-03 · Primary record via DILA BOAMP OpenData.",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-116362\""
+  },
+  {
+    "id": "BOAMP-26-119579",
+    "source": "BOAMP",
+    "source_label": "BOAMP FR",
+    "title": "Infogérance et cybersécurité du système d'information",
+    "buyer": "Ville de Fontenay-aux-Roses",
+    "country": "FRA",
+    "sector": "AI & Cyber",
+    "published_date": "2026-12-12",
+    "deadline": "2027-01-19",
+    "score": 73,
+    "score_breakdown": {
+      "keyword_fit": 21,
+      "recency": 18,
+      "open_window": 20,
+      "source_priority": 14
+    },
+    "tags": [
+      "AI & Cyber",
+      "Cybersecurity"
+    ],
+    "summary": "Contract type: SERVICES · Dept: 92 · Response deadline: 2027-01-19 · Primary record via DILA BOAMP OpenData.",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-119579\""
+  },
+  {
+    "id": "BOAMP-26-124331",
+    "source": "BOAMP",
+    "source_label": "BOAMP FR",
+    "title": "Fourniture de trois lasers de puissance pour le soudage et la fabrication additive",
+    "buyer": "Institut Maupertuis",
+    "country": "FRA",
+    "sector": "Semiconductors & Critical Tech",
+    "published_date": "2026-12-24",
+    "deadline": "2027-01-29",
+    "score": 73,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 25,
+      "open_window": 20,
+      "source_priority": 14
+    },
+    "tags": [
+      "Semiconductors & Critical Tech"
+    ],
+    "summary": "Contract type: FOURNITURES · Dept: 35 · Response deadline: 2027-01-29 · Primary record via DILA BOAMP OpenData.",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-124331\""
+  },
+  {
+    "id": "BOAMP-26-124658",
+    "source": "BOAMP",
+    "source_label": "BOAMP FR",
+    "title": "Projet d'automatisation des processus financiers et comptables par des technologies d'automatisation robotisée des processus (Rpa), d'intelligence artificielle agentique et de trai",
+    "buyer": "Collectivite Territoriale De Guyane",
+    "country": "FRA",
+    "sector": "AI & Cyber",
+    "published_date": "2026-12-23",
+    "deadline": "",
+    "score": 71,
     "score_breakdown": {
       "keyword_fit": 21,
       "recency": 25,
-      "open_window": 20,
+      "open_window": 11,
       "source_priority": 14
     },
     "tags": [
-      "Semiconductors & Critical Tech",
-      "Electronics"
+      "AI & Cyber",
+      "AI"
     ],
-    "summary": "Contract type: SERVICES · Dept: 62 · Response deadline: 2027-01-11 · Primary record via DILA BOAMP OpenData.",
-    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-124100\""
+    "summary": "Contract type: SERVICES · Dept: 973 · Open / phase notice published on BOAMP · Primary record via DILA BOAMP OpenData.",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-124658\""
   },
   {
-    "id": "BOAMP-26-124217",
+    "id": "BOAMP-26-124236",
     "source": "BOAMP",
     "source_label": "BOAMP FR",
-    "title": "Matériels de prise de vue (caméras et optiques) pour activités d'enseignement",
-    "buyer": "ENS LOUIS-LUMIERE",
+    "title": "fourniture, transport et à l’installation de radômes pour les radars en bande C à double polarisation du réseau de Météo-France, avec prestations associées.",
+    "buyer": "METEO-FRANCE",
     "country": "FRA",
-    "sector": "Semiconductors & Critical Tech",
+    "sector": "Defense & Dual-Use",
     "published_date": "2026-12-24",
-    "deadline": "2027-01-27",
-    "score": 80,
+    "deadline": "",
+    "score": 71,
     "score_breakdown": {
       "keyword_fit": 21,
       "recency": 25,
-      "open_window": 20,
+      "open_window": 11,
       "source_priority": 14
     },
     "tags": [
-      "Semiconductors & Critical Tech",
-      "Optics"
+      "Defense & Dual-Use",
+      "Radar"
     ],
-    "summary": "Contract type: FOURNITURES · Dept: 75, 77, 78, 91, 92, 93, 94, 95 · Response deadline: 2027-01-27 · Primary record via DILA BOAMP OpenData.",
-    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-124217\""
-  },
-  {
-    "id": "BOAMP-26-124804",
-    "source": "BOAMP",
-    "source_label": "BOAMP FR",
-    "title": "Package Microscopies électronique et AFM et compléments",
-    "buyer": "Université de Reims Champagne Ardenne",
-    "country": "FRA",
-    "sector": "Semiconductors & Critical Tech",
-    "published_date": "2026-12-25",
-    "deadline": "2027-01-26",
-    "score": 80,
-    "score_breakdown": {
-      "keyword_fit": 21,
-      "recency": 25,
-      "open_window": 20,
-      "source_priority": 14
-    },
-    "tags": [
-      "Semiconductors & Critical Tech",
-      "Electronics"
-    ],
-    "summary": "Contract type: FOURNITURES · Dept: 51 · Response deadline: 2027-01-26 · Primary record via DILA BOAMP OpenData.",
-    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-124804\""
-  },
-  {
-    "id": "BOAMP-26-123890",
-    "source": "BOAMP",
-    "source_label": "BOAMP FR",
-    "title": "Fourniture et pose d'équipements et maintenance du système de vidéoprotection et de télécommunication de la Commune de Beaucaire",
-    "buyer": "Ville de Beaucaire (30)",
-    "country": "FRA",
-    "sector": "Semiconductors & Critical Tech",
-    "published_date": "2026-12-23",
-    "deadline": "2027-01-29",
-    "score": 73,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 25,
-      "open_window": 20,
-      "source_priority": 14
-    },
-    "tags": [
-      "Semiconductors & Critical Tech"
-    ],
-    "summary": "Contract type: FOURNITURES · Dept: 30 · Response deadline: 2027-01-29 · Primary record via DILA BOAMP OpenData.",
-    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-123890\""
-  },
-  {
-    "id": "BOAMP-26-124640",
-    "source": "BOAMP",
-    "source_label": "BOAMP FR",
-    "title": "Désinsectisation, dératisation, capture de nuisibles sur l'ensemble des bâtiments communaux de la ville d'Arras",
-    "buyer": "Mairie Arras",
-    "country": "FRA",
-    "sector": "Semiconductors & Critical Tech",
-    "published_date": "2026-12-23",
-    "deadline": "2027-01-29",
-    "score": 73,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 25,
-      "open_window": 20,
-      "source_priority": 14
-    },
-    "tags": [
-      "Semiconductors & Critical Tech"
-    ],
-    "summary": "Contract type: SERVICES · Dept: 62 · Response deadline: 2027-01-29 · Primary record via DILA BOAMP OpenData.",
-    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-124640\""
-  },
-  {
-    "id": "BOAMP-26-124761",
-    "source": "BOAMP",
-    "source_label": "BOAMP FR",
-    "title": "Accord-cadre relatif à des prestations de photographies, contenu audiovisuel et captation en direct relatives aux actions de communication de Sytral Mobilités",
-    "buyer": "Sytral Mobilités - Transport",
-    "country": "FRA",
-    "sector": "Semiconductors & Critical Tech",
-    "published_date": "2026-12-23",
-    "deadline": "2027-01-25",
-    "score": 73,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 25,
-      "open_window": 20,
-      "source_priority": 14
-    },
-    "tags": [
-      "Semiconductors & Critical Tech"
-    ],
-    "summary": "Contract type: SERVICES · Dept: 69 · Response deadline: 2027-01-25 · Primary record via DILA BOAMP OpenData.",
-    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-124761\""
-  },
-  {
-    "id": "BOAMP-26-123956",
-    "source": "BOAMP",
-    "source_label": "BOAMP FR",
-    "title": "Source d'irradiation à électrons et d'une source à rayons X pour la radioluminescence pour le Laboratoire Hubert Curien de la Faculté des Sciences et Techniques de l’Université Jean Monnet.",
-    "buyer": "Université Jean Monnet Saint Etienne",
-    "country": "FRA",
-    "sector": "Semiconductors & Critical Tech",
-    "published_date": "2026-12-23",
-    "deadline": "2027-02-01",
-    "score": 73,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 25,
-      "open_window": 20,
-      "source_priority": 14
-    },
-    "tags": [
-      "Semiconductors & Critical Tech"
-    ],
-    "summary": "Contract type: FOURNITURES · Dept: 42, 43, 69, 1 · Response deadline: 2027-02-01 · Primary record via DILA BOAMP OpenData.",
-    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-123956\""
-  },
-  {
-    "id": "BOAMP-26-123936",
-    "source": "BOAMP",
-    "source_label": "BOAMP FR",
-    "title": "Travaux d'extension du système de vidéoprotection et télécommunication de la Commune de Beaucaire - Interconnexion entre les sites",
-    "buyer": "Ville de Beaucaire (30)",
-    "country": "FRA",
-    "sector": "Semiconductors & Critical Tech",
-    "published_date": "2026-12-23",
-    "deadline": "2027-01-29",
-    "score": 73,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 25,
-      "open_window": 20,
-      "source_priority": 14
-    },
-    "tags": [
-      "Semiconductors & Critical Tech"
-    ],
-    "summary": "Contract type: TRAVAUX · Dept: 30 · Response deadline: 2027-01-29 · Primary record via DILA BOAMP OpenData.",
-    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-123936\""
-  },
-  {
-    "id": "BOAMP-26-124430",
-    "source": "BOAMP",
-    "source_label": "BOAMP FR",
-    "title": "A661 à A662 - Réparation et/ou remplacement de pare-brise, de vitrage avec/ou sans pose de film transparent de sécurité ou de protection thermique sur les véhicules",
-    "buyer": "SDIS 13",
-    "country": "FRA",
-    "sector": "Defense & Dual-Use",
-    "published_date": "2026-12-24",
-    "deadline": "2027-01-25",
-    "score": 73,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 25,
-      "open_window": 20,
-      "source_priority": 14
-    },
-    "tags": [
-      "Defense & Dual-Use"
-    ],
-    "summary": "Contract type: SERVICES · Dept: 13 · Response deadline: 2027-01-25 · Primary record via DILA BOAMP OpenData.",
-    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-124430\""
-  },
-  {
-    "id": "BOAMP-26-124137",
-    "source": "BOAMP",
-    "source_label": "BOAMP FR",
-    "title": "Prestations d’hébergement et de restauration en demi-pension « stages hiver » au profit du personnel militaire français ou étranger stagiaire du centre de montagne air (CMA) de Méribel les Allues (73)",
-    "buyer": "PFC Sud-Est",
-    "country": "FRA",
-    "sector": "Defense & Dual-Use",
-    "published_date": "2026-12-24",
-    "deadline": "2027-01-22",
-    "score": 73,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 25,
-      "open_window": 20,
-      "source_priority": 14
-    },
-    "tags": [
-      "Defense & Dual-Use"
-    ],
-    "summary": "Contract type: SERVICES · Dept: 69 · Response deadline: 2027-01-22 · Primary record via DILA BOAMP OpenData.",
-    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-124137\""
-  },
-  {
-    "id": "BOAMP-26-124927",
-    "source": "BOAMP",
-    "source_label": "BOAMP FR",
-    "title": "COMMUNE DE MEES (40) - AMENAGEMENTS DE SECURITE ET COUCHE DE ROULEMENT DE LA RD170 AVENUE DE L'OCEAN",
-    "buyer": "Conseil Départemental des Landes",
-    "country": "FRA",
-    "sector": "Defense & Dual-Use",
-    "published_date": "2026-12-24",
-    "deadline": "2027-01-29",
-    "score": 73,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 25,
-      "open_window": 20,
-      "source_priority": 14
-    },
-    "tags": [
-      "Defense & Dual-Use"
-    ],
-    "summary": "Contract type: TRAVAUX · Dept: 40 · Response deadline: 2027-01-29 · Primary record via DILA BOAMP OpenData.",
-    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-124927\""
-  },
-  {
-    "id": "BOAMP-26-124337",
-    "source": "BOAMP",
-    "source_label": "BOAMP FR",
-    "title": "Prestations d'expertise et formation sur le logiciel QLIKSENSE pour le groupement de commandes Nantes Métropole, ville de Nantes et son CCAS",
-    "buyer": "Nantes Métropole",
-    "country": "FRA",
-    "sector": "AI & Cyber",
-    "published_date": "2026-12-24",
-    "deadline": "2027-01-29",
-    "score": 73,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 25,
-      "open_window": 20,
-      "source_priority": 14
-    },
-    "tags": [
-      "AI & Cyber"
-    ],
-    "summary": "Contract type: SERVICES · Dept: 44 · Response deadline: 2027-01-29 · Primary record via DILA BOAMP OpenData.",
-    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-124337\""
-  },
-  {
-    "id": "BOAMP-26-124321",
-    "source": "BOAMP",
-    "source_label": "BOAMP FR",
-    "title": "DGMIC- Données d'enquêtes sur panel de consommateurs sur les achats de livre neufs et d'occasion",
-    "buyer": "MINISTERE DE LA CULTURE",
-    "country": "FRA",
-    "sector": "AI & Cyber",
-    "published_date": "2026-12-24",
-    "deadline": "2027-01-25",
-    "score": 73,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 25,
-      "open_window": 20,
-      "source_priority": 14
-    },
-    "tags": [
-      "AI & Cyber"
-    ],
-    "summary": "Contract type: SERVICES · Dept: 13, 23, 24, 70, 75 · Response deadline: 2027-01-25 · Primary record via DILA BOAMP OpenData.",
-    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-124321\""
-  },
-  {
-    "id": "BOAMP-26-124547",
-    "source": "BOAMP",
-    "source_label": "BOAMP FR",
-    "title": "Fourniture de licences et expertise pour la mise en œuvre de la plateforme de données de l'Agglomération",
-    "buyer": "COMMUNAUTE D'AGGLOMERATION PARIS-SACLAY",
-    "country": "FRA",
-    "sector": "AI & Cyber",
-    "published_date": "2026-12-24",
-    "deadline": "2027-01-20",
-    "score": 73,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 25,
-      "open_window": 20,
-      "source_priority": 14
-    },
-    "tags": [
-      "AI & Cyber"
-    ],
-    "summary": "Contract type: SERVICES · Dept: 91 · Response deadline: 2027-01-20 · Primary record via DILA BOAMP OpenData.",
-    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-124547\""
-  },
-  {
-    "id": "BOAMP-26-124336",
-    "source": "BOAMP",
-    "source_label": "BOAMP FR",
-    "title": "Evolutions applicatives et maintien en conditions opérationnelles du logiciel libre « Bien VU » pour la gestion des signalements avec son framework Lutèce",
-    "buyer": "Etablissement Public Territorial Plaine Commune",
-    "country": "FRA",
-    "sector": "AI & Cyber",
-    "published_date": "2026-12-24",
-    "deadline": "2027-01-28",
-    "score": 73,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 25,
-      "open_window": 20,
-      "source_priority": 14
-    },
-    "tags": [
-      "AI & Cyber"
-    ],
-    "summary": "Contract type: SERVICES · Dept: 93 · Response deadline: 2027-01-28 · Primary record via DILA BOAMP OpenData.",
-    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-124336\""
-  },
-  {
-    "id": "BOAMP-26-124796",
-    "source": "BOAMP",
-    "source_label": "BOAMP FR",
-    "title": "FOURNITURE D'EQUIPEMENTS DE SECURITE ET DE TENUES PROFESSIONNELLES AUX AGENTS DU CONSEIL DEPARTEMENTAL DE LA GUADELOUPE",
-    "buyer": "DEPARTEMENT DE LA GUADELOUPE",
-    "country": "FRA",
-    "sector": "Defense & Dual-Use",
-    "published_date": "2026-12-25",
-    "deadline": "2027-01-29",
-    "score": 73,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 25,
-      "open_window": 20,
-      "source_priority": 14
-    },
-    "tags": [
-      "Defense & Dual-Use"
-    ],
-    "summary": "Contract type: FOURNITURES · Dept: 971 · Response deadline: 2027-01-29 · Primary record via DILA BOAMP OpenData.",
-    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-124796\""
-  },
-  {
-    "id": "BOAMP-26-124704",
-    "source": "BOAMP",
-    "source_label": "BOAMP FR",
-    "title": "Fourniture de logiciels, d'éléments d'infrastructure et de prestations de support Oracle en complément du parc existant des bénéficiaires",
-    "buyer": "Union des Groupements d'Achats Publics",
-    "country": "FRA",
-    "sector": "AI & Cyber",
-    "published_date": "2026-12-25",
-    "deadline": "2027-01-15",
-    "score": 73,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 25,
-      "open_window": 20,
-      "source_priority": 14
-    },
-    "tags": [
-      "AI & Cyber"
-    ],
-    "summary": "Contract type: FOURNITURES · Dept: 77 · Response deadline: 2027-01-15 · Primary record via DILA BOAMP OpenData.",
-    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-124704\""
-  },
-  {
-    "id": "BOAMP-26-124878",
-    "source": "BOAMP",
-    "source_label": "BOAMP FR",
-    "title": "Acquisition de vêtements de travail, de chaussures de sécurité et d'équipements de protection individuelle pour les agents des services de la commune",
-    "buyer": "MAIRIE DE LUNEL",
-    "country": "FRA",
-    "sector": "Defense & Dual-Use",
-    "published_date": "2026-12-26",
-    "deadline": "2027-02-01",
-    "score": 73,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 25,
-      "open_window": 20,
-      "source_priority": 14
-    },
-    "tags": [
-      "Defense & Dual-Use"
-    ],
-    "summary": "Contract type: FOURNITURES · Dept: 34 · Response deadline: 2027-02-01 · Primary record via DILA BOAMP OpenData.",
-    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-124878\""
-  },
-  {
-    "id": "BOAMP-26-124830",
-    "source": "BOAMP",
-    "source_label": "BOAMP FR",
-    "title": "Vérification, maintenance et achat d’équipements et appareils de sécurité incendie pour les établissements du GHT Haute-Bretagne",
-    "buyer": "CHU RENNES",
-    "country": "FRA",
-    "sector": "Defense & Dual-Use",
-    "published_date": "2026-12-26",
-    "deadline": "2027-01-27",
-    "score": 73,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 25,
-      "open_window": 20,
-      "source_priority": 14
-    },
-    "tags": [
-      "Defense & Dual-Use"
-    ],
-    "summary": "Contract type: SERVICES · Dept: 35 · Response deadline: 2027-01-27 · Primary record via DILA BOAMP OpenData.",
-    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-124830\""
-  },
-  {
-    "id": "BOAMP-26-124972",
-    "source": "BOAMP",
-    "source_label": "BOAMP FR",
-    "title": "Entretien et maintenance des systèmes de sécurité incendie et des installations de désenfumage naturel et mécanique des bâtiments de la Ville d'Annecy",
-    "buyer": "Ville d'ANNECY",
-    "country": "FRA",
-    "sector": "Defense & Dual-Use",
-    "published_date": "2026-12-26",
-    "deadline": "2027-02-01",
-    "score": 73,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 25,
-      "open_window": 20,
-      "source_priority": 14
-    },
-    "tags": [
-      "Defense & Dual-Use"
-    ],
-    "summary": "Contract type: SERVICES · Dept: 74 · Response deadline: 2027-02-01 · Primary record via DILA BOAMP OpenData.",
-    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-124972\""
-  },
-  {
-    "id": "BOAMP-26-125050",
-    "source": "BOAMP",
-    "source_label": "BOAMP FR",
-    "title": "ACHAT DE VETEMENTS DE TRAVAIL, DE CHAUSSURES DE SECURITE, D’EQUIPEMENTS ET DE FOURNITURES JETABLES DE PROTECTION INDIVIDUELLE",
-    "buyer": "Commune de Nanterre",
-    "country": "FRA",
-    "sector": "Defense & Dual-Use",
-    "published_date": "2026-12-26",
-    "deadline": "2027-02-02",
-    "score": 73,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 25,
-      "open_window": 20,
-      "source_priority": 14
-    },
-    "tags": [
-      "Defense & Dual-Use"
-    ],
-    "summary": "Contract type: FOURNITURES · Dept: 92 · Response deadline: 2027-02-02 · Primary record via DILA BOAMP OpenData.",
-    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-125050\""
-  },
-  {
-    "id": "BOAMP-26-124855",
-    "source": "BOAMP",
-    "source_label": "BOAMP FR",
-    "title": "Refonte du système d'information Routes et Rivière (SIR) de la Direction des Infrastructures de Mobilité : Gestion des données de la route, gestion des données de la rivière, saisie sur le terrain, pr",
-    "buyer": "Conseil Départemental de la Mayenne",
-    "country": "FRA",
-    "sector": "AI & Cyber",
-    "published_date": "2026-12-26",
-    "deadline": "2027-01-26",
-    "score": 73,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 25,
-      "open_window": 20,
-      "source_priority": 14
-    },
-    "tags": [
-      "AI & Cyber"
-    ],
-    "summary": "Contract type: SERVICES · Dept: 53 · Response deadline: 2027-01-26 · Primary record via DILA BOAMP OpenData.",
-    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-124855\""
-  },
-  {
-    "id": "BOAMP-26-124896",
-    "source": "BOAMP",
-    "source_label": "BOAMP FR",
-    "title": "Maintenance préventive et corrective des portes sectionnelles et basculantes, portails, rideaux métalliques et barrières levantes des collèges et bâtiments du Département de l'Isère",
-    "buyer": "Département de l'Isère",
-    "country": "FRA",
-    "sector": "Energy & Sovereignty",
-    "published_date": "2026-12-26",
-    "deadline": "2027-01-29",
-    "score": 73,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 25,
-      "open_window": 20,
-      "source_priority": 14
-    },
-    "tags": [
-      "Energy & Sovereignty"
-    ],
-    "summary": "Contract type: SERVICES · Dept: 38 · Response deadline: 2027-01-29 · Primary record via DILA BOAMP OpenData.",
-    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-124896\""
-  },
-  {
-    "id": "BOAMP-26-124895",
-    "source": "BOAMP",
-    "source_label": "BOAMP FR",
-    "title": "PRESTATIONS DE MAINTENANCE POUR LE CURAGE, DÉSENGORGEMENT, POMPAGE DES RÉSEAUX D'EAUX PLUVIALES ET D'EAUX USÉES ET VIDANGE DES FOSSES CONCERNANT LE PATRIMOINE BÂTI DU DÉPARTEMENT DU VAR - 4 LOTS",
-    "buyer": "Département du Var",
-    "country": "FRA",
-    "sector": "AI & Cyber",
-    "published_date": "2026-12-26",
-    "deadline": "2027-01-29",
-    "score": 73,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 25,
-      "open_window": 20,
-      "source_priority": 14
-    },
-    "tags": [
-      "AI & Cyber"
-    ],
-    "summary": "Contract type: SERVICES · Dept: 83 · Response deadline: 2027-01-29 · Primary record via DILA BOAMP OpenData.",
-    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-124895\""
-  },
-  {
-    "id": "BOAMP-26-124877",
-    "source": "BOAMP",
-    "source_label": "BOAMP FR",
-    "title": "Accords-cadres multi-attributaires à marchés mixtes à bons de commande et à marchés subséquents portant sur les travaux bâtimentaires du ressort de la Ville de Pantin",
-    "buyer": "Ville de Pantin",
-    "country": "FRA",
-    "sector": "Energy & Sovereignty",
-    "published_date": "2026-12-26",
-    "deadline": "2027-01-26",
-    "score": 73,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 25,
-      "open_window": 20,
-      "source_priority": 14
-    },
-    "tags": [
-      "Energy & Sovereignty"
-    ],
-    "summary": "Contract type: TRAVAUX · Dept: 93 · Response deadline: 2027-01-26 · Primary record via DILA BOAMP OpenData.",
-    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-124877\""
-  },
-  {
-    "id": "BOAMP-26-124973",
-    "source": "BOAMP",
-    "source_label": "BOAMP FR",
-    "title": "Travaux de réhabilitation du bâtiment « Les Eglantines » à l'EPDSAE de TRELON",
-    "buyer": "Conseil Départemental du Nord",
-    "country": "FRA",
-    "sector": "Energy & Sovereignty",
-    "published_date": "2026-12-26",
-    "deadline": "2027-01-22",
-    "score": 73,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 25,
-      "open_window": 20,
-      "source_priority": 14
-    },
-    "tags": [
-      "Energy & Sovereignty"
-    ],
-    "summary": "Contract type: TRAVAUX · Dept: 59 · Response deadline: 2027-01-22 · Primary record via DILA BOAMP OpenData.",
-    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-124973\""
-  },
-  {
-    "id": "BOAMP-26-124850",
-    "source": "BOAMP",
-    "source_label": "BOAMP FR",
-    "title": "Entretiens des Installations CVC pour les Bâtiments et 22 Collèges du Département de l'Ardèche",
-    "buyer": "Département de l'Ardèche",
-    "country": "FRA",
-    "sector": "Energy & Sovereignty",
-    "published_date": "2026-12-26",
-    "deadline": "2027-03-01",
-    "score": 73,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 25,
-      "open_window": 20,
-      "source_priority": 14
-    },
-    "tags": [
-      "Energy & Sovereignty"
-    ],
-    "summary": "Contract type: SERVICES · Dept: 7 · Response deadline: 2027-03-01 · Primary record via DILA BOAMP OpenData.",
-    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-124850\""
-  },
-  {
-    "id": "BOAMP-26-124820",
-    "source": "BOAMP",
-    "source_label": "BOAMP FR",
-    "title": "Prestations de gardiennage sécurisation à l'occasion des Fêtes de Bayonne 2027 - Relance lot 5 : Gardiennage sécurisation Bâtiments et parkings",
-    "buyer": "Commune de Bayonne",
-    "country": "FRA",
-    "sector": "Energy & Sovereignty",
-    "published_date": "2026-12-26",
-    "deadline": "2027-02-02",
-    "score": 73,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 25,
-      "open_window": 20,
-      "source_priority": 14
-    },
-    "tags": [
-      "Energy & Sovereignty"
-    ],
-    "summary": "Contract type: SERVICES · Dept: 64 · Response deadline: 2027-02-02 · Primary record via DILA BOAMP OpenData.",
-    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-124820\""
-  },
-  {
-    "id": "BOAMP-26-124856",
-    "source": "BOAMP",
-    "source_label": "BOAMP FR",
-    "title": "Repérages amiante, diagnostics immobiliers et mesures d'empoussièrement pour les collèges et bâtiments du Département de l'Isère - Relance lots 1 et 2",
-    "buyer": "Département de l'Isère",
-    "country": "FRA",
-    "sector": "Energy & Sovereignty",
-    "published_date": "2026-12-26",
-    "deadline": "2027-01-12",
-    "score": 73,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 25,
-      "open_window": 20,
-      "source_priority": 14
-    },
-    "tags": [
-      "Energy & Sovereignty"
-    ],
-    "summary": "Contract type: SERVICES · Dept: 38 · Response deadline: 2027-01-12 · Primary record via DILA BOAMP OpenData.",
-    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-124856\""
+    "summary": "Contract type: FOURNITURES · Dept: 31 · Open / phase notice published on BOAMP · Primary record via DILA BOAMP OpenData.",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-124236\""
   },
   {
     "id": "BOAMP-26-124606",
@@ -692,6 +213,53 @@
     ],
     "summary": "Contract type: SERVICES · Dept: 6 · Open / phase notice published on BOAMP · Primary record via DILA BOAMP OpenData.",
     "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-124606\""
+  },
+  {
+    "id": "BOAMP-26-116866",
+    "source": "BOAMP",
+    "source_label": "BOAMP FR",
+    "title": "Fourniture et renouvellement de matériels, logiciels, licences, abonnements et services associés pour l'infrastructure informatique et la cybersécurité, au fur et à mesure des beso",
+    "buyer": "Reseau 31",
+    "country": "FRA",
+    "sector": "AI & Cyber",
+    "published_date": "2026-12-02",
+    "deadline": "2027-01-06",
+    "score": 70,
+    "score_breakdown": {
+      "keyword_fit": 21,
+      "recency": 18,
+      "open_window": 17,
+      "source_priority": 14
+    },
+    "tags": [
+      "AI & Cyber",
+      "Cybersecurity"
+    ],
+    "summary": "Contract type: FOURNITURES · Dept: 31 · Response deadline: 2027-01-06 · Primary record via DILA BOAMP OpenData.",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-116866\""
+  },
+  {
+    "id": "BOAMP-26-120974",
+    "source": "BOAMP",
+    "source_label": "BOAMP FR",
+    "title": "Mission d'assistance à maîtrise d'ouvrage pour la refonte de l'architecture de l'infrastructure informatique du Siéml (49)",
+    "buyer": "Syndicat Intercommunal d'Énergies de Maine-et-Loire (Siéml)",
+    "country": "FRA",
+    "sector": "AI & Cyber",
+    "published_date": "2026-12-15",
+    "deadline": "2027-01-18",
+    "score": 70,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 22,
+      "open_window": 20,
+      "source_priority": 14
+    },
+    "tags": [
+      "AI & Cyber"
+    ],
+    "summary": "Contract type: SERVICES · Dept: 49 · Response deadline: 2027-01-18 · Primary record via DILA BOAMP OpenData.",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-120974\""
   },
   {
     "id": "DGOV-6b031c42fd",
@@ -719,28 +287,309 @@
     "url": "https://www.data.gouv.fr/datasets/aides-publiques-a-lintelligence-artificielle-pour-les-entreprises-nationales-et-regionales"
   },
   {
-    "id": "TED-786307-2026",
-    "source": "TED",
-    "source_label": "TED EU",
-    "title": "Germany – Fire engines – Lieferung eines Löschgruppenfahrzeuges LF 10 mit Beladung für die Gemeinde Miltach",
-    "buyer": "Gemeinde Miltach",
-    "country": "DEU",
+    "id": "BOAMP-26-113698",
+    "source": "BOAMP",
+    "source_label": "BOAMP FR",
+    "title": "Prestations de services par drones pour le compte des adhérents de CADI",
+    "buyer": "Centrale d'Achats Durables et Innovants",
+    "country": "FRA",
     "sector": "Defense & Dual-Use",
-    "published_date": "2026-11-12",
-    "deadline": "2027-01-21",
-    "score": 62,
+    "published_date": "2026-11-25",
+    "deadline": "2027-01-12",
+    "score": 68,
     "score_breakdown": {
-      "keyword_fit": 14,
+      "keyword_fit": 21,
       "recency": 13,
       "open_window": 20,
-      "source_priority": 15
+      "source_priority": 14
     },
     "tags": [
       "Defense & Dual-Use",
-      "CPV 3414*"
+      "Drones/UAV"
     ],
-    "summary": "CPV: 34144213, 35110000 · Buyer country: DEU · Deadline: 2027-01-21 · Official EU public procurement notice via TED v3 API.",
-    "url": "https://ted.europa.eu/en/notice/-/detail/786307-2026"
+    "summary": "Contract type: SERVICES · Dept: 974 · Response deadline: 2027-01-12 · Primary record via DILA BOAMP OpenData.",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-113698\""
+  },
+  {
+    "id": "BOAMP-26-120802",
+    "source": "BOAMP",
+    "source_label": "BOAMP FR",
+    "title": "2026956MAFO044 Achat d'une Station GNSS Triple Fréquences : récepteurs GNSS (Global Navigation Satellite System) - fixes et mobile - et accessoires connexes",
+    "buyer": "UNIVERSITE DE CAEN NORMANDIE",
+    "country": "FRA",
+    "sector": "Semiconductors & Critical Tech",
+    "published_date": "2026-12-16",
+    "deadline": "",
+    "score": 68,
+    "score_breakdown": {
+      "keyword_fit": 21,
+      "recency": 22,
+      "open_window": 11,
+      "source_priority": 14
+    },
+    "tags": [
+      "Semiconductors & Critical Tech"
+    ],
+    "summary": "Contract type: FOURNITURES · Dept: 14, 50, 61 · Open / phase notice published on BOAMP · Primary record via DILA BOAMP OpenData.",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-120802\""
+  },
+  {
+    "id": "BOAMP-26-115908",
+    "source": "BOAMP",
+    "source_label": "BOAMP FR",
+    "title": "Mission de maitrise d’œuvre relative à l’amélioration de l’organisation spatiale au TJ de Reims",
+    "buyer": "DI Nancy",
+    "country": "FRA",
+    "sector": "Semiconductors & Critical Tech",
+    "published_date": "2026-12-02",
+    "deadline": "2027-01-20",
+    "score": 66,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 18,
+      "open_window": 20,
+      "source_priority": 14
+    },
+    "tags": [
+      "Semiconductors & Critical Tech"
+    ],
+    "summary": "Contract type: SERVICES · Dept: 51, 55, 52, 10, 77, 2, 8, 54, 57 · Response deadline: 2027-01-20 · Primary record via DILA BOAMP OpenData.",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-115908\""
+  },
+  {
+    "id": "BOAMP-26-117930",
+    "source": "BOAMP",
+    "source_label": "BOAMP FR",
+    "title": "Fourniture d'uniformes, d'équipements de sécurité et de protections balistiques pour les agents de la police municipale, les ASVP et la brigade environnement de la Ville de GOUSSAINVILLE",
+    "buyer": "VILLE DE GOUSSAINVILLE",
+    "country": "FRA",
+    "sector": "Defense & Dual-Use",
+    "published_date": "2026-12-06",
+    "deadline": "2027-01-11",
+    "score": 66,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 18,
+      "open_window": 20,
+      "source_priority": 14
+    },
+    "tags": [
+      "Defense & Dual-Use"
+    ],
+    "summary": "Contract type: FOURNITURES · Dept: 95 · Response deadline: 2027-01-11 · Primary record via DILA BOAMP OpenData.",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-117930\""
+  },
+  {
+    "id": "BOAMP-26-119171",
+    "source": "BOAMP",
+    "source_label": "BOAMP FR",
+    "title": "Aménagement de l'avenue du Cimetière Militaire et de la rue du Souvenir Français à Saint-Dié-des-Vosges",
+    "buyer": "Ville de Saint Dié des Vosges",
+    "country": "FRA",
+    "sector": "Defense & Dual-Use",
+    "published_date": "2026-12-09",
+    "deadline": "2027-01-18",
+    "score": 66,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 18,
+      "open_window": 20,
+      "source_priority": 14
+    },
+    "tags": [
+      "Defense & Dual-Use"
+    ],
+    "summary": "Contract type: TRAVAUX · Dept: 88 · Response deadline: 2027-01-18 · Primary record via DILA BOAMP OpenData.",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-119171\""
+  },
+  {
+    "id": "BOAMP-26-116355",
+    "source": "BOAMP",
+    "source_label": "BOAMP FR",
+    "title": "Travaux liés à la fourniture et l'installation d'un nouveau pylône pour le 5ème radar sol de Charles de Gaulle",
+    "buyer": "DSNA-DTI",
+    "country": "FRA",
+    "sector": "Defense & Dual-Use",
+    "published_date": "2026-12-01",
+    "deadline": "",
+    "score": 64,
+    "score_breakdown": {
+      "keyword_fit": 21,
+      "recency": 18,
+      "open_window": 11,
+      "source_priority": 14
+    },
+    "tags": [
+      "Defense & Dual-Use",
+      "Radar"
+    ],
+    "summary": "Contract type: TRAVAUX · Dept: 95 · Open / phase notice published on BOAMP · Primary record via DILA BOAMP OpenData.",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-116355\""
+  },
+  {
+    "id": "BOAMP-26-116500",
+    "source": "BOAMP",
+    "source_label": "BOAMP FR",
+    "title": "FOURNITURES DE PRESTATIONS DE SERVICES DE CYBERSECURITE ET PRESTATIONS ASSOCIEES",
+    "buyer": "CAP Territoires (60)",
+    "country": "FRA",
+    "sector": "AI & Cyber",
+    "published_date": "2026-12-03",
+    "deadline": "",
+    "score": 64,
+    "score_breakdown": {
+      "keyword_fit": 21,
+      "recency": 18,
+      "open_window": 11,
+      "source_priority": 14
+    },
+    "tags": [
+      "AI & Cyber",
+      "Cybersecurity"
+    ],
+    "summary": "Contract type: SERVICES · Dept: 60 · Open / phase notice published on BOAMP · Primary record via DILA BOAMP OpenData.",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-116500\""
+  },
+  {
+    "id": "BOAMP-26-117901",
+    "source": "BOAMP",
+    "source_label": "BOAMP FR",
+    "title": "LIVRAISON DE REPAS EN LIAISON FROIDE DES RESTAURANTS SATELLITES DE LA VILLE",
+    "buyer": "Ville de Caluire et Cuire",
+    "country": "FRA",
+    "sector": "Semiconductors & Critical Tech",
+    "published_date": "2026-12-06",
+    "deadline": "",
+    "score": 64,
+    "score_breakdown": {
+      "keyword_fit": 21,
+      "recency": 18,
+      "open_window": 11,
+      "source_priority": 14
+    },
+    "tags": [
+      "Semiconductors & Critical Tech"
+    ],
+    "summary": "Contract type: SERVICES · Dept: 69 · Open / phase notice published on BOAMP · Primary record via DILA BOAMP OpenData.",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-117901\""
+  },
+  {
+    "id": "BOAMP-26-118230",
+    "source": "BOAMP",
+    "source_label": "BOAMP FR",
+    "title": "Mise à disposition d'un RSSI à temps partagé et prestations de cybersécurité",
+    "buyer": "Syndicat Mixte des Systèmes d'Information (SII)",
+    "country": "FRA",
+    "sector": "AI & Cyber",
+    "published_date": "2026-12-07",
+    "deadline": "",
+    "score": 64,
+    "score_breakdown": {
+      "keyword_fit": 21,
+      "recency": 18,
+      "open_window": 11,
+      "source_priority": 14
+    },
+    "tags": [
+      "AI & Cyber",
+      "Cybersecurity"
+    ],
+    "summary": "Contract type: SERVICES · Dept: 93, 75, 94, 77 · Open / phase notice published on BOAMP · Primary record via DILA BOAMP OpenData.",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-118230\""
+  },
+  {
+    "id": "BOAMP-26-119427",
+    "source": "BOAMP",
+    "source_label": "BOAMP FR",
+    "title": "Fourniture et maintien en conditions opérationnelles de radars primaires pour la Navigation Aérienne",
+    "buyer": "DSNA DTI",
+    "country": "FRA",
+    "sector": "Defense & Dual-Use",
+    "published_date": "2026-12-11",
+    "deadline": "",
+    "score": 64,
+    "score_breakdown": {
+      "keyword_fit": 21,
+      "recency": 18,
+      "open_window": 11,
+      "source_priority": 14
+    },
+    "tags": [
+      "Defense & Dual-Use",
+      "Radar"
+    ],
+    "summary": "Contract type: FOURNITURES · Dept: 31 · Open / phase notice published on BOAMP · Primary record via DILA BOAMP OpenData.",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-119427\""
+  },
+  {
+    "id": "BOAMP-26-124081",
+    "source": "BOAMP",
+    "source_label": "BOAMP FR",
+    "title": "Acquisition d'un microscope confocal à balayage laser rapide, haute résolution et grand champ pour la plateforme BICeL — Projet France Vaccins",
+    "buyer": "Institut Pasteur de Lille",
+    "country": "FRA",
+    "sector": "Semiconductors & Critical Tech",
+    "published_date": "2026-12-24",
+    "deadline": "",
+    "score": 64,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 25,
+      "open_window": 11,
+      "source_priority": 14
+    },
+    "tags": [
+      "Semiconductors & Critical Tech"
+    ],
+    "summary": "Contract type: FOURNITURES · Dept: 59 · Open / phase notice published on BOAMP · Primary record via DILA BOAMP OpenData.",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-124081\""
+  },
+  {
+    "id": "BOAMP-26-125056",
+    "source": "BOAMP",
+    "source_label": "BOAMP FR",
+    "title": "Installation et exploitation d'ombrières photovoltaïques sur deux parkings de stockage poids lourds sur le réseau ESCOTA",
+    "buyer": "ESCOTA",
+    "country": "FRA",
+    "sector": "AI & Cyber",
+    "published_date": "2026-12-27",
+    "deadline": "",
+    "score": 64,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 25,
+      "open_window": 11,
+      "source_priority": 14
+    },
+    "tags": [
+      "AI & Cyber"
+    ],
+    "summary": "Contract type: SERVICES · Dept: 6 · Open / phase notice published on BOAMP · Primary record via DILA BOAMP OpenData.",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-125056\""
+  },
+  {
+    "id": "BOAMP-26-120361",
+    "source": "BOAMP",
+    "source_label": "BOAMP FR",
+    "title": "Marché d’infogérance réseau, sécurité et surveillance cybersécurité (SOC)",
+    "buyer": "OPCO SANTE",
+    "country": "FRA",
+    "sector": "AI & Cyber",
+    "published_date": "2026-12-15",
+    "deadline": "2026-12-18",
+    "score": 63,
+    "score_breakdown": {
+      "keyword_fit": 21,
+      "recency": 22,
+      "open_window": 6,
+      "source_priority": 14
+    },
+    "tags": [
+      "AI & Cyber",
+      "Cybersecurity"
+    ],
+    "summary": "Contract type: SERVICES · Dept: 13, 31, 33, 69, 75, 92 · Response deadline: 2026-12-18 · Primary record via DILA BOAMP OpenData.",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-120361\""
   },
   {
     "id": "DGOV-6acf3c35ad",
@@ -813,6 +662,198 @@
     ],
     "summary": "Présenté le 11 mai 2023 par le président de la République, dans le cadre du projet de loi Industrie verte, le dispositif « sites clés en main France 2030 » vise à accélérer la mobilisation d’un foncier industriel de q... · Views: 10442",
     "url": "https://www.data.gouv.fr/datasets/les-sites-cles-en-main-france-2030"
+  },
+  {
+    "id": "BOAMP-26-121323",
+    "source": "BOAMP",
+    "source_label": "BOAMP FR",
+    "title": "Acquisition d'un cytomètre trieur spectral à 5 lasers pour l'UMS - IPSIT UPSaclay",
+    "buyer": "Université Paris-Saclay",
+    "country": "FRA",
+    "sector": "Semiconductors & Critical Tech",
+    "published_date": "2026-12-17",
+    "deadline": "",
+    "score": 61,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 22,
+      "open_window": 11,
+      "source_priority": 14
+    },
+    "tags": [
+      "Semiconductors & Critical Tech"
+    ],
+    "summary": "Contract type: FOURNITURES · Dept: 91 · Open / phase notice published on BOAMP · Primary record via DILA BOAMP OpenData.",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-121323\""
+  },
+  {
+    "id": "BOAMP-26-121504",
+    "source": "BOAMP",
+    "source_label": "BOAMP FR",
+    "title": "Elaboration des Stratégies Locales de Gestion Intégrée du Trait de Côte des communautés d'agglomération du Nord Grande-Terre et du Nord Basse-Terre, et schémas de recomposition spatiale.",
+    "buyer": "TERRES CARAÏBES ETABLISSEMENT PUBLIC FONCIER GUADELOUPE SAINT MARTIN",
+    "country": "FRA",
+    "sector": "Semiconductors & Critical Tech",
+    "published_date": "2026-12-17",
+    "deadline": "",
+    "score": 61,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 22,
+      "open_window": 11,
+      "source_priority": 14
+    },
+    "tags": [
+      "Semiconductors & Critical Tech"
+    ],
+    "summary": "Contract type: SERVICES · Dept: 971 · Open / phase notice published on BOAMP · Primary record via DILA BOAMP OpenData.",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-121504\""
+  },
+  {
+    "id": "TED-790612-2026",
+    "source": "TED",
+    "source_label": "TED EU",
+    "title": "Denmark – Weapons, ammunition and associated parts – Military Droneguardian shotguns",
+    "buyer": "Forsvarsministeriets Materiel- og Indkøbsstyrelse",
+    "country": "DNK",
+    "sector": "Defense & Dual-Use",
+    "published_date": "2026-11-13",
+    "deadline": "",
+    "score": 60,
+    "score_breakdown": {
+      "keyword_fit": 21,
+      "recency": 13,
+      "open_window": 11,
+      "source_priority": 15
+    },
+    "tags": [
+      "Defense & Dual-Use",
+      "Drones/UAV",
+      "CPV 3530*"
+    ],
+    "summary": "CPV: 35300000 · Buyer country: DNK · Official EU public procurement notice via TED v3 API.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/790612-2026"
+  },
+  {
+    "id": "TED-790801-2026",
+    "source": "TED",
+    "source_label": "TED EU",
+    "title": "Poland – Security, fire-fighting, police and defence equipment – Zakup broni, amunicji i środków przymusu bezpośredniego na potrzeby IAS w Rzeszowie",
+    "buyer": "Izba Administracji Skarbowej w Rzeszowie",
+    "country": "POL",
+    "sector": "Defense & Dual-Use",
+    "published_date": "2026-11-13",
+    "deadline": "",
+    "score": 60,
+    "score_breakdown": {
+      "keyword_fit": 21,
+      "recency": 13,
+      "open_window": 11,
+      "source_priority": 15
+    },
+    "tags": [
+      "Defense & Dual-Use",
+      "Defense",
+      "CPV 3500*"
+    ],
+    "summary": "CPV: 35000000, 35321100, 35331000 · Buyer country: POL · Official EU public procurement notice via TED v3 API.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/790801-2026"
+  },
+  {
+    "id": "BOAMP-26-105146",
+    "source": "BOAMP",
+    "source_label": "BOAMP FR",
+    "title": "Marché d'acquisition de prestations et d'outils de cybersécurité",
+    "buyer": "CIVIS",
+    "country": "FRA",
+    "sector": "AI & Cyber",
+    "published_date": "2026-10-30",
+    "deadline": "",
+    "score": 59,
+    "score_breakdown": {
+      "keyword_fit": 21,
+      "recency": 13,
+      "open_window": 11,
+      "source_priority": 14
+    },
+    "tags": [
+      "AI & Cyber",
+      "Cybersecurity"
+    ],
+    "summary": "Contract type: FOURNITURES · Dept: 974 · Open / phase notice published on BOAMP · Primary record via DILA BOAMP OpenData.",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-105146\""
+  },
+  {
+    "id": "BOAMP-26-105171",
+    "source": "BOAMP",
+    "source_label": "BOAMP FR",
+    "title": "Marché d'acquisition de prestations et d'outils de cybersécurité - Logiciel de gestion des identités dans Active Directory et Logiciel Bastion",
+    "buyer": "CIVIS",
+    "country": "FRA",
+    "sector": "AI & Cyber",
+    "published_date": "2026-10-30",
+    "deadline": "",
+    "score": 59,
+    "score_breakdown": {
+      "keyword_fit": 21,
+      "recency": 13,
+      "open_window": 11,
+      "source_priority": 14
+    },
+    "tags": [
+      "AI & Cyber",
+      "Cybersecurity"
+    ],
+    "summary": "Contract type: SERVICES · Dept: 974 · Open / phase notice published on BOAMP · Primary record via DILA BOAMP OpenData.",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-105171\""
+  },
+  {
+    "id": "BOAMP-26-110896",
+    "source": "BOAMP",
+    "source_label": "BOAMP FR",
+    "title": "Acquisition d’une solution SASE (Secure Access Service Edge) pour la cybersécurité du Groupe SOREGIES",
+    "buyer": "Société d'Economie Mixte Locale Sorégies (86)",
+    "country": "FRA",
+    "sector": "AI & Cyber",
+    "published_date": "2026-11-17",
+    "deadline": "",
+    "score": 59,
+    "score_breakdown": {
+      "keyword_fit": 21,
+      "recency": 13,
+      "open_window": 11,
+      "source_priority": 14
+    },
+    "tags": [
+      "AI & Cyber",
+      "Cybersecurity"
+    ],
+    "summary": "Contract type: FOURNITURES · Dept: 86 · Open / phase notice published on BOAMP · Primary record via DILA BOAMP OpenData.",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-110896\""
+  },
+  {
+    "id": "BOAMP-26-111368",
+    "source": "BOAMP",
+    "source_label": "BOAMP FR",
+    "title": "Conception et animation d'un escape game de sensibilisation à la cybersécurité, pour une durée d'un an renouvelable 3 fois",
+    "buyer": "Le Mans Métropole",
+    "country": "FRA",
+    "sector": "AI & Cyber",
+    "published_date": "2026-11-17",
+    "deadline": "",
+    "score": 59,
+    "score_breakdown": {
+      "keyword_fit": 21,
+      "recency": 13,
+      "open_window": 11,
+      "source_priority": 14
+    },
+    "tags": [
+      "AI & Cyber",
+      "Cybersecurity"
+    ],
+    "summary": "Contract type: SERVICES · Dept: 72 · Open / phase notice published on BOAMP · Primary record via DILA BOAMP OpenData.",
+    "url": "https://www.boamp.fr/pages/avis/?q=idweb:\"26-111368\""
   },
   {
     "id": "DGOV-69b80b536e",
@@ -935,36 +976,12 @@
     "url": "https://www.data.gouv.fr/datasets/annuaire-des-outils-dintelligence-artificielle-pour-pme-francaises-label-vigie-rgpd-2026"
   },
   {
-    "id": "TED-786364-2026",
+    "id": "TED-787317-2026",
     "source": "TED",
     "source_label": "TED EU",
-    "title": "Poland – Electricity, heating, solar and nuclear energy – Dostawa energii elektrycznej",
-    "buyer": "Instytut Matki i Dziecka",
-    "country": "POL",
-    "sector": "Energy & Sovereignty",
-    "published_date": "2026-11-12",
-    "deadline": "2026-12-11",
-    "score": 55,
-    "score_breakdown": {
-      "keyword_fit": 21,
-      "recency": 13,
-      "open_window": 6,
-      "source_priority": 15
-    },
-    "tags": [
-      "Energy & Sovereignty",
-      "CPV 0930*"
-    ],
-    "summary": "CPV: 09300000 · Buyer country: POL · Deadline: 2026-12-11 · Official EU public procurement notice via TED v3 API.",
-    "url": "https://ted.europa.eu/en/notice/-/detail/786364-2026"
-  },
-  {
-    "id": "TED-786352-2026",
-    "source": "TED",
-    "source_label": "TED EU",
-    "title": "Lithuania – Reflective vests – 33512 Signalinės liemenės (DPS: 32160)",
-    "buyer": "LTG Kompetencijų centras UAB (PV)",
-    "country": "LTU",
+    "title": "Portugal – Weapons, ammunition and associated parts – Proc. nº 29/DPIE/2025 - Aquisição de coldres e acessórios para a Pistola Glock 19, para a PSP, no âmbito do DLPIEFSS.",
+    "buyer": "Secretaria-Geral do Ministério da Administração Interna",
+    "country": "PRT",
     "sector": "Defense & Dual-Use",
     "published_date": "2026-11-12",
     "deadline": "",
@@ -977,82 +994,10 @@
     },
     "tags": [
       "Defense & Dual-Use",
-      "CPV 3511*"
+      "CPV 3530*"
     ],
-    "summary": "CPV: 35113440 · Buyer country: LTU · Official EU public procurement notice via TED v3 API.",
-    "url": "https://ted.europa.eu/en/notice/-/detail/786352-2026"
-  },
-  {
-    "id": "TED-786588-2026",
-    "source": "TED",
-    "source_label": "TED EU",
-    "title": "Latvia – Furniture (incl. office furniture), furnishings, domestic appliances (excl. lighting) and cleaning products – Ergonomikas klases aprīkojuma iegāde Eiropas Sociālā fonda Plus projekta “Atbalsts labākam un ilgākam darba mūžam” Nr. 4.3.3.5/1/24/I/001 ietvaros",
-    "buyer": "Rīgas Stradiņa universitāte",
-    "country": "LVA",
-    "sector": "Defense & Dual-Use",
-    "published_date": "2026-11-12",
-    "deadline": "",
-    "score": 53,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 13,
-      "open_window": 11,
-      "source_priority": 15
-    },
-    "tags": [
-      "Defense & Dual-Use",
-      "CPV 1800*"
-    ],
-    "summary": "CPV: 18000000, 18100000, 18142000, 18143000 · Buyer country: LVA · Official EU public procurement notice via TED v3 API.",
-    "url": "https://ted.europa.eu/en/notice/-/detail/786588-2026"
-  },
-  {
-    "id": "TED-786902-2026",
-    "source": "TED",
-    "source_label": "TED EU",
-    "title": "Czechia – Installation of telecommunications equipment – ETCS Praha Uhříněves - Praha hl.n. (mimo)",
-    "buyer": "Správa železnic, státní organizace",
-    "country": "CZE",
-    "sector": "Semiconductors & Critical Tech",
-    "published_date": "2026-11-12",
-    "deadline": "",
-    "score": 53,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 13,
-      "open_window": 11,
-      "source_priority": 15
-    },
-    "tags": [
-      "Semiconductors & Critical Tech",
-      "CPV 3257*"
-    ],
-    "summary": "CPV: 32570000, 35121000, 45314000 · Buyer country: CZE · Official EU public procurement notice via TED v3 API.",
-    "url": "https://ted.europa.eu/en/notice/-/detail/786902-2026"
-  },
-  {
-    "id": "TED-787076-2026",
-    "source": "TED",
-    "source_label": "TED EU",
-    "title": "Romania – Construction work for buildings relating to road transport – Servicii de proiectare și execuție lucrări pentru obiectivul ”CONSTRUIRE AUTOBAZA DE TRANSPORT, ORAȘUL BUFTEA, JUDEȚUL ILFOV”",
-    "buyer": "Primaria Orasului Buftea",
-    "country": "ROU",
-    "sector": "Defense & Dual-Use",
-    "published_date": "2026-11-12",
-    "deadline": "",
-    "score": 53,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 13,
-      "open_window": 11,
-      "source_priority": 15
-    },
-    "tags": [
-      "Defense & Dual-Use",
-      "CPV 3512*"
-    ],
-    "summary": "CPV: 35120000, 39300000, 45100000, 45213310 · Buyer country: ROU · Official EU public procurement notice via TED v3 API.",
-    "url": "https://ted.europa.eu/en/notice/-/detail/787076-2026"
+    "summary": "CPV: 35300000 · Buyer country: PRT · Official EU public procurement notice via TED v3 API.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/787317-2026"
   },
   {
     "id": "TED-786436-2026",
@@ -1127,6 +1072,246 @@
     "url": "https://ted.europa.eu/en/notice/-/detail/786516-2026"
   },
   {
+    "id": "TED-786540-2026",
+    "source": "TED",
+    "source_label": "TED EU",
+    "title": "Norway – IT services: consulting, software development, Internet and support – NRK MA3261/19E - Dynamic Purchasing System ICT Consultants",
+    "buyer": "Norsk rikskringkasting AS",
+    "country": "NOR",
+    "sector": "AI & Cyber",
+    "published_date": "2026-11-12",
+    "deadline": "",
+    "score": 53,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 13,
+      "open_window": 11,
+      "source_priority": 15
+    },
+    "tags": [
+      "AI & Cyber",
+      "CPV 4800*"
+    ],
+    "summary": "CPV: 48000000, 72000000, 72212222, 72220000 · Buyer country: NOR · Official EU public procurement notice via TED v3 API.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/786540-2026"
+  },
+  {
+    "id": "TED-786560-2026",
+    "source": "TED",
+    "source_label": "TED EU",
+    "title": "Sweden – Document management services – Dokument - och ärendehanteringssystem",
+    "buyer": "Solna stad",
+    "country": "SWE",
+    "sector": "AI & Cyber",
+    "published_date": "2026-11-12",
+    "deadline": "",
+    "score": 53,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 13,
+      "open_window": 11,
+      "source_priority": 15
+    },
+    "tags": [
+      "AI & Cyber",
+      "CPV 4831*"
+    ],
+    "summary": "CPV: 48311100, 72512000 · Buyer country: SWE · Official EU public procurement notice via TED v3 API.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/786560-2026"
+  },
+  {
+    "id": "TED-786671-2026",
+    "source": "TED",
+    "source_label": "TED EU",
+    "title": "Italy – Computer-related management services – OA26_0175 Hosting di un Server Keycloak per l’autorizzazione e autenticazione centralizzata degli utenti",
+    "buyer": "Sta - Südtiroler Transportstrukturen A.G.",
+    "country": "ITA",
+    "sector": "AI & Cyber",
+    "published_date": "2026-11-12",
+    "deadline": "",
+    "score": 53,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 13,
+      "open_window": 11,
+      "source_priority": 15
+    },
+    "tags": [
+      "AI & Cyber",
+      "CPV 7251*"
+    ],
+    "summary": "CPV: 72510000 · Buyer country: ITA · Official EU public procurement notice via TED v3 API.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/786671-2026"
+  },
+  {
+    "id": "TED-786840-2026",
+    "source": "TED",
+    "source_label": "TED EU",
+    "title": "Hungary – Information systems or technology strategic review and planning services – IT szakértői szolgáltatások (ITSZ23)",
+    "buyer": "Digitális Kormányzati Ügynökség Zártkörűen Működő Részvénytársaság",
+    "country": "HUN",
+    "sector": "AI & Cyber",
+    "published_date": "2026-11-12",
+    "deadline": "",
+    "score": 53,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 13,
+      "open_window": 11,
+      "source_priority": 15
+    },
+    "tags": [
+      "AI & Cyber",
+      "CPV 7222*"
+    ],
+    "summary": "CPV: 72221000, 72222000, 72222100, 72222200 · Buyer country: HUN · Official EU public procurement notice via TED v3 API.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/786840-2026"
+  },
+  {
+    "id": "TED-786899-2026",
+    "source": "TED",
+    "source_label": "TED EU",
+    "title": "Norway – Software programming and consultancy services – Contract award - Senior complete stack developer with experience in the development, operation and management of critical portal systems - DPS",
+    "buyer": "Digitaliseringsdirektoratet",
+    "country": "NOR",
+    "sector": "AI & Cyber",
+    "published_date": "2026-11-12",
+    "deadline": "",
+    "score": 53,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 13,
+      "open_window": 11,
+      "source_priority": 15
+    },
+    "tags": [
+      "AI & Cyber",
+      "CPV 7200*"
+    ],
+    "summary": "CPV: 72000000, 72200000, 72220000, 72222200 · Buyer country: NOR · Official EU public procurement notice via TED v3 API.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/786899-2026"
+  },
+  {
+    "id": "TED-786903-2026",
+    "source": "TED",
+    "source_label": "TED EU",
+    "title": "Germany – Software maintenance and repair services – Wartungs- und Supportvertrag für das SDH-Netz im Bereich der Wasserstraßen- und Schifffahrtsämter Main und Donau MDK",
+    "buyer": "Amt für Binnen-Verkehrstechnik",
+    "country": "DEU",
+    "sector": "AI & Cyber",
+    "published_date": "2026-11-12",
+    "deadline": "",
+    "score": 53,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 13,
+      "open_window": 11,
+      "source_priority": 15
+    },
+    "tags": [
+      "AI & Cyber",
+      "CPV 5000*"
+    ],
+    "summary": "CPV: 50000000, 72267000 · Buyer country: DEU · Official EU public procurement notice via TED v3 API.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/786903-2026"
+  },
+  {
+    "id": "TED-786373-2026",
+    "source": "TED",
+    "source_label": "TED EU",
+    "title": "Romania – Sonars – Acord-cadru de furnizare a produsului „Dronă – robot subacvatic”",
+    "buyer": "Inspectoratul General pentru Situatii de Urgenta",
+    "country": "ROU",
+    "sector": "Semiconductors & Critical Tech",
+    "published_date": "2026-11-12",
+    "deadline": "",
+    "score": 53,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 13,
+      "open_window": 11,
+      "source_priority": 15
+    },
+    "tags": [
+      "Semiconductors & Critical Tech",
+      "CPV 3811*"
+    ],
+    "summary": "CPV: 38113000 · Buyer country: ROU · Official EU public procurement notice via TED v3 API.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/786373-2026"
+  },
+  {
+    "id": "TED-786902-2026",
+    "source": "TED",
+    "source_label": "TED EU",
+    "title": "Czechia – Installation of telecommunications equipment – ETCS Praha Uhříněves - Praha hl.n. (mimo)",
+    "buyer": "Správa železnic, státní organizace",
+    "country": "CZE",
+    "sector": "Semiconductors & Critical Tech",
+    "published_date": "2026-11-12",
+    "deadline": "",
+    "score": 53,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 13,
+      "open_window": 11,
+      "source_priority": 15
+    },
+    "tags": [
+      "Semiconductors & Critical Tech",
+      "CPV 3257*"
+    ],
+    "summary": "CPV: 32570000, 35121000, 45314000 · Buyer country: CZE · Official EU public procurement notice via TED v3 API.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/786902-2026"
+  },
+  {
+    "id": "TED-786995-2026",
+    "source": "TED",
+    "source_label": "TED EU",
+    "title": "Spain – Walkie-talkies – Suministro de 375 equipos de radiocomunicación portátil para la Policía Local de Palma",
+    "buyer": "Junta de Gobierno del Ayuntamiento de Palma de Mallorca",
+    "country": "ESP",
+    "sector": "Semiconductors & Critical Tech",
+    "published_date": "2026-11-12",
+    "deadline": "",
+    "score": 53,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 13,
+      "open_window": 11,
+      "source_priority": 15
+    },
+    "tags": [
+      "Semiconductors & Critical Tech",
+      "CPV 3223*"
+    ],
+    "summary": "CPV: 32237000 · Buyer country: ESP · Official EU public procurement notice via TED v3 API.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/786995-2026"
+  },
+  {
+    "id": "TED-787484-2026",
+    "source": "TED",
+    "source_label": "TED EU",
+    "title": "Denmark – Sewage, refuse, cleaning and environmental services – Udviklingsselskabet By & Havn I/S' udbud af rammeaftale om miljøovervågning",
+    "buyer": "Udviklingsselskabet By & Havn I/S",
+    "country": "DNK",
+    "sector": "Semiconductors & Critical Tech",
+    "published_date": "2026-11-12",
+    "deadline": "",
+    "score": 53,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 13,
+      "open_window": 11,
+      "source_priority": 15
+    },
+    "tags": [
+      "Semiconductors & Critical Tech",
+      "CPV 3812*"
+    ],
+    "summary": "CPV: 38120000, 38300000, 51200000, 71900000 · Buyer country: DNK · Official EU public procurement notice via TED v3 API.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/787484-2026"
+  },
+  {
     "id": "TED-786299-2026",
     "source": "TED",
     "source_label": "TED EU",
@@ -1175,54 +1360,6 @@
     "url": "https://ted.europa.eu/en/notice/-/detail/786312-2026"
   },
   {
-    "id": "TED-786320-2026",
-    "source": "TED",
-    "source_label": "TED EU",
-    "title": "Italy – Switch disconnector – prj_121700",
-    "buyer": "e-distribuzione",
-    "country": "ITA",
-    "sector": "Energy & Sovereignty",
-    "published_date": "2026-11-12",
-    "deadline": "",
-    "score": 53,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 13,
-      "open_window": 11,
-      "source_priority": 15
-    },
-    "tags": [
-      "Energy & Sovereignty",
-      "CPV 3121*"
-    ],
-    "summary": "CPV: 31214200 · Buyer country: ITA · Official EU public procurement notice via TED v3 API.",
-    "url": "https://ted.europa.eu/en/notice/-/detail/786320-2026"
-  },
-  {
-    "id": "TED-786336-2026",
-    "source": "TED",
-    "source_label": "TED EU",
-    "title": "Italy – Circuit breakers – Supply MV Circuit Breakers Italy 2024",
-    "buyer": "Enel Italia spa",
-    "country": "ITA",
-    "sector": "Energy & Sovereignty",
-    "published_date": "2026-11-12",
-    "deadline": "",
-    "score": 53,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 13,
-      "open_window": 11,
-      "source_priority": 15
-    },
-    "tags": [
-      "Energy & Sovereignty",
-      "CPV 3121*"
-    ],
-    "summary": "CPV: 31212000 · Buyer country: ITA · Official EU public procurement notice via TED v3 API.",
-    "url": "https://ted.europa.eu/en/notice/-/detail/786336-2026"
-  },
-  {
     "id": "TED-786447-2026",
     "source": "TED",
     "source_label": "TED EU",
@@ -1247,12 +1384,12 @@
     "url": "https://ted.europa.eu/en/notice/-/detail/786447-2026"
   },
   {
-    "id": "TED-786449-2026",
+    "id": "TED-786502-2026",
     "source": "TED",
     "source_label": "TED EU",
-    "title": "Austria – Instrument transformer – Abrufbestellung SF6-Wandler - LOS3",
-    "buyer": "Austrian Power Grid AG",
-    "country": "AUT",
+    "title": "Sweden – Lighting equipment and electric lamps – Ljusriggar",
+    "buyer": "Got Event AB",
+    "country": "SWE",
     "sector": "Energy & Sovereignty",
     "published_date": "2026-11-12",
     "deadline": "",
@@ -1265,18 +1402,18 @@
     },
     "tags": [
       "Energy & Sovereignty",
-      "CPV 3117*"
+      "CPV 1616*"
     ],
-    "summary": "CPV: 31173000 · Buyer country: AUT · Official EU public procurement notice via TED v3 API.",
-    "url": "https://ted.europa.eu/en/notice/-/detail/786449-2026"
+    "summary": "CPV: 16160000, 31500000, 31682210, 38800000 · Buyer country: SWE · Official EU public procurement notice via TED v3 API.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/786502-2026"
   },
   {
-    "id": "TED-786454-2026",
+    "id": "TED-786610-2026",
     "source": "TED",
     "source_label": "TED EU",
-    "title": "Germany – Electrical fitting work – Betriebsfertige elektrotechnische Ausrüstung der Umspannwerke Los 1 - Claszeile (CLZ), Los 2 - Tiefwerder (TWR) und Los 3 - Richardstraße (RIC)",
-    "buyer": "Stromnetz Berlin GmbH",
-    "country": "DEU",
+    "title": "Czechia – Solar installation – FVE Teplo Braňany a FVE Bytové domy Braňany",
+    "buyer": "Obec Braňany",
+    "country": "CZE",
     "sector": "Energy & Sovereignty",
     "published_date": "2026-11-12",
     "deadline": "",
@@ -1289,18 +1426,18 @@
     },
     "tags": [
       "Energy & Sovereignty",
-      "CPV 3120*"
+      "CPV 0933*"
     ],
-    "summary": "CPV: 31200000, 31230000, 45311200, 45317200 · Buyer country: DEU · Official EU public procurement notice via TED v3 API.",
-    "url": "https://ted.europa.eu/en/notice/-/detail/786454-2026"
+    "summary": "CPV: 09331200, 09332000, 45000000, 45261215 · Buyer country: CZE · Official EU public procurement notice via TED v3 API.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/786610-2026"
   },
   {
-    "id": "TED-786475-2026",
+    "id": "TED-786615-2026",
     "source": "TED",
     "source_label": "TED EU",
-    "title": "Germany – Other electrical installation work – Ex Post: Stadtwerke Barsinghausen: Neubau des Wasserwerks Eckerde - VE 6 Energiezentrale (LV20)",
-    "buyer": "Stadtwerke Barsinghausen GmbH",
-    "country": "DEU",
+    "title": "Ireland – Research consultancy services – Evaluation of HPV Vaccination Community Co-Design Project",
+    "buyer": "National Screening Service",
+    "country": "IRL",
     "sector": "Energy & Sovereignty",
     "published_date": "2026-11-12",
     "deadline": "",
@@ -1313,10 +1450,106 @@
     },
     "tags": [
       "Energy & Sovereignty",
-      "CPV 0930*"
+      "CPV 7321*"
     ],
-    "summary": "CPV: 09300000, 45311000, 45315600, 45317000 · Buyer country: DEU · Official EU public procurement notice via TED v3 API.",
-    "url": "https://ted.europa.eu/en/notice/-/detail/786475-2026"
+    "summary": "CPV: 73210000 · Buyer country: IRL · Official EU public procurement notice via TED v3 API.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/786615-2026"
+  },
+  {
+    "id": "TED-786670-2026",
+    "source": "TED",
+    "source_label": "TED EU",
+    "title": "Poland – Electricity – Zakup energii elektrycznej na lata 2027 i 2028.",
+    "buyer": "Urząd Miasta i Gminy Piaseczno",
+    "country": "POL",
+    "sector": "Energy & Sovereignty",
+    "published_date": "2026-11-12",
+    "deadline": "",
+    "score": 53,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 13,
+      "open_window": 11,
+      "source_priority": 15
+    },
+    "tags": [
+      "Energy & Sovereignty",
+      "CPV 0931*"
+    ],
+    "summary": "CPV: 09310000 · Buyer country: POL · Official EU public procurement notice via TED v3 API.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/786670-2026"
+  },
+  {
+    "id": "TED-786868-2026",
+    "source": "TED",
+    "source_label": "TED EU",
+    "title": "Czechia – Construction work – Rekonstrukce budovy městského úřadu Habartov",
+    "buyer": "Město Habartov",
+    "country": "CZE",
+    "sector": "Energy & Sovereignty",
+    "published_date": "2026-11-12",
+    "deadline": "",
+    "score": 53,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 13,
+      "open_window": 11,
+      "source_priority": 15
+    },
+    "tags": [
+      "Energy & Sovereignty",
+      "CPV 0933*"
+    ],
+    "summary": "CPV: 09331200, 09332000, 42416100, 42510000 · Buyer country: CZE · Official EU public procurement notice via TED v3 API.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/786868-2026"
+  },
+  {
+    "id": "TED-789503-2026",
+    "source": "TED",
+    "source_label": "TED EU",
+    "title": "Lithuania – Firearms – 5,56x45 mm kalibro šturmo karabinai AR15 tipo (PPR-435)",
+    "buyer": "Išteklių agentūra prie Lietuvos Respublikos vidaus reikalų ministerijos",
+    "country": "LTU",
+    "sector": "Defense & Dual-Use",
+    "published_date": "2026-11-13",
+    "deadline": "",
+    "score": 53,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 13,
+      "open_window": 11,
+      "source_priority": 15
+    },
+    "tags": [
+      "Defense & Dual-Use",
+      "CPV 3532*"
+    ],
+    "summary": "CPV: 35320000 · Buyer country: LTU · Official EU public procurement notice via TED v3 API.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/789503-2026"
+  },
+  {
+    "id": "TED-789614-2026",
+    "source": "TED",
+    "source_label": "TED EU",
+    "title": "Norway – Repair and maintenance services – Framework agreement for building automation in Fredrikstad municipality.",
+    "buyer": "Fredrikstad kommune",
+    "country": "NOR",
+    "sector": "Defense & Dual-Use",
+    "published_date": "2026-11-13",
+    "deadline": "",
+    "score": 53,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 13,
+      "open_window": 11,
+      "source_priority": 15
+    },
+    "tags": [
+      "Defense & Dual-Use",
+      "CPV 3571*"
+    ],
+    "summary": "CPV: 35710000, 38570000, 38800000, 45300000 · Buyer country: NOR · Official EU public procurement notice via TED v3 API.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/789614-2026"
   },
   {
     "id": "DGOV-5369953ba3",
@@ -1439,6 +1672,30 @@
     "url": "https://www.data.gouv.fr/datasets/defense-2eme-chance-571317"
   },
   {
+    "id": "DGOV-56699ec2c7",
+    "source": "INSTITUTIONAL",
+    "source_label": "INSTITUTIONAL",
+    "title": "LES EFFECTIFS DE LA DÉFENSE",
+    "buyer": "Ministère des Armées",
+    "country": "FRA",
+    "sector": "Defense & Dual-Use",
+    "published_date": "2016-01-31",
+    "deadline": "",
+    "score": 52,
+    "score_breakdown": {
+      "keyword_fit": 21,
+      "recency": 4,
+      "open_window": 15,
+      "source_priority": 12
+    },
+    "tags": [
+      "Defense & Dual-Use",
+      "Defense"
+    ],
+    "summary": "Cet ensemble de données est extrait du **chapitre 4** de l'**Annuaire statistique de la défense 2014/2015** (**Ministère de la défense - Observatoire économique de la défense**) et présente une synthèse d'informations... · Views: 4309",
+    "url": "https://www.data.gouv.fr/datasets/les-effectifs-de-la-defense"
+  },
+  {
     "id": "DGOV-5369972ca3",
     "source": "INSTITUTIONAL",
     "source_label": "INSTITUTIONAL",
@@ -1461,30 +1718,6 @@
     ],
     "summary": "Présente, par année, par département et par genre, l'intérêt que portent les jeunes pour la Défense au travers du nombre de demandes d'information sur les possibilités de volontariats. · Views: 4259",
     "url": "https://www.data.gouv.fr/datasets/interet-defense-jdc"
-  },
-  {
-    "id": "DGOV-60d1641ee9",
-    "source": "INSTITUTIONAL",
-    "source_label": "INSTITUTIONAL",
-    "title": "Service d'infrastructure de la Défense",
-    "buyer": "French Public Open Data",
-    "country": "FRA",
-    "sector": "Defense & Dual-Use",
-    "published_date": "2021-06-22",
-    "deadline": "",
-    "score": 52,
-    "score_breakdown": {
-      "keyword_fit": 21,
-      "recency": 4,
-      "open_window": 15,
-      "source_priority": 12
-    },
-    "tags": [
-      "Defense & Dual-Use",
-      "Defense"
-    ],
-    "summary": "Le service d’infrastructure de la Défense est une composante du Ministère des Armées français rattachée au secrétariat général pour l'administration. Il est le référent ministériel en matière de construction, de maint... · Views: 5590",
-    "url": "https://www.data.gouv.fr/datasets/service-dinfrastructure-de-la-defense"
   },
   {
     "id": "DGOV-635416d463",
@@ -1606,12 +1839,36 @@
     "url": "https://ted.europa.eu/en/notice/-/detail/786733-2026"
   },
   {
-    "id": "TED-786978-2026",
+    "id": "TED-787829-2026",
     "source": "TED",
     "source_label": "TED EU",
-    "title": "Finland – Surveillance and security systems and devices – Kameravalvontalaitteiden hankinta Etelä-Pohjanmaan hyvinvointialueelle",
-    "buyer": "Etelä-Pohjanmaan hyvinvointialue",
-    "country": "FIN",
+    "title": "Latvia – Police equipment – Šaujamieroču piegāde Jelgavas pašvaldības policijas vajadzībām",
+    "buyer": "Jelgavas valstspilsētas pašvaldība",
+    "country": "LVA",
+    "sector": "Defense & Dual-Use",
+    "published_date": "2026-11-12",
+    "deadline": "2026-11-30",
+    "score": 48,
+    "score_breakdown": {
+      "keyword_fit": 14,
+      "recency": 13,
+      "open_window": 6,
+      "source_priority": 15
+    },
+    "tags": [
+      "Defense & Dual-Use",
+      "CPV 3520*"
+    ],
+    "summary": "CPV: 35200000, 35320000 · Buyer country: LVA · Deadline: 2026-11-30 · Official EU public procurement notice via TED v3 API.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/787829-2026"
+  },
+  {
+    "id": "TED-788557-2026",
+    "source": "TED",
+    "source_label": "TED EU",
+    "title": "Germany – Military vehicles and associated parts – 138_6003131414-BAAINBw E2.5F",
+    "buyer": "Bundesamt für Ausrüstung, Informationstechnik und Nutzung",
+    "country": "DEU",
     "sector": "Defense & Dual-Use",
     "published_date": "2026-11-12",
     "deadline": "2026-12-14",
@@ -1624,249 +1881,9 @@
     },
     "tags": [
       "Defense & Dual-Use",
-      "CPV 3512*"
+      "CPV 3540*"
     ],
-    "summary": "CPV: 35120000 · Buyer country: FIN · Deadline: 2026-12-14 · Official EU public procurement notice via TED v3 API.",
-    "url": "https://ted.europa.eu/en/notice/-/detail/786978-2026"
-  },
-  {
-    "id": "TED-787075-2026",
-    "source": "TED",
-    "source_label": "TED EU",
-    "title": "Poland – Miscellaneous medical devices and products – Dostawa drobnego sprzętu medycznego jednorazowego i wielorazowego użytku oraz medycznej odzieży ochronnej i zabezpieczającej",
-    "buyer": "Samodzielny Publiczny Zespół Opieki Zdrowotnej w Krasnymstawie",
-    "country": "POL",
-    "sector": "Defense & Dual-Use",
-    "published_date": "2026-11-12",
-    "deadline": "2026-12-11",
-    "score": 48,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 13,
-      "open_window": 6,
-      "source_priority": 15
-    },
-    "tags": [
-      "Defense & Dual-Use",
-      "CPV 3319*"
-    ],
-    "summary": "CPV: 33190000, 35113400 · Buyer country: POL · Deadline: 2026-12-11 · Official EU public procurement notice via TED v3 API.",
-    "url": "https://ted.europa.eu/en/notice/-/detail/787075-2026"
-  },
-  {
-    "id": "TED-787261-2026",
-    "source": "TED",
-    "source_label": "TED EU",
-    "title": "Spain – Firefighting, rescue and safety equipment – Suministro de equipos y materiales de seguridad y rescate",
-    "buyer": "Dirección de Gestión Económica de la Jefatura de Apoyo Logístico de la Armada",
-    "country": "ESP",
-    "sector": "Defense & Dual-Use",
-    "published_date": "2026-11-12",
-    "deadline": "2026-12-16",
-    "score": 48,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 13,
-      "open_window": 6,
-      "source_priority": 15
-    },
-    "tags": [
-      "Defense & Dual-Use",
-      "CPV 3511*"
-    ],
-    "summary": "CPV: 35110000 · Buyer country: ESP · Deadline: 2026-12-16 · Official EU public procurement notice via TED v3 API.",
-    "url": "https://ted.europa.eu/en/notice/-/detail/787261-2026"
-  },
-  {
-    "id": "TED-786333-2026",
-    "source": "TED",
-    "source_label": "TED EU",
-    "title": "Ireland – E-learning services – 2026/037 Framework Agreement for Phishing Simulation Platform and eLearning training content",
-    "buyer": "Enterprise Ireland",
-    "country": "IRL",
-    "sector": "AI & Cyber",
-    "published_date": "2026-11-12",
-    "deadline": "2026-12-09",
-    "score": 48,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 13,
-      "open_window": 6,
-      "source_priority": 15
-    },
-    "tags": [
-      "AI & Cyber",
-      "CPV 3021*"
-    ],
-    "summary": "CPV: 30211300, 48930000, 72200000, 80420000 · Buyer country: IRL · Deadline: 2026-12-09 · Official EU public procurement notice via TED v3 API.",
-    "url": "https://ted.europa.eu/en/notice/-/detail/786333-2026"
-  },
-  {
-    "id": "TED-786359-2026",
-    "source": "TED",
-    "source_label": "TED EU",
-    "title": "Germany – System and support services – Technische Dienstleistungen im Bereich der Veranstaltungstechnik",
-    "buyer": "Bundesministerium für Wirtschaft und Energie",
-    "country": "DEU",
-    "sector": "AI & Cyber",
-    "published_date": "2026-11-12",
-    "deadline": "2026-12-14",
-    "score": 48,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 13,
-      "open_window": 6,
-      "source_priority": 15
-    },
-    "tags": [
-      "AI & Cyber",
-      "CPV 5034*"
-    ],
-    "summary": "CPV: 50340000, 51310000, 72250000, 92370000 · Buyer country: DEU · Deadline: 2026-12-14 · Official EU public procurement notice via TED v3 API.",
-    "url": "https://ted.europa.eu/en/notice/-/detail/786359-2026"
-  },
-  {
-    "id": "TED-786388-2026",
-    "source": "TED",
-    "source_label": "TED EU",
-    "title": "Poland – Software package and information systems – Dostawa kompletu niezbędnych subskrypcji posiadanego systemu Rapid 7 lub zaoferowanie rozwiązania równoważnego wraz z świadczeniem usługi wsparcia technicznego na okres 36 miesięcy w wymiarze (108 godzin) i usługą szkolenia dla administratorów",
-    "buyer": "Województwo Lubelskie - Lubelskie Centrum Innowacji i Technologii",
-    "country": "POL",
-    "sector": "AI & Cyber",
-    "published_date": "2026-11-12",
-    "deadline": "2026-12-10",
-    "score": 48,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 13,
-      "open_window": 6,
-      "source_priority": 15
-    },
-    "tags": [
-      "AI & Cyber",
-      "CPV 4800*"
-    ],
-    "summary": "CPV: 48000000, 72263000, 72611000 · Buyer country: POL · Deadline: 2026-12-10 · Official EU public procurement notice via TED v3 API.",
-    "url": "https://ted.europa.eu/en/notice/-/detail/786388-2026"
-  },
-  {
-    "id": "TED-786399-2026",
-    "source": "TED",
-    "source_label": "TED EU",
-    "title": "Poland – IT services: consulting, software development, Internet and support – Kompleksowa usługa wdrożenia Uniwersyteckiego Systemu Obsługi Studiów (USOS) wraz z aplikacjami stowarzyszonymi oraz dostosowaniem procesów administracyjnych do potrzeb Akademii Wychowania Fizycznego i Sportu im. Jędrzeja Śniadeckiego w Gdańsku.",
-    "buyer": "Akademia Wychowania Fizycznego i Sportu im. Jędrzeja Śniadeckiego w Gdańsku",
-    "country": "POL",
-    "sector": "AI & Cyber",
-    "published_date": "2026-11-12",
-    "deadline": "2026-11-26",
-    "score": 48,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 13,
-      "open_window": 6,
-      "source_priority": 15
-    },
-    "tags": [
-      "AI & Cyber",
-      "CPV 4800*"
-    ],
-    "summary": "CPV: 48000000, 72000000, 72211000, 72415000 · Buyer country: POL · Deadline: 2026-11-26 · Official EU public procurement notice via TED v3 API.",
-    "url": "https://ted.europa.eu/en/notice/-/detail/786399-2026"
-  },
-  {
-    "id": "TED-786404-2026",
-    "source": "TED",
-    "source_label": "TED EU",
-    "title": "Bulgaria – Systems support services – „Абонаментна поддръжка на счетоводната система на ДФ „Земеделие“",
-    "buyer": "ДЪРЖАВЕН ФОНД \"ЗЕМЕДЕЛИЕ\"",
-    "country": "BGR",
-    "sector": "AI & Cyber",
-    "published_date": "2026-11-12",
-    "deadline": "2026-12-11",
-    "score": 48,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 13,
-      "open_window": 6,
-      "source_priority": 15
-    },
-    "tags": [
-      "AI & Cyber",
-      "CPV 7225*"
-    ],
-    "summary": "CPV: 72253200 · Buyer country: BGR · Deadline: 2026-12-11 · Official EU public procurement notice via TED v3 API.",
-    "url": "https://ted.europa.eu/en/notice/-/detail/786404-2026"
-  },
-  {
-    "id": "TED-786407-2026",
-    "source": "TED",
-    "source_label": "TED EU",
-    "title": "Spain – Systems and technical consultancy services – Servicios de detección, validación, gestión y asesoramiento de narrativas de desinformación por el Ayuntamiento de Barcelona.",
-    "buyer": "Ayuntamiento de Barcelona",
-    "country": "ESP",
-    "sector": "AI & Cyber",
-    "published_date": "2026-11-12",
-    "deadline": "2026-11-25",
-    "score": 48,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 13,
-      "open_window": 6,
-      "source_priority": 15
-    },
-    "tags": [
-      "AI & Cyber",
-      "CPV 7222*"
-    ],
-    "summary": "CPV: 72220000 · Buyer country: ESP · Deadline: 2026-11-25 · Official EU public procurement notice via TED v3 API.",
-    "url": "https://ted.europa.eu/en/notice/-/detail/786407-2026"
-  },
-  {
-    "id": "TED-786483-2026",
-    "source": "TED",
-    "source_label": "TED EU",
-    "title": "Germany – IT services: consulting, software development, Internet and support – GründerHUB\"- Digital Experience Plattform zur Gründungsförderung der GründerRegion Aachen, Düren, Euskirchen, Heinsberg",
-    "buyer": "Industrie- und Handelskammer Aachen",
-    "country": "DEU",
-    "sector": "AI & Cyber",
-    "published_date": "2026-11-12",
-    "deadline": "2026-12-11",
-    "score": 48,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 13,
-      "open_window": 6,
-      "source_priority": 15
-    },
-    "tags": [
-      "AI & Cyber",
-      "CPV 7200*"
-    ],
-    "summary": "CPV: 72000000, 72200000, 72260000, 72263000 · Buyer country: DEU · Deadline: 2026-12-11 · Official EU public procurement notice via TED v3 API.",
-    "url": "https://ted.europa.eu/en/notice/-/detail/786483-2026"
-  },
-  {
-    "id": "TED-786308-2026",
-    "source": "TED",
-    "source_label": "TED EU",
-    "title": "Germany – Radio network – Aufbau eines redundanten Funknetzes auf TETRA Standard und Härtung der digitalen Alarmierung der Feuerwehr Solingen und Beschaffung von TETRA-Endgeräten",
-    "buyer": "Stadt Solingen",
-    "country": "DEU",
-    "sector": "AI & Cyber",
-    "published_date": "2026-11-12",
-    "deadline": "2026-12-14",
-    "score": 48,
-    "score_breakdown": {
-      "keyword_fit": 14,
-      "recency": 13,
-      "open_window": 6,
-      "source_priority": 15
-    },
-    "tags": [
-      "AI & Cyber",
-      "CPV 3200*"
-    ],
-    "summary": "CPV: 32000000, 32200000, 32250000, 32344000 · Buyer country: DEU · Deadline: 2026-12-14 · Official EU public procurement notice via TED v3 API.",
-    "url": "https://ted.europa.eu/en/notice/-/detail/786308-2026"
+    "summary": "CPV: 35400000 · Buyer country: DEU · Deadline: 2026-12-14 · Official EU public procurement notice via TED v3 API.",
+    "url": "https://ted.europa.eu/en/notice/-/detail/788557-2026"
   }
 ]

@@ -333,6 +333,86 @@ def _compute_score(rec: dict[str, Any], sector: str, today: dt.date) -> tuple[in
     }
 
 
+NOISE_EXCLUSION_PATTERNS: tuple[str, ...] = (
+    "vetements de travail",
+    "vetement de travail",
+    "chaussures de securite",
+    "amiante",
+    "demi-pension",
+    "restauration scolaire",
+    "cantine",
+    "nettoyage",
+    "espaces verts",
+    "voirie",
+    "college",
+    "lycee",
+    "ecole ",
+    "creche",
+    "ehpad",
+    "plomberie",
+    "peinture",
+    "menuiserie",
+    "rehabilitation du batiment",
+    "archivage electronique",
+    "parapheur electronique",
+    "securite incendie",
+    "fire engine",
+    "loschgruppenfahrzeug",
+    "feuerwehr",
+    "gardiennage",
+    "blanchisserie",
+    "dechet",
+    "ordures",
+    "camping",
+    "piscine",
+    "cvc",
+    "fetes de",
+    "chauffage urbain",
+    "prises de vue",
+    "enseignement",
+    "berceaux",
+    "cheques",
+    "cartes cadeaux",
+    "depoussierage",
+    "archives",
+    "bennes",
+    "touristique",
+    "vetements professionnels",
+    "sspi",
+    "brancard",
+    "restauration",
+    "gardiennage",
+    "toiture",
+    "couvertures",
+)
+
+STRATEGIC_BOAMP_TERMS: tuple[str, ...] = (
+    "drone", "radar", "militaire", "balistique", "optronique", "defense",
+    "anti-drone", "c-uas", "cyber", "intelligence artificielle", "siem",
+    "cloud souverain", "cryptograph", "pentest", "semi-conduct", "photon",
+    "laser", "quantique", "satellite", "spatial", "microelectronique",
+    "hydrogene", "nucleaire", "decarbon", "batterie", "souverain", "france 2030",
+    "smart grid", "photovoltaique", "securite des systemes d'information",
+)
+
+
+def _strip_accents(text: str) -> str:
+    return "".join(
+        ch for ch in unicodedata.normalize("NFKD", text) if not unicodedata.combining(ch)
+    ).lower()
+
+
+def _is_noise(title: str, buyer: str = "", source: str = "") -> bool:
+    hay = _strip_accents(f"{title} {buyer}")
+    if any(pat in hay for pat in NOISE_EXCLUSION_PATTERNS):
+        return True
+    if source == "BOAMP":
+        t_low = _strip_accents(title)
+        if not any(term in t_low for term in STRATEGIC_BOAMP_TERMS):
+            return True
+    return False
+
+
 def _select_balanced(records: list[dict[str, Any]], max_per_source: dict[str, int]) -> list[dict[str, Any]]:
     by_source: dict[str, list[dict[str, Any]]] = {}
     for r in records:
@@ -369,6 +449,10 @@ def run_pipeline() -> None:
 
         if not _is_opsec_clean(raw, denylist):
             dropped_opsec += 1
+            continue
+
+        if _is_noise(title, str(raw.get("buyer") or ""), str(raw.get("source") or "")):
+            dropped_dupes += 1
             continue
 
         fp = _fingerprint(title)

@@ -1,67 +1,67 @@
 {
-  "generated_at_utc": "2026-12-27T13:08:35+00:00",
+  "generated_at_utc": "2026-12-27T14:28:33+00:00",
   "reference_date": "2026-12-27",
   "total_signals": 79,
-  "raw_collected": 107,
-  "deduplicated_out": 1,
+  "raw_collected": 179,
+  "deduplicated_out": 67,
   "opsec_filtered_out": 0,
-  "open_or_active": 49,
-  "high_priority_70plus": 30,
+  "open_or_active": 31,
+  "high_priority_70plus": 11,
   "countries_count": 15,
   "sources_count": 3,
-  "avg_score": 60.7,
+  "avg_score": 58.7,
   "by_source": {
     "BOAMP FR": 30,
     "TED EU": 30,
     "INSTITUTIONAL": 19
   },
   "by_sector": {
-    "AI & Cyber": 28,
-    "Defense & Dual-Use": 23,
-    "Energy & Sovereignty": 18,
-    "Semiconductors & Critical Tech": 10
+    "AI & Cyber": 32,
+    "Defense & Dual-Use": 24,
+    "Semiconductors & Critical Tech": 12,
+    "Energy & Sovereignty": 11
   },
   "by_country": {
     "FRA": 49,
-    "DEU": 7,
-    "POL": 4,
-    "ITA": 4,
-    "ESP": 3,
+    "NOR": 4,
+    "SWE": 4,
+    "ITA": 3,
+    "DEU": 3,
+    "CZE": 3,
+    "DNK": 2,
+    "POL": 2,
     "ROU": 2,
-    "SWE": 2,
-    "LTU": 1,
-    "LVA": 1,
-    "CZE": 1,
-    "AUT": 1,
-    "NOR": 1
+    "ESP": 2,
+    "PRT": 1,
+    "HUN": 1
   },
   "source_health": [
     {
       "source": "BOAMP",
       "label": "BOAMP FR",
       "status": "OK",
-      "raw_count": 48,
-      "latency_ms": 2711,
+      "raw_count": 100,
+      "latency_ms": 3804,
       "errors": [],
-      "checked_at_utc": "2026-12-27T13:08:32+00:00"
+      "checked_at_utc": "2026-12-27T14:28:31+00:00"
     },
     {
       "source": "TED",
       "label": "TED EU",
       "status": "OK",
-      "raw_count": 40,
-      "latency_ms": 1313,
+      "raw_count": 60,
+      "latency_ms": 1246,
       "errors": [],
-      "checked_at_utc": "2026-12-27T13:08:33+00:00"
+      "checked_at_utc": "2026-12-27T14:28:32+00:00"
     },
     {
       "source": "INSTITUTIONAL",
       "label": "INSTITUTIONAL",
       "status": "OK",
       "raw_count": 19,
-      "latency_ms": 1109,
+      "latency_ms": 1114,
       "errors": [],
-      "checked_at_utc": "2026-12-27T13:08:34+00:00"
+      "checked_at_utc": "2026-12-27T14:28:33+00:00"
     }
   ]
 }
