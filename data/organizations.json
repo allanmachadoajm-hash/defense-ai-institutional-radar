@@ -1,0 +1,856 @@
+[
+  {
+    "org_key": "COMPUTACENTER FRANCE",
+    "raw_name": "COMPUTACENTER FRANCE",
+    "siren": "388734568",
+    "siret": "38873456800495",
+    "legal_name": "COMPUTACENTER FRANCE",
+    "naf_code": "46.51Z",
+    "hq_city": "ROISSY-EN-FRANCE",
+    "hq_dept": "95",
+    "headcount_band": "2,000–4,999",
+    "founded_date": "1992-10-01",
+    "latest_fin_year": "2025",
+    "revenue_eur": 1193022934.0,
+    "net_income_eur": -10021820.0,
+    "executives": [
+      {
+        "name": "XAVIER MAHEO",
+        "role": "Directeur Général"
+      },
+      {
+        "name": "ANNE MERINVILLE",
+        "role": "Président de SAS"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/388734568",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "PRICEWATERHOUSECOOPERS ADVISORY",
+    "raw_name": "PRICEWATERHOUSECOOPERS ADVISORY",
+    "siren": "338112733",
+    "siret": "33811273300278",
+    "legal_name": "PRICEWATERHOUSECOOPERS ADVISORY",
+    "naf_code": "70.22Z",
+    "hq_city": "NEUILLY-SUR-SEINE",
+    "hq_dept": "92",
+    "headcount_band": "2,000–4,999",
+    "founded_date": "1986-06-24",
+    "latest_fin_year": "2024",
+    "revenue_eur": 536201567.0,
+    "net_income_eur": 3657572.0,
+    "executives": [
+      {
+        "name": "PAULINE KALFON (ADAM)",
+        "role": "Directeur Général"
+      },
+      {
+        "name": "CHRISTOPHE DESGRANGES",
+        "role": "Président de SAS"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/338112733",
+    "match_method": "SIRET_EXACT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "ELECTRICITE INDUSTRIELLE J P FAUCHE",
+    "raw_name": "ELECTRICITE INDUSTRIELLE J. P. FAUCHE",
+    "siren": "308250570",
+    "siret": "30825057001087",
+    "legal_name": "ELECTRICITE INDUSTRIELLE J. P. FAUCHE",
+    "naf_code": "43.21A",
+    "hq_city": "MONTAUBAN",
+    "hq_dept": "82",
+    "headcount_band": "1,000–1,999",
+    "founded_date": "1977-01-01",
+    "latest_fin_year": "2025",
+    "revenue_eur": 378738152.0,
+    "net_income_eur": 15293117.0,
+    "executives": [
+      {
+        "name": "SOCIETE RENAUDEAU-RENOU & ASSOCIES",
+        "role": "Commissaire aux comptes titulaire"
+      },
+      {
+        "name": "J.P. FAUCHE INVESTISSEMENTS",
+        "role": "Président de SAS"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/308250570",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "ADISTA",
+    "raw_name": "ADISTA",
+    "siren": "323159715",
+    "siret": "32315971500438",
+    "legal_name": "ADISTA (INHERENT BUSINESS)",
+    "naf_code": "61.10Z",
+    "hq_city": "MAXEVILLE",
+    "hq_dept": "54",
+    "headcount_band": "500–999",
+    "founded_date": "1981-10-29",
+    "latest_fin_year": "2025",
+    "revenue_eur": 204288402.0,
+    "net_income_eur": -5153314.0,
+    "executives": [
+      {
+        "name": "PIERRE-JEAN BEYLIER",
+        "role": "Directeur Général"
+      },
+      {
+        "name": "DELOITTE & ASSOCIES",
+        "role": "Commissaire aux comptes titulaire"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/323159715",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "ECONOCOM EXAPROBE",
+    "raw_name": "ECONOCOM EXAPROBE",
+    "siren": "440734887",
+    "siret": "44073488700233",
+    "legal_name": "ECONOCOM EXAPROBE",
+    "naf_code": "46.51Z",
+    "hq_city": "LE PLESSIS-ROBINSON",
+    "hq_dept": "92",
+    "headcount_band": "200–249",
+    "founded_date": "2002-02-15",
+    "latest_fin_year": "2025",
+    "revenue_eur": 142298410.0,
+    "net_income_eur": -1738459.0,
+    "executives": [
+      {
+        "name": "ANGEL BENGUIGUI DIAZ",
+        "role": "Président du conseil d’administration"
+      },
+      {
+        "name": "ALEXANDRE MURATI",
+        "role": "Directeur Général"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/440734887",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "FACEO FM ILE DE FRANCE",
+    "raw_name": "FACEO FM ILE DE FRANCE",
+    "siren": "537934630",
+    "siret": "53793463000162",
+    "legal_name": "FACEO FM ILE DE FRANCE",
+    "naf_code": "71.12B",
+    "hq_city": "GUYANCOURT",
+    "hq_dept": "78",
+    "headcount_band": "250–499",
+    "founded_date": "2011-11-16",
+    "latest_fin_year": "2025",
+    "revenue_eur": 77155987.0,
+    "net_income_eur": 529742.0,
+    "executives": [
+      {
+        "name": "SWARNA DEFORGE (BODAGALA)",
+        "role": "Directeur Général"
+      },
+      {
+        "name": "RICHARD ITZKOWITCH",
+        "role": "Président de SAS"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/537934630",
+    "match_method": "SIRET_EXACT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "EES IT",
+    "raw_name": "EES IT",
+    "siren": "808488050",
+    "siret": "80848805000093",
+    "legal_name": "EIFFAGE ENERGIE SYSTEMES - IT LOIRE AUVERGNE (EES - IT LA)",
+    "naf_code": "43.21A",
+    "hq_city": "LEMPDES",
+    "hq_dept": "63",
+    "headcount_band": "250–499",
+    "founded_date": "2014-12-08",
+    "latest_fin_year": "2025",
+    "revenue_eur": 55173495.0,
+    "net_income_eur": 2119476.0,
+    "executives": [
+      {
+        "name": "DELOITTE & ASSOCIES",
+        "role": "Commissaire aux comptes titulaire"
+      },
+      {
+        "name": "EIFFAGE ENERGIE SYSTEMES - REGIONS FRANCE",
+        "role": "Président de SAS"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/808488050",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "COM NETWORK",
+    "raw_name": "COM NETWORK",
+    "siren": "480937366",
+    "siret": "48093736600023",
+    "legal_name": "COM NETWORK",
+    "naf_code": "46.51Z",
+    "hq_city": "AIX-EN-PROVENCE",
+    "hq_dept": "13",
+    "headcount_band": "50–99",
+    "founded_date": "2005-02-02",
+    "latest_fin_year": "2024",
+    "revenue_eur": 51658292.0,
+    "net_income_eur": 2286210.0,
+    "executives": [
+      {
+        "name": "ERNST & YOUNG AUDIT",
+        "role": "Commissaire aux comptes titulaire"
+      },
+      {
+        "name": "EXPERTEA AUDIT",
+        "role": "Commissaire aux comptes titulaire"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/480937366",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "BIOTOPE",
+    "raw_name": "BIOTOPE",
+    "siren": "390613610",
+    "siret": "39061361000117",
+    "legal_name": "BIOTOPE (BIOTOPE SAS)",
+    "naf_code": "71.12B",
+    "hq_city": "MEZE",
+    "hq_dept": "34",
+    "headcount_band": "250–499",
+    "founded_date": "1993-03-18",
+    "latest_fin_year": "2025",
+    "revenue_eur": 50456019.0,
+    "net_income_eur": 6585805.0,
+    "executives": [
+      {
+        "name": "FREDERIC MELKI",
+        "role": "Président de SAS"
+      },
+      {
+        "name": "ANNE-LISE MELKI (UGHETTO)",
+        "role": "Directeur Général"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/390613610",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "SOC D ETUDES GEN AMENAGEMENT TERRITOIRE",
+    "raw_name": "SOC D'ETUDES GEN AMENAGEMENT TERRITOIRE",
+    "siren": "632044145",
+    "siret": "63204414500043",
+    "legal_name": "SOC D'ETUDES GEN AMENAGEMENT TERRITOIRE (SEGAT)",
+    "naf_code": "71.12B",
+    "hq_city": "PARIS",
+    "hq_dept": "75",
+    "headcount_band": "100–199",
+    "founded_date": "1963-07-15",
+    "latest_fin_year": "2025",
+    "revenue_eur": 16373456.0,
+    "net_income_eur": 599935.0,
+    "executives": [
+      {
+        "name": "SACHA LABORDE-BALEN",
+        "role": "Commissaire aux comptes suppléant"
+      },
+      {
+        "name": "CABINET LAUTRETTE",
+        "role": "Commissaire aux comptes titulaire"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/632044145",
+    "match_method": "SIRET_EXACT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "ALYCE",
+    "raw_name": "ALYCE",
+    "siren": "429356884",
+    "siret": "42935688400107",
+    "legal_name": "ALYCE",
+    "naf_code": "73.20Z",
+    "hq_city": "SCEAUX",
+    "hq_dept": "92",
+    "headcount_band": "50–99",
+    "founded_date": "2000-01-03",
+    "latest_fin_year": "2025",
+    "revenue_eur": 15073755.0,
+    "net_income_eur": 529508.0,
+    "executives": [
+      {
+        "name": "MARWAN CHEHIMI",
+        "role": "Directeur Général"
+      },
+      {
+        "name": "BDO FRANCE - LÉGER ET ASSOCIÉS",
+        "role": "Commissaire aux comptes titulaire"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/429356884",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "ALTO RISK",
+    "raw_name": "ALTO RISK",
+    "siren": "391116191",
+    "siret": "39111619100027",
+    "legal_name": "ALTO RISK",
+    "naf_code": "32.99Z",
+    "hq_city": "FERNEY-VOLTAIRE",
+    "hq_dept": "01",
+    "headcount_band": "3–5",
+    "founded_date": "1993-04-01",
+    "latest_fin_year": "2025",
+    "revenue_eur": 7256363.0,
+    "net_income_eur": 527636.0,
+    "executives": [
+      {
+        "name": "FREDERIC ERPELDING (ERPELDING)",
+        "role": "Gérant"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/391116191",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "AKAJOULE",
+    "raw_name": "AKAJOULE",
+    "siren": "521436949",
+    "siret": "52143694900023",
+    "legal_name": "AKAJOULE",
+    "naf_code": "71.12B",
+    "hq_city": "SAINT-NAZAIRE",
+    "hq_dept": "44",
+    "headcount_band": "50–99",
+    "founded_date": "2010-03-17",
+    "latest_fin_year": "2025",
+    "revenue_eur": 3275482.0,
+    "net_income_eur": 28544.0,
+    "executives": [
+      {
+        "name": "GUILLAUME ACCARION",
+        "role": "Président de SAS"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/521436949",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "SENEBAT",
+    "raw_name": "SENEBAT",
+    "siren": "821999489",
+    "siret": "82199948900023",
+    "legal_name": "SENEBAT (SENEBAT)",
+    "naf_code": "43.99C",
+    "hq_city": "COUDEKERQUE-BRANCHE",
+    "hq_dept": "59",
+    "headcount_band": "10–19",
+    "founded_date": "2016-08-01",
+    "latest_fin_year": "2025",
+    "revenue_eur": 1698454.0,
+    "net_income_eur": 66534.0,
+    "executives": [
+      {
+        "name": "SABRINA FERNANDEZ",
+        "role": "Gérant"
+      },
+      {
+        "name": "DAVID SENECHAL",
+        "role": "Gérant"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/821999489",
+    "match_method": "SIRET_EXACT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "GEOMATYS",
+    "raw_name": "GEOMATYS",
+    "siren": "484766308",
+    "siret": "48476630800015",
+    "legal_name": "GEOMATYS",
+    "naf_code": "62.01Z",
+    "hq_city": "ARLES",
+    "hq_dept": "13",
+    "headcount_band": "20–49",
+    "founded_date": "2005-10-24",
+    "latest_fin_year": "2025",
+    "revenue_eur": 1313123.0,
+    "net_income_eur": 48764.0,
+    "executives": [
+      {
+        "name": "VINCENT HEURTEAUX",
+        "role": "Président de SAS"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/484766308",
+    "match_method": "SIRET_EXACT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "ADRION SAS",
+    "raw_name": "ADRION SAS",
+    "siren": "342726163",
+    "siret": "34272616300021",
+    "legal_name": "SAS ADRION",
+    "naf_code": "43.21A",
+    "hq_city": "DURTAL",
+    "hq_dept": "49",
+    "headcount_band": "6–9",
+    "founded_date": "1987-05-01",
+    "latest_fin_year": "2024",
+    "revenue_eur": 944524.0,
+    "net_income_eur": 7098.0,
+    "executives": [
+      {
+        "name": "PASCAL ADRION (ADRION)",
+        "role": "Gérant"
+      },
+      {
+        "name": "HOLDING ADRION",
+        "role": "Président de SAS"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/342726163",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "CASAWAVE",
+    "raw_name": "CASAWAVE",
+    "siren": "480429323",
+    "siret": "48042932300011",
+    "legal_name": "CASAWAVE",
+    "naf_code": "95.11Z",
+    "hq_city": "SAINT-LUMINE-DE-CLISSON",
+    "hq_dept": "44",
+    "headcount_band": "Unreported",
+    "founded_date": "2005-01-20",
+    "latest_fin_year": "2023",
+    "revenue_eur": 193132.0,
+    "net_income_eur": 16672.0,
+    "executives": [
+      {
+        "name": "STEPHANE PENEAU",
+        "role": "Président de SAS"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/480429323",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "BIP GO",
+    "raw_name": "BIP & GO",
+    "siren": "750535288",
+    "siret": "75053528800013",
+    "legal_name": "BIP & GO",
+    "naf_code": "52.21Z",
+    "hq_city": "ISSY-LES-MOULINEAUX",
+    "hq_dept": "92",
+    "headcount_band": "50–99",
+    "founded_date": "2012-03-22",
+    "latest_fin_year": "2025",
+    "revenue_eur": 37282.0,
+    "net_income_eur": 7245.0,
+    "executives": [
+      {
+        "name": "SANEF",
+        "role": "Président de SAS"
+      },
+      {
+        "name": "KPMG S.A",
+        "role": "Commissaire aux comptes titulaire"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/750535288",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "AESATIS",
+    "raw_name": "AESATIS",
+    "siren": "501097216",
+    "siret": "50109721600045",
+    "legal_name": "AESATIS (AESATIS)",
+    "naf_code": "70.22Z",
+    "hq_city": "ROGNAC",
+    "hq_dept": "13",
+    "headcount_band": "3–5",
+    "founded_date": "2007-11-21",
+    "latest_fin_year": "",
+    "revenue_eur": null,
+    "net_income_eur": null,
+    "executives": [
+      {
+        "name": "BERNADETTE LEROY",
+        "role": "Gérant"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/501097216",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "ANDIA",
+    "raw_name": "ANDIA",
+    "siren": "993905934",
+    "siret": "99390593400028",
+    "legal_name": "ANDIA",
+    "naf_code": "73.11Z",
+    "hq_city": "MONTGERMONT",
+    "hq_dept": "35",
+    "headcount_band": "Unreported",
+    "founded_date": "2025-11-13",
+    "latest_fin_year": "",
+    "revenue_eur": null,
+    "net_income_eur": null,
+    "executives": [
+      {
+        "name": "AURÉLIE LUCAS (CHOPIN)",
+        "role": "Gérant"
+      },
+      {
+        "name": "XAVIER LUCAS",
+        "role": "Gérant"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/993905934",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "ARDANTI",
+    "raw_name": "ARDANTI &",
+    "siren": "435021951",
+    "siret": "43502195100023",
+    "legal_name": "ARDANTI &",
+    "naf_code": "70.22Z",
+    "hq_city": "PARIS",
+    "hq_dept": "75",
+    "headcount_band": "3–5",
+    "founded_date": "2000-07-01",
+    "latest_fin_year": "",
+    "revenue_eur": null,
+    "net_income_eur": null,
+    "executives": [
+      {
+        "name": "FRANCOIS ARDANT",
+        "role": "Gérant"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/435021951",
+    "match_method": "SIRET_EXACT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "AZURIA",
+    "raw_name": "AZURIA",
+    "siren": "813749926",
+    "siret": "81374992600016",
+    "legal_name": "AZURIA",
+    "naf_code": "25.61Z",
+    "hq_city": "BISCHOFFSHEIM",
+    "hq_dept": "67",
+    "headcount_band": "10–19",
+    "founded_date": "2015-09-21",
+    "latest_fin_year": "2022",
+    "revenue_eur": null,
+    "net_income_eur": 89519.0,
+    "executives": [
+      {
+        "name": "EMMY TIFRIT",
+        "role": "Directeur Général"
+      },
+      {
+        "name": "LIONEL TIFRIT (TIFRIT)",
+        "role": "Président de SAS"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/813749926",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "BREMAUD GAETAN",
+    "raw_name": "BREMAUD GAETAN",
+    "siren": "878514264",
+    "siret": "87851426400018",
+    "legal_name": "BREMAUD GAETAN",
+    "naf_code": "10.71C",
+    "hq_city": "SAINTES",
+    "hq_dept": "17",
+    "headcount_band": "20–49",
+    "founded_date": "2019-10-24",
+    "latest_fin_year": "2024",
+    "revenue_eur": null,
+    "net_income_eur": null,
+    "executives": [
+      {
+        "name": "GAETAN BREMAUD",
+        "role": "Gérant"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/878514264",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "CAP ATLANTIC CONSULTING",
+    "raw_name": "CAP ATLANTIC CONSULTING",
+    "siren": "500477682",
+    "siret": "50047768200032",
+    "legal_name": "CAP ATLANTIC CONSULTING",
+    "naf_code": "62.02A",
+    "hq_city": "NEUILLY-SUR-SEINE",
+    "hq_dept": "92",
+    "headcount_band": "3–5",
+    "founded_date": "2007-10-08",
+    "latest_fin_year": "2019",
+    "revenue_eur": null,
+    "net_income_eur": -31101.0,
+    "executives": [
+      {
+        "name": "MOHAMMED BOUKHARI",
+        "role": "Directeur Général"
+      },
+      {
+        "name": "CHRISTINE DUTREY",
+        "role": "Président de SAS"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/500477682",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "CLERMONT RAYONNEMENT DETECTION",
+    "raw_name": "CLERMONT RAYONNEMENT DETECTION",
+    "siren": "432562395",
+    "siret": "43256239500066",
+    "legal_name": "CLERMONT RAYONNEMENT DETECTION (CLERAD)",
+    "naf_code": "74.90B",
+    "hq_city": "CLERMONT-FERRAND",
+    "hq_dept": "63",
+    "headcount_band": "10–19",
+    "founded_date": "2000-08-15",
+    "latest_fin_year": "2024",
+    "revenue_eur": null,
+    "net_income_eur": 163117.0,
+    "executives": [
+      {
+        "name": "PHILIPPE BRETTE (BRETTE)",
+        "role": "Président de SAS"
+      },
+      {
+        "name": "A A ARVERNE AUDIT",
+        "role": "Commissaire aux comptes titulaire"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/432562395",
+    "match_method": "SIRET_EXACT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "CODUPAL",
+    "raw_name": "CODUPAL",
+    "siren": "927220343",
+    "siret": "92722034300069",
+    "legal_name": "CODUPAL",
+    "naf_code": "14.12Z",
+    "hq_city": "PORTO-VECCHIO",
+    "hq_dept": "2A",
+    "headcount_band": "10–19",
+    "founded_date": "1972-01-01",
+    "latest_fin_year": "2025",
+    "revenue_eur": null,
+    "net_income_eur": 609125.0,
+    "executives": [
+      {
+        "name": "CAMILLE VAUTIER (COPPENS)",
+        "role": "Directeur Général"
+      },
+      {
+        "name": "MARION MASSELIN",
+        "role": "Président de SAS"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/927220343",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "CREDIT AGRICOLE ALPES PROVENCE",
+    "raw_name": "CREDIT AGRICOLE ALPES PROVENCE",
+    "siren": "381976448",
+    "siret": "38197644802779",
+    "legal_name": "CREDIT AGRICOLE ALPES PROVENCE (CAP)",
+    "naf_code": "64.19Z",
+    "hq_city": "AIX-EN-PROVENCE",
+    "hq_dept": "13",
+    "headcount_band": "2,000–4,999",
+    "founded_date": "1991-05-02",
+    "latest_fin_year": "2019",
+    "revenue_eur": null,
+    "net_income_eur": 74701000.0,
+    "executives": [
+      {
+        "name": "FRANCK ALEXANDRE",
+        "role": "Autre"
+      },
+      {
+        "name": "NATHALIE AUBIN (ANDRE)",
+        "role": "Administrateur"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/381976448",
+    "match_method": "SIRET_EXACT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "CSM CYBER SECURITE MANAGEMENT",
+    "raw_name": "CSM-Cyber Sécurité Management",
+    "siren": "880859988",
+    "siret": "88085998800029",
+    "legal_name": "CYBER SECURITE MANAGEMENT (CSM)",
+    "naf_code": "62.02A",
+    "hq_city": "BASTIA",
+    "hq_dept": "2B",
+    "headcount_band": "3–5",
+    "founded_date": "2020-01-01",
+    "latest_fin_year": "",
+    "revenue_eur": null,
+    "net_income_eur": null,
+    "executives": [
+      {
+        "name": "BORIS BRUNEL",
+        "role": "Président de SAS"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/880859988",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "EDATER",
+    "raw_name": "EDATER",
+    "siren": "497832667",
+    "siret": "49783266700016",
+    "legal_name": "EDATER",
+    "naf_code": "71.12B",
+    "hq_city": "MONTPELLIER",
+    "hq_dept": "34",
+    "headcount_band": "10–19",
+    "founded_date": "2007-04-02",
+    "latest_fin_year": "",
+    "revenue_eur": null,
+    "net_income_eur": null,
+    "executives": [
+      {
+        "name": "MATHIEU LACAVE",
+        "role": "Directeur Général"
+      },
+      {
+        "name": "ELISABETH ZAPARUCHA",
+        "role": "Directeur Général"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/497832667",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "INSTITUT SUPERIEUR DE L AERONAUTIQUE ET DE L ESPACE",
+    "raw_name": "INSTITUT SUPERIEUR DE L'AERONAUTIQUE ET DE L'ESPACE",
+    "siren": "130004278",
+    "siret": "13000427800011",
+    "legal_name": "INSTITUT SUPERIEUR DE L'AERONAUTIQUE ET DE L'ESPACE (ISAE)",
+    "naf_code": "85.42Z",
+    "hq_city": "TOULOUSE",
+    "hq_dept": "31",
+    "headcount_band": "1,000–1,999",
+    "founded_date": "2007-10-01",
+    "latest_fin_year": "",
+    "revenue_eur": null,
+    "net_income_eur": null,
+    "executives": [],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/130004278",
+    "match_method": "SIRET_EXACT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "BAUMARD PIERRE",
+    "raw_name": "BAUMARD PIERRE",
+    "siren": "414450288",
+    "siret": "41445028800017",
+    "legal_name": "PIERRE BAUMARD",
+    "naf_code": "01.11Z",
+    "hq_city": "CHEMILLE-EN-ANJOU",
+    "hq_dept": "49",
+    "headcount_band": "Unreported",
+    "founded_date": "1987-12-31",
+    "latest_fin_year": "",
+    "revenue_eur": null,
+    "net_income_eur": null,
+    "executives": [
+      {
+        "name": "PIERRE BAUMARD",
+        "role": ""
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/414450288",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+    "status": "MATCHED"
+  }
+]

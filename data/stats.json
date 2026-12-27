@@ -1,249 +1,375 @@
 {
-  "generated_at_utc": "2026-12-27T15:59:27+00:00",
+  "generated_at_utc": "2026-12-27T16:13:50+00:00",
   "reference_date": "2026-12-27",
-  "total_signals": 164,
-  "sovereign_count": 98,
-  "raw_collected": 452,
-  "deduplicated_out": 173,
+  "total_signals": 604,
+  "sovereign_count": 303,
+  "raw_collected": 1106,
+  "deduplicated_out": 360,
   "opsec_filtered_out": 0,
-  "open_or_active": 28,
-  "p1_count": 21,
-  "high_priority_70plus": 34,
-  "awards_count": 32,
-  "funding_count": 20,
-  "regulatory_count": 51,
-  "disclosed_value_eur_total": 1422949609.95,
-  "disclosed_value_count": 48,
-  "countries_count": 18,
-  "sources_count": 14,
-  "avg_score": 60.8,
+  "open_or_active": 77,
+  "p1_count": 37,
+  "high_priority_70plus": 56,
+  "awards_count": 119,
+  "funding_count": 42,
+  "regulatory_count": 244,
+  "disclosed_value_eur_total": 6192503683.77,
+  "disclosed_value_count": 116,
+  "countries_count": 27,
+  "sources_count": 25,
+  "avg_score": 58.6,
   "by_source": {
-    "BOAMP FR": 24,
-    "TED EU": 24,
-    "EU FUNDING": 20,
-    "DECP FR": 12,
-    "US BIS": 10,
-    "BOAMP AWARD": 10,
-    "US ITAR/DoD": 10,
-    "EUROPARL": 10,
-    "TED AWARD": 10,
-    "INSTITUTIONAL": 10,
-    "CERT-FR": 8,
-    "EC PRESS": 8,
-    "EUR-LEX": 5,
-    "UK GOV": 3
+    "TED EU": 85,
+    "BOAMP AWARD": 55,
+    "TED AWARD": 55,
+    "BOAMP FR": 49,
+    "EU FUNDING": 42,
+    "INSTITUTIONAL": 35,
+    "UK GOV": 30,
+    "EUR-LEX": 24,
+    "EUROPARL": 23,
+    "US ITAR/DoD": 20,
+    "US BIS": 18,
+    "CISA KEV": 15,
+    "CERT-FR": 15,
+    "SÉNAT FR": 15,
+    "SWISS GOV": 15,
+    "EC PRESS": 14,
+    "IAEA NUCLEAR": 12,
+    "GOV.UK": 12,
+    "ECB MACRO": 12,
+    "EMA HEALTH": 11,
+    "VIE-PUBLIQUE": 10,
+    "WTO TRADE": 10,
+    "US OFAC/USTR": 9,
+    "CNIL FR": 9,
+    "DECP FR": 9
   },
   "by_kind": {
-    "TENDER": 51,
-    "AWARD": 32,
-    "REGULATORY": 31,
-    "FUNDING": 20,
-    "EXPORT_CONTROL": 20,
-    "INSTITUTIONAL": 10
+    "REGULATORY": 197,
+    "TENDER": 164,
+    "AWARD": 119,
+    "EXPORT_CONTROL": 47,
+    "FUNDING": 42,
+    "INSTITUTIONAL": 35
   },
   "by_sector": {
-    "Defense & Dual-Use": 80,
-    "AI & Cyber": 44,
-    "Semiconductors & Critical Tech": 32,
-    "Energy & Sovereignty": 8
+    "AI, Cyber & Digital Policy": 154,
+    "Defense & Space": 145,
+    "Health, Agri & Public Affairs": 107,
+    "Trade, Sanctions & Geopolitics": 79,
+    "Energy, Nuclear & Industry": 75,
+    "Semiconductors & Critical Tech": 44
   },
   "by_country": {
-    "FRA": 64,
-    "EUR": 43,
-    "USA": 20,
-    "DEU": 8,
-    "POL": 7,
-    "SWE": 4,
-    "GBR": 3,
-    "ESP": 3,
-    "DNK": 2,
-    "NOR": 2,
-    "MLT": 1,
-    "ITA": 1,
-    "IRL": 1,
-    "LVA": 1,
-    "HRV": 1,
-    "CZE": 1,
-    "NLD": 1,
-    "ROU": 1
+    "FRA": 205,
+    "EUR": 138,
+    "USA": 62,
+    "GBR": 42,
+    "CHE": 26,
+    "POL": 25,
+    "DEU": 17,
+    "ESP": 17,
+    "CZE": 12,
+    "NOR": 9,
+    "ROU": 9,
+    "SWE": 7,
+    "NLD": 4,
+    "HRV": 4,
+    "MLT": 3,
+    "ITA": 3,
+    "LVA": 3,
+    "HUN": 3
   },
   "by_entity": {
-    "Space / Spatial": 12,
-    "Horizon Europe": 11,
-    "European Parliament": 11,
-    "US BIS": 10,
-    "EDF / EDIP": 8,
-    "ANSSI": 8,
-    "ANSSI / CERT-FR": 8,
-    "DFARS": 6,
-    "DSNA / DGAC": 5,
-    "ITAR / DDTC": 4,
-    "Critical Raw Materials": 3,
-    "Digital Europe": 2,
-    "INEO / Equans": 2,
-    "Thales": 2,
-    "France 2030": 2,
-    "Entity List": 1
+    "European Parliament": 32,
+    "CAP / Agriculture": 22,
+    "IAEA / Nuclear": 21,
+    "EDF / EDIP": 20,
+    "US BIS": 18,
+    "CISA": 16,
+    "Horizon Europe": 15,
+    "ANSSI / CERT-FR": 15,
+    "Sénat FR": 15,
+    "Swiss Federal Council": 15,
+    "Space / Spatial": 13,
+    "ECB": 13,
+    "UK Gov / Ofcom": 12,
+    "EMA / Health": 11,
+    "DFARS": 11,
+    "WTO": 10
   },
   "source_health": [
     {
       "source": "BOAMP",
       "label": "BOAMP FR",
       "status": "OK",
-      "raw_count": 100,
-      "latency_ms": 2382,
+      "raw_count": 170,
+      "latency_ms": 3028,
       "errors": [],
-      "checked_at_utc": "2026-12-27T15:57:49+00:00"
+      "checked_at_utc": "2026-12-27T16:11:57+00:00"
     },
     {
       "source": "BOAMP_AWARD",
       "label": "BOAMP Awards (FR)",
       "status": "OK",
-      "raw_count": 80,
-      "latency_ms": 2301,
+      "raw_count": 150,
+      "latency_ms": 2515,
       "errors": [],
-      "checked_at_utc": "2026-12-27T15:57:51+00:00"
+      "checked_at_utc": "2026-12-27T16:11:59+00:00"
     },
     {
       "source": "DECP_FR",
       "label": "DECP Bercy (FR Contracts)",
       "status": "OK",
-      "raw_count": 40,
-      "latency_ms": 548,
+      "raw_count": 80,
+      "latency_ms": 604,
       "errors": [],
-      "checked_at_utc": "2026-12-27T15:57:52+00:00"
+      "checked_at_utc": "2026-12-27T16:12:00+00:00"
     },
     {
       "source": "TED",
       "label": "TED EU",
       "status": "OK",
-      "raw_count": 60,
-      "latency_ms": 1119,
+      "raw_count": 115,
+      "latency_ms": 1689,
       "errors": [],
-      "checked_at_utc": "2026-12-27T15:57:53+00:00"
+      "checked_at_utc": "2026-12-27T16:12:02+00:00"
     },
     {
       "source": "TED_AWARD",
       "label": "TED Awards (EU)",
       "status": "OK",
-      "raw_count": 40,
-      "latency_ms": 724,
+      "raw_count": 108,
+      "latency_ms": 1402,
       "errors": [],
-      "checked_at_utc": "2026-12-27T15:57:54+00:00"
+      "checked_at_utc": "2026-12-27T16:12:03+00:00"
     },
     {
       "source": "UK_FTS",
       "label": "UK Find a Tender (OCDS)",
       "status": "OK",
-      "raw_count": 3,
-      "latency_ms": 14576,
+      "raw_count": 110,
+      "latency_ms": 14032,
       "errors": [],
-      "checked_at_utc": "2026-12-27T15:58:08+00:00"
+      "checked_at_utc": "2026-12-27T16:12:17+00:00"
     },
     {
       "source": "EU_FUNDING",
       "label": "EU Funding (EDF/Digital/Horizon)",
       "status": "OK",
-      "raw_count": 38,
-      "latency_ms": 1073,
+      "raw_count": 60,
+      "latency_ms": 1158,
       "errors": [],
-      "checked_at_utc": "2026-12-27T15:58:09+00:00"
+      "checked_at_utc": "2026-12-27T16:12:18+00:00"
     },
     {
       "source": "US_BIS",
       "label": "US BIS Export Controls",
       "status": "OK",
-      "raw_count": 15,
-      "latency_ms": 533,
+      "raw_count": 25,
+      "latency_ms": 612,
       "errors": [],
-      "checked_at_utc": "2026-12-27T15:58:10+00:00"
+      "checked_at_utc": "2026-12-27T16:12:19+00:00"
     },
     {
       "source": "US_ITAR_DOD",
       "label": "US ITAR / DDTC & DoD DFARS",
       "status": "OK",
-      "raw_count": 16,
-      "latency_ms": 320,
+      "raw_count": 24,
+      "latency_ms": 345,
       "errors": [],
-      "checked_at_utc": "2026-12-27T15:58:10+00:00"
+      "checked_at_utc": "2026-12-27T16:12:19+00:00"
+    },
+    {
+      "source": "US_OFAC_USTR",
+      "label": "US OFAC Sanctions & USTR Trade",
+      "status": "OK",
+      "raw_count": 24,
+      "latency_ms": 244,
+      "errors": [],
+      "checked_at_utc": "2026-12-27T16:12:19+00:00"
+    },
+    {
+      "source": "CISA_KEV",
+      "label": "CISA KEV Cyber Advisories",
+      "status": "OK",
+      "raw_count": 15,
+      "latency_ms": 429,
+      "errors": [],
+      "checked_at_utc": "2026-12-27T16:12:20+00:00"
+    },
+    {
+      "source": "GOV_UK",
+      "label": "GOV.UK Policy & Regulators",
+      "status": "OK",
+      "raw_count": 12,
+      "latency_ms": 1038,
+      "errors": [],
+      "checked_at_utc": "2026-12-27T16:12:21+00:00"
+    },
+    {
+      "source": "SWISS_FED",
+      "label": "Swiss Federal Council (admin.ch)",
+      "status": "OK",
+      "raw_count": 15,
+      "latency_ms": 1004,
+      "errors": [],
+      "checked_at_utc": "2026-12-27T16:12:22+00:00"
     },
     {
       "source": "EURLEX",
       "label": "EUR-Lex Official Journal",
       "status": "OK",
-      "raw_count": 5,
-      "latency_ms": 60855,
+      "raw_count": 25,
+      "latency_ms": 59191,
       "errors": [],
-      "checked_at_utc": "2026-12-27T15:59:11+00:00"
+      "checked_at_utc": "2026-12-27T16:13:21+00:00"
     },
     {
       "source": "EC_PRESS",
       "label": "EC Presscorner (DG DEFIS/EU)",
       "status": "OK",
-      "raw_count": 11,
-      "latency_ms": 1031,
+      "raw_count": 14,
+      "latency_ms": 3389,
       "errors": [],
-      "checked_at_utc": "2026-12-27T15:59:12+00:00"
+      "checked_at_utc": "2026-12-27T16:13:24+00:00"
     },
     {
       "source": "EUROPARL",
       "label": "European Parliament API v2",
       "status": "OK",
-      "raw_count": 15,
-      "latency_ms": 12586,
+      "raw_count": 23,
+      "latency_ms": 7670,
       "errors": [],
-      "checked_at_utc": "2026-12-27T15:59:25+00:00"
+      "checked_at_utc": "2026-12-27T16:13:32+00:00"
+    },
+    {
+      "source": "SENAT_FR",
+      "label": "Sénat FR Legislative Feed",
+      "status": "OK",
+      "raw_count": 15,
+      "latency_ms": 399,
+      "errors": [],
+      "checked_at_utc": "2026-12-27T16:13:33+00:00"
+    },
+    {
+      "source": "VIE_PUBLIQUE",
+      "label": "Vie-Publique.fr (DILA FR)",
+      "status": "OK",
+      "raw_count": 10,
+      "latency_ms": 386,
+      "errors": [],
+      "checked_at_utc": "2026-12-27T16:13:33+00:00"
+    },
+    {
+      "source": "CNIL_FR",
+      "label": "CNIL (FR Data & AI Regulator)",
+      "status": "OK",
+      "raw_count": 10,
+      "latency_ms": 415,
+      "errors": [],
+      "checked_at_utc": "2026-12-27T16:13:33+00:00"
     },
     {
       "source": "CERT_FR",
       "label": "ANSSI / CERT-FR Alerts",
       "status": "OK",
-      "raw_count": 10,
-      "latency_ms": 868,
+      "raw_count": 15,
+      "latency_ms": 793,
       "errors": [],
-      "checked_at_utc": "2026-12-27T15:59:26+00:00"
+      "checked_at_utc": "2026-12-27T16:13:34+00:00"
+    },
+    {
+      "source": "EMA_EU",
+      "label": "European Medicines Agency (EMA)",
+      "status": "OK",
+      "raw_count": 12,
+      "latency_ms": 372,
+      "errors": [],
+      "checked_at_utc": "2026-12-27T16:13:35+00:00"
+    },
+    {
+      "source": "IAEA_NUC",
+      "label": "IAEA Nuclear Policy & Safety",
+      "status": "OK",
+      "raw_count": 12,
+      "latency_ms": 370,
+      "errors": [],
+      "checked_at_utc": "2026-12-27T16:13:35+00:00"
+    },
+    {
+      "source": "WTO_TRADE",
+      "label": "WTO Global Trade & Tariffs",
+      "status": "OK",
+      "raw_count": 10,
+      "latency_ms": 381,
+      "errors": [],
+      "checked_at_utc": "2026-12-27T16:13:35+00:00"
+    },
+    {
+      "source": "ECB_EU",
+      "label": "European Central Bank (ECB)",
+      "status": "OK",
+      "raw_count": 12,
+      "latency_ms": 426,
+      "errors": [],
+      "checked_at_utc": "2026-12-27T16:13:36+00:00"
     },
     {
       "source": "INSTITUTIONAL",
       "label": "data.gouv.fr (FR)",
       "status": "OK",
-      "raw_count": 19,
-      "latency_ms": 860,
+      "raw_count": 40,
+      "latency_ms": 1251,
       "errors": [],
-      "checked_at_utc": "2026-12-27T15:59:26+00:00"
+      "checked_at_utc": "2026-12-27T16:13:37+00:00"
     }
   ],
   "history": [
     {
       "date": "2026-12-27",
-      "total": 164,
-      "open_tenders": 28,
-      "p1_count": 21,
-      "awards": 32,
-      "funding": 20,
-      "regulatory": 51,
-      "disclosed_value_eur": 1422949610,
+      "total": 604,
+      "open_tenders": 77,
+      "p1_count": 37,
+      "awards": 119,
+      "funding": 42,
+      "regulatory": 244,
+      "disclosed_value_eur": 6192503684,
       "by_source": {
-        "EU FUNDING": 20,
-        "US BIS": 10,
-        "BOAMP AWARD": 10,
-        "EUR-LEX": 5,
-        "US ITAR/DoD": 10,
-        "CERT-FR": 8,
-        "EC PRESS": 8,
-        "BOAMP FR": 24,
-        "EUROPARL": 10,
-        "TED AWARD": 10,
-        "DECP FR": 12,
-        "INSTITUTIONAL": 10,
-        "TED EU": 24,
-        "UK GOV": 3
+        "EU FUNDING": 42,
+        "US BIS": 18,
+        "BOAMP AWARD": 55,
+        "EUR-LEX": 24,
+        "CISA KEV": 15,
+        "EC PRESS": 14,
+        "CERT-FR": 15,
+        "SÉNAT FR": 15,
+        "IAEA NUCLEAR": 12,
+        "US ITAR/DoD": 20,
+        "SWISS GOV": 15,
+        "VIE-PUBLIQUE": 10,
+        "EUROPARL": 23,
+        "EMA HEALTH": 11,
+        "BOAMP FR": 49,
+        "US OFAC/USTR": 9,
+        "GOV.UK": 12,
+        "ECB MACRO": 12,
+        "WTO TRADE": 10,
+        "CNIL FR": 9,
+        "TED AWARD": 55,
+        "DECP FR": 9,
+        "INSTITUTIONAL": 35,
+        "TED EU": 85,
+        "UK GOV": 30
       },
       "by_sector": {
-        "Semiconductors & Critical Tech": 32,
-        "Defense & Dual-Use": 80,
-        "AI & Cyber": 44,
-        "Energy & Sovereignty": 8
+        "Defense & Space": 136,
+        "Energy, Nuclear & Industry": 75,
+        "AI, Cyber & Digital Policy": 154,
+        "Semiconductors & Critical Tech": 44,
+        "Health, Agri & Public Affairs": 107,
+        "Trade, Sanctions & Geopolitics": 79,
+        "Defense & Dual-Use": 9
       }
     }
   ],
@@ -251,7 +377,7 @@
   "regulatory_milestones_2027": [
     {
       "date": "2027-01-14",
-      "tag": "EU GRANT",
+      "tag": "CYBER / EU",
       "title": "Digital Europe Cybersecurity Call Cutoff",
       "detail": "ECCC-2027 legislative cyber capacity strengthening (€20M envelope).",
       "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/digital-eccc-2027-deploy-cyber-11-euleg"
@@ -271,10 +397,17 @@
       "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
     },
     {
+      "date": "2027-Q3",
+      "tag": "HEALTH / NIS2",
+      "title": "EU Health Data Space & NIS2 Audits",
+      "detail": "Member-state enforcement reviews across hospitals, cloud hosts & pharma supply chains.",
+      "url": "https://health.ec.europa.eu/ehealth-digital-health-and-care/european-health-data-space-regulation-ehds_en"
+    },
+    {
       "date": "2027-Q4",
-      "tag": "CRMA",
-      "title": "EU Critical Raw Materials Act — Strategic Review",
-      "detail": "Reg. (EU) 2024/1252 national exploration, single-point permitting & supply risk audits.",
+      "tag": "CRMA / CBAM",
+      "title": "EU CRMA & CBAM/CSRD 2027 Strategic Review",
+      "detail": "Reg. (EU) 2024/1252 critical minerals permitting & carbon border adjustment compliance.",
       "url": "https://eur-lex.europa.eu/eli/reg/2024/1252/oj"
     },
     {
@@ -283,6 +416,892 @@
       "title": "10 U.S.C. § 4872 Gallium / Germanium Bar",
       "detail": "Full DoD procurement prohibition on Chinese-origin critical semiconductor substrates.",
       "url": "https://uscode.house.gov/"
+    }
+  ],
+  "db_stats": {
+    "total_signals": 604,
+    "new_72h": 604,
+    "matched_orgs": 31,
+    "total_runs": 1,
+    "by_lifecycle": {
+      "ACTIVE_RULE": 244,
+      "AWARDED": 119,
+      "CLOSED": 122,
+      "CLOSING_SOON": 2,
+      "OPEN": 82,
+      "PUBLISHED": 35
+    }
+  },
+  "organizations_count": 31,
+  "organizations": [
+    {
+      "org_key": "COMPUTACENTER FRANCE",
+      "raw_name": "COMPUTACENTER FRANCE",
+      "siren": "388734568",
+      "siret": "38873456800495",
+      "legal_name": "COMPUTACENTER FRANCE",
+      "naf_code": "46.51Z",
+      "hq_city": "ROISSY-EN-FRANCE",
+      "hq_dept": "95",
+      "headcount_band": "2,000–4,999",
+      "founded_date": "1992-10-01",
+      "latest_fin_year": "2025",
+      "revenue_eur": 1193022934.0,
+      "net_income_eur": -10021820.0,
+      "executives": [
+        {
+          "name": "XAVIER MAHEO",
+          "role": "Directeur Général"
+        },
+        {
+          "name": "ANNE MERINVILLE",
+          "role": "Président de SAS"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/388734568",
+      "match_method": "NAME_STRICT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "PRICEWATERHOUSECOOPERS ADVISORY",
+      "raw_name": "PRICEWATERHOUSECOOPERS ADVISORY",
+      "siren": "338112733",
+      "siret": "33811273300278",
+      "legal_name": "PRICEWATERHOUSECOOPERS ADVISORY",
+      "naf_code": "70.22Z",
+      "hq_city": "NEUILLY-SUR-SEINE",
+      "hq_dept": "92",
+      "headcount_band": "2,000–4,999",
+      "founded_date": "1986-06-24",
+      "latest_fin_year": "2024",
+      "revenue_eur": 536201567.0,
+      "net_income_eur": 3657572.0,
+      "executives": [
+        {
+          "name": "PAULINE KALFON (ADAM)",
+          "role": "Directeur Général"
+        },
+        {
+          "name": "CHRISTOPHE DESGRANGES",
+          "role": "Président de SAS"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/338112733",
+      "match_method": "SIRET_EXACT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "ELECTRICITE INDUSTRIELLE J P FAUCHE",
+      "raw_name": "ELECTRICITE INDUSTRIELLE J. P. FAUCHE",
+      "siren": "308250570",
+      "siret": "30825057001087",
+      "legal_name": "ELECTRICITE INDUSTRIELLE J. P. FAUCHE",
+      "naf_code": "43.21A",
+      "hq_city": "MONTAUBAN",
+      "hq_dept": "82",
+      "headcount_band": "1,000–1,999",
+      "founded_date": "1977-01-01",
+      "latest_fin_year": "2025",
+      "revenue_eur": 378738152.0,
+      "net_income_eur": 15293117.0,
+      "executives": [
+        {
+          "name": "SOCIETE RENAUDEAU-RENOU & ASSOCIES",
+          "role": "Commissaire aux comptes titulaire"
+        },
+        {
+          "name": "J.P. FAUCHE INVESTISSEMENTS",
+          "role": "Président de SAS"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/308250570",
+      "match_method": "NAME_STRICT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "ADISTA",
+      "raw_name": "ADISTA",
+      "siren": "323159715",
+      "siret": "32315971500438",
+      "legal_name": "ADISTA (INHERENT BUSINESS)",
+      "naf_code": "61.10Z",
+      "hq_city": "MAXEVILLE",
+      "hq_dept": "54",
+      "headcount_band": "500–999",
+      "founded_date": "1981-10-29",
+      "latest_fin_year": "2025",
+      "revenue_eur": 204288402.0,
+      "net_income_eur": -5153314.0,
+      "executives": [
+        {
+          "name": "PIERRE-JEAN BEYLIER",
+          "role": "Directeur Général"
+        },
+        {
+          "name": "DELOITTE & ASSOCIES",
+          "role": "Commissaire aux comptes titulaire"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/323159715",
+      "match_method": "NAME_STRICT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "ECONOCOM EXAPROBE",
+      "raw_name": "ECONOCOM EXAPROBE",
+      "siren": "440734887",
+      "siret": "44073488700233",
+      "legal_name": "ECONOCOM EXAPROBE",
+      "naf_code": "46.51Z",
+      "hq_city": "LE PLESSIS-ROBINSON",
+      "hq_dept": "92",
+      "headcount_band": "200–249",
+      "founded_date": "2002-02-15",
+      "latest_fin_year": "2025",
+      "revenue_eur": 142298410.0,
+      "net_income_eur": -1738459.0,
+      "executives": [
+        {
+          "name": "ANGEL BENGUIGUI DIAZ",
+          "role": "Président du conseil d’administration"
+        },
+        {
+          "name": "ALEXANDRE MURATI",
+          "role": "Directeur Général"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/440734887",
+      "match_method": "NAME_STRICT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "FACEO FM ILE DE FRANCE",
+      "raw_name": "FACEO FM ILE DE FRANCE",
+      "siren": "537934630",
+      "siret": "53793463000162",
+      "legal_name": "FACEO FM ILE DE FRANCE",
+      "naf_code": "71.12B",
+      "hq_city": "GUYANCOURT",
+      "hq_dept": "78",
+      "headcount_band": "250–499",
+      "founded_date": "2011-11-16",
+      "latest_fin_year": "2025",
+      "revenue_eur": 77155987.0,
+      "net_income_eur": 529742.0,
+      "executives": [
+        {
+          "name": "SWARNA DEFORGE (BODAGALA)",
+          "role": "Directeur Général"
+        },
+        {
+          "name": "RICHARD ITZKOWITCH",
+          "role": "Président de SAS"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/537934630",
+      "match_method": "SIRET_EXACT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "EES IT",
+      "raw_name": "EES IT",
+      "siren": "808488050",
+      "siret": "80848805000093",
+      "legal_name": "EIFFAGE ENERGIE SYSTEMES - IT LOIRE AUVERGNE (EES - IT LA)",
+      "naf_code": "43.21A",
+      "hq_city": "LEMPDES",
+      "hq_dept": "63",
+      "headcount_band": "250–499",
+      "founded_date": "2014-12-08",
+      "latest_fin_year": "2025",
+      "revenue_eur": 55173495.0,
+      "net_income_eur": 2119476.0,
+      "executives": [
+        {
+          "name": "DELOITTE & ASSOCIES",
+          "role": "Commissaire aux comptes titulaire"
+        },
+        {
+          "name": "EIFFAGE ENERGIE SYSTEMES - REGIONS FRANCE",
+          "role": "Président de SAS"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/808488050",
+      "match_method": "NAME_STRICT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "COM NETWORK",
+      "raw_name": "COM NETWORK",
+      "siren": "480937366",
+      "siret": "48093736600023",
+      "legal_name": "COM NETWORK",
+      "naf_code": "46.51Z",
+      "hq_city": "AIX-EN-PROVENCE",
+      "hq_dept": "13",
+      "headcount_band": "50–99",
+      "founded_date": "2005-02-02",
+      "latest_fin_year": "2024",
+      "revenue_eur": 51658292.0,
+      "net_income_eur": 2286210.0,
+      "executives": [
+        {
+          "name": "ERNST & YOUNG AUDIT",
+          "role": "Commissaire aux comptes titulaire"
+        },
+        {
+          "name": "EXPERTEA AUDIT",
+          "role": "Commissaire aux comptes titulaire"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/480937366",
+      "match_method": "NAME_STRICT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "BIOTOPE",
+      "raw_name": "BIOTOPE",
+      "siren": "390613610",
+      "siret": "39061361000117",
+      "legal_name": "BIOTOPE (BIOTOPE SAS)",
+      "naf_code": "71.12B",
+      "hq_city": "MEZE",
+      "hq_dept": "34",
+      "headcount_band": "250–499",
+      "founded_date": "1993-03-18",
+      "latest_fin_year": "2025",
+      "revenue_eur": 50456019.0,
+      "net_income_eur": 6585805.0,
+      "executives": [
+        {
+          "name": "FREDERIC MELKI",
+          "role": "Président de SAS"
+        },
+        {
+          "name": "ANNE-LISE MELKI (UGHETTO)",
+          "role": "Directeur Général"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/390613610",
+      "match_method": "NAME_STRICT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "SOC D ETUDES GEN AMENAGEMENT TERRITOIRE",
+      "raw_name": "SOC D'ETUDES GEN AMENAGEMENT TERRITOIRE",
+      "siren": "632044145",
+      "siret": "63204414500043",
+      "legal_name": "SOC D'ETUDES GEN AMENAGEMENT TERRITOIRE (SEGAT)",
+      "naf_code": "71.12B",
+      "hq_city": "PARIS",
+      "hq_dept": "75",
+      "headcount_band": "100–199",
+      "founded_date": "1963-07-15",
+      "latest_fin_year": "2025",
+      "revenue_eur": 16373456.0,
+      "net_income_eur": 599935.0,
+      "executives": [
+        {
+          "name": "SACHA LABORDE-BALEN",
+          "role": "Commissaire aux comptes suppléant"
+        },
+        {
+          "name": "CABINET LAUTRETTE",
+          "role": "Commissaire aux comptes titulaire"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/632044145",
+      "match_method": "SIRET_EXACT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "ALYCE",
+      "raw_name": "ALYCE",
+      "siren": "429356884",
+      "siret": "42935688400107",
+      "legal_name": "ALYCE",
+      "naf_code": "73.20Z",
+      "hq_city": "SCEAUX",
+      "hq_dept": "92",
+      "headcount_band": "50–99",
+      "founded_date": "2000-01-03",
+      "latest_fin_year": "2025",
+      "revenue_eur": 15073755.0,
+      "net_income_eur": 529508.0,
+      "executives": [
+        {
+          "name": "MARWAN CHEHIMI",
+          "role": "Directeur Général"
+        },
+        {
+          "name": "BDO FRANCE - LÉGER ET ASSOCIÉS",
+          "role": "Commissaire aux comptes titulaire"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/429356884",
+      "match_method": "NAME_STRICT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "ALTO RISK",
+      "raw_name": "ALTO RISK",
+      "siren": "391116191",
+      "siret": "39111619100027",
+      "legal_name": "ALTO RISK",
+      "naf_code": "32.99Z",
+      "hq_city": "FERNEY-VOLTAIRE",
+      "hq_dept": "01",
+      "headcount_band": "3–5",
+      "founded_date": "1993-04-01",
+      "latest_fin_year": "2025",
+      "revenue_eur": 7256363.0,
+      "net_income_eur": 527636.0,
+      "executives": [
+        {
+          "name": "FREDERIC ERPELDING (ERPELDING)",
+          "role": "Gérant"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/391116191",
+      "match_method": "NAME_STRICT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "AKAJOULE",
+      "raw_name": "AKAJOULE",
+      "siren": "521436949",
+      "siret": "52143694900023",
+      "legal_name": "AKAJOULE",
+      "naf_code": "71.12B",
+      "hq_city": "SAINT-NAZAIRE",
+      "hq_dept": "44",
+      "headcount_band": "50–99",
+      "founded_date": "2010-03-17",
+      "latest_fin_year": "2025",
+      "revenue_eur": 3275482.0,
+      "net_income_eur": 28544.0,
+      "executives": [
+        {
+          "name": "GUILLAUME ACCARION",
+          "role": "Président de SAS"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/521436949",
+      "match_method": "NAME_STRICT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "SENEBAT",
+      "raw_name": "SENEBAT",
+      "siren": "821999489",
+      "siret": "82199948900023",
+      "legal_name": "SENEBAT (SENEBAT)",
+      "naf_code": "43.99C",
+      "hq_city": "COUDEKERQUE-BRANCHE",
+      "hq_dept": "59",
+      "headcount_band": "10–19",
+      "founded_date": "2016-08-01",
+      "latest_fin_year": "2025",
+      "revenue_eur": 1698454.0,
+      "net_income_eur": 66534.0,
+      "executives": [
+        {
+          "name": "SABRINA FERNANDEZ",
+          "role": "Gérant"
+        },
+        {
+          "name": "DAVID SENECHAL",
+          "role": "Gérant"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/821999489",
+      "match_method": "SIRET_EXACT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "GEOMATYS",
+      "raw_name": "GEOMATYS",
+      "siren": "484766308",
+      "siret": "48476630800015",
+      "legal_name": "GEOMATYS",
+      "naf_code": "62.01Z",
+      "hq_city": "ARLES",
+      "hq_dept": "13",
+      "headcount_band": "20–49",
+      "founded_date": "2005-10-24",
+      "latest_fin_year": "2025",
+      "revenue_eur": 1313123.0,
+      "net_income_eur": 48764.0,
+      "executives": [
+        {
+          "name": "VINCENT HEURTEAUX",
+          "role": "Président de SAS"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/484766308",
+      "match_method": "SIRET_EXACT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "ADRION SAS",
+      "raw_name": "ADRION SAS",
+      "siren": "342726163",
+      "siret": "34272616300021",
+      "legal_name": "SAS ADRION",
+      "naf_code": "43.21A",
+      "hq_city": "DURTAL",
+      "hq_dept": "49",
+      "headcount_band": "6–9",
+      "founded_date": "1987-05-01",
+      "latest_fin_year": "2024",
+      "revenue_eur": 944524.0,
+      "net_income_eur": 7098.0,
+      "executives": [
+        {
+          "name": "PASCAL ADRION (ADRION)",
+          "role": "Gérant"
+        },
+        {
+          "name": "HOLDING ADRION",
+          "role": "Président de SAS"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/342726163",
+      "match_method": "NAME_STRICT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "CASAWAVE",
+      "raw_name": "CASAWAVE",
+      "siren": "480429323",
+      "siret": "48042932300011",
+      "legal_name": "CASAWAVE",
+      "naf_code": "95.11Z",
+      "hq_city": "SAINT-LUMINE-DE-CLISSON",
+      "hq_dept": "44",
+      "headcount_band": "Unreported",
+      "founded_date": "2005-01-20",
+      "latest_fin_year": "2023",
+      "revenue_eur": 193132.0,
+      "net_income_eur": 16672.0,
+      "executives": [
+        {
+          "name": "STEPHANE PENEAU",
+          "role": "Président de SAS"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/480429323",
+      "match_method": "NAME_STRICT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "BIP GO",
+      "raw_name": "BIP & GO",
+      "siren": "750535288",
+      "siret": "75053528800013",
+      "legal_name": "BIP & GO",
+      "naf_code": "52.21Z",
+      "hq_city": "ISSY-LES-MOULINEAUX",
+      "hq_dept": "92",
+      "headcount_band": "50–99",
+      "founded_date": "2012-03-22",
+      "latest_fin_year": "2025",
+      "revenue_eur": 37282.0,
+      "net_income_eur": 7245.0,
+      "executives": [
+        {
+          "name": "SANEF",
+          "role": "Président de SAS"
+        },
+        {
+          "name": "KPMG S.A",
+          "role": "Commissaire aux comptes titulaire"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/750535288",
+      "match_method": "NAME_STRICT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "AESATIS",
+      "raw_name": "AESATIS",
+      "siren": "501097216",
+      "siret": "50109721600045",
+      "legal_name": "AESATIS (AESATIS)",
+      "naf_code": "70.22Z",
+      "hq_city": "ROGNAC",
+      "hq_dept": "13",
+      "headcount_band": "3–5",
+      "founded_date": "2007-11-21",
+      "latest_fin_year": "",
+      "revenue_eur": null,
+      "net_income_eur": null,
+      "executives": [
+        {
+          "name": "BERNADETTE LEROY",
+          "role": "Gérant"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/501097216",
+      "match_method": "NAME_STRICT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "ANDIA",
+      "raw_name": "ANDIA",
+      "siren": "993905934",
+      "siret": "99390593400028",
+      "legal_name": "ANDIA",
+      "naf_code": "73.11Z",
+      "hq_city": "MONTGERMONT",
+      "hq_dept": "35",
+      "headcount_band": "Unreported",
+      "founded_date": "2025-11-13",
+      "latest_fin_year": "",
+      "revenue_eur": null,
+      "net_income_eur": null,
+      "executives": [
+        {
+          "name": "AURÉLIE LUCAS (CHOPIN)",
+          "role": "Gérant"
+        },
+        {
+          "name": "XAVIER LUCAS",
+          "role": "Gérant"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/993905934",
+      "match_method": "NAME_STRICT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "ARDANTI",
+      "raw_name": "ARDANTI &",
+      "siren": "435021951",
+      "siret": "43502195100023",
+      "legal_name": "ARDANTI &",
+      "naf_code": "70.22Z",
+      "hq_city": "PARIS",
+      "hq_dept": "75",
+      "headcount_band": "3–5",
+      "founded_date": "2000-07-01",
+      "latest_fin_year": "",
+      "revenue_eur": null,
+      "net_income_eur": null,
+      "executives": [
+        {
+          "name": "FRANCOIS ARDANT",
+          "role": "Gérant"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/435021951",
+      "match_method": "SIRET_EXACT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "AZURIA",
+      "raw_name": "AZURIA",
+      "siren": "813749926",
+      "siret": "81374992600016",
+      "legal_name": "AZURIA",
+      "naf_code": "25.61Z",
+      "hq_city": "BISCHOFFSHEIM",
+      "hq_dept": "67",
+      "headcount_band": "10–19",
+      "founded_date": "2015-09-21",
+      "latest_fin_year": "2022",
+      "revenue_eur": null,
+      "net_income_eur": 89519.0,
+      "executives": [
+        {
+          "name": "EMMY TIFRIT",
+          "role": "Directeur Général"
+        },
+        {
+          "name": "LIONEL TIFRIT (TIFRIT)",
+          "role": "Président de SAS"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/813749926",
+      "match_method": "NAME_STRICT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "BREMAUD GAETAN",
+      "raw_name": "BREMAUD GAETAN",
+      "siren": "878514264",
+      "siret": "87851426400018",
+      "legal_name": "BREMAUD GAETAN",
+      "naf_code": "10.71C",
+      "hq_city": "SAINTES",
+      "hq_dept": "17",
+      "headcount_band": "20–49",
+      "founded_date": "2019-10-24",
+      "latest_fin_year": "2024",
+      "revenue_eur": null,
+      "net_income_eur": null,
+      "executives": [
+        {
+          "name": "GAETAN BREMAUD",
+          "role": "Gérant"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/878514264",
+      "match_method": "NAME_STRICT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "CAP ATLANTIC CONSULTING",
+      "raw_name": "CAP ATLANTIC CONSULTING",
+      "siren": "500477682",
+      "siret": "50047768200032",
+      "legal_name": "CAP ATLANTIC CONSULTING",
+      "naf_code": "62.02A",
+      "hq_city": "NEUILLY-SUR-SEINE",
+      "hq_dept": "92",
+      "headcount_band": "3–5",
+      "founded_date": "2007-10-08",
+      "latest_fin_year": "2019",
+      "revenue_eur": null,
+      "net_income_eur": -31101.0,
+      "executives": [
+        {
+          "name": "MOHAMMED BOUKHARI",
+          "role": "Directeur Général"
+        },
+        {
+          "name": "CHRISTINE DUTREY",
+          "role": "Président de SAS"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/500477682",
+      "match_method": "NAME_STRICT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "CLERMONT RAYONNEMENT DETECTION",
+      "raw_name": "CLERMONT RAYONNEMENT DETECTION",
+      "siren": "432562395",
+      "siret": "43256239500066",
+      "legal_name": "CLERMONT RAYONNEMENT DETECTION (CLERAD)",
+      "naf_code": "74.90B",
+      "hq_city": "CLERMONT-FERRAND",
+      "hq_dept": "63",
+      "headcount_band": "10–19",
+      "founded_date": "2000-08-15",
+      "latest_fin_year": "2024",
+      "revenue_eur": null,
+      "net_income_eur": 163117.0,
+      "executives": [
+        {
+          "name": "PHILIPPE BRETTE (BRETTE)",
+          "role": "Président de SAS"
+        },
+        {
+          "name": "A A ARVERNE AUDIT",
+          "role": "Commissaire aux comptes titulaire"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/432562395",
+      "match_method": "SIRET_EXACT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "CODUPAL",
+      "raw_name": "CODUPAL",
+      "siren": "927220343",
+      "siret": "92722034300069",
+      "legal_name": "CODUPAL",
+      "naf_code": "14.12Z",
+      "hq_city": "PORTO-VECCHIO",
+      "hq_dept": "2A",
+      "headcount_band": "10–19",
+      "founded_date": "1972-01-01",
+      "latest_fin_year": "2025",
+      "revenue_eur": null,
+      "net_income_eur": 609125.0,
+      "executives": [
+        {
+          "name": "CAMILLE VAUTIER (COPPENS)",
+          "role": "Directeur Général"
+        },
+        {
+          "name": "MARION MASSELIN",
+          "role": "Président de SAS"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/927220343",
+      "match_method": "NAME_STRICT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "CREDIT AGRICOLE ALPES PROVENCE",
+      "raw_name": "CREDIT AGRICOLE ALPES PROVENCE",
+      "siren": "381976448",
+      "siret": "38197644802779",
+      "legal_name": "CREDIT AGRICOLE ALPES PROVENCE (CAP)",
+      "naf_code": "64.19Z",
+      "hq_city": "AIX-EN-PROVENCE",
+      "hq_dept": "13",
+      "headcount_band": "2,000–4,999",
+      "founded_date": "1991-05-02",
+      "latest_fin_year": "2019",
+      "revenue_eur": null,
+      "net_income_eur": 74701000.0,
+      "executives": [
+        {
+          "name": "FRANCK ALEXANDRE",
+          "role": "Autre"
+        },
+        {
+          "name": "NATHALIE AUBIN (ANDRE)",
+          "role": "Administrateur"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/381976448",
+      "match_method": "SIRET_EXACT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "CSM CYBER SECURITE MANAGEMENT",
+      "raw_name": "CSM-Cyber Sécurité Management",
+      "siren": "880859988",
+      "siret": "88085998800029",
+      "legal_name": "CYBER SECURITE MANAGEMENT (CSM)",
+      "naf_code": "62.02A",
+      "hq_city": "BASTIA",
+      "hq_dept": "2B",
+      "headcount_band": "3–5",
+      "founded_date": "2020-01-01",
+      "latest_fin_year": "",
+      "revenue_eur": null,
+      "net_income_eur": null,
+      "executives": [
+        {
+          "name": "BORIS BRUNEL",
+          "role": "Président de SAS"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/880859988",
+      "match_method": "NAME_STRICT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "EDATER",
+      "raw_name": "EDATER",
+      "siren": "497832667",
+      "siret": "49783266700016",
+      "legal_name": "EDATER",
+      "naf_code": "71.12B",
+      "hq_city": "MONTPELLIER",
+      "hq_dept": "34",
+      "headcount_band": "10–19",
+      "founded_date": "2007-04-02",
+      "latest_fin_year": "",
+      "revenue_eur": null,
+      "net_income_eur": null,
+      "executives": [
+        {
+          "name": "MATHIEU LACAVE",
+          "role": "Directeur Général"
+        },
+        {
+          "name": "ELISABETH ZAPARUCHA",
+          "role": "Directeur Général"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/497832667",
+      "match_method": "NAME_STRICT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "INSTITUT SUPERIEUR DE L AERONAUTIQUE ET DE L ESPACE",
+      "raw_name": "INSTITUT SUPERIEUR DE L'AERONAUTIQUE ET DE L'ESPACE",
+      "siren": "130004278",
+      "siret": "13000427800011",
+      "legal_name": "INSTITUT SUPERIEUR DE L'AERONAUTIQUE ET DE L'ESPACE (ISAE)",
+      "naf_code": "85.42Z",
+      "hq_city": "TOULOUSE",
+      "hq_dept": "31",
+      "headcount_band": "1,000–1,999",
+      "founded_date": "2007-10-01",
+      "latest_fin_year": "",
+      "revenue_eur": null,
+      "net_income_eur": null,
+      "executives": [],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/130004278",
+      "match_method": "SIRET_EXACT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "BAUMARD PIERRE",
+      "raw_name": "BAUMARD PIERRE",
+      "siren": "414450288",
+      "siret": "41445028800017",
+      "legal_name": "PIERRE BAUMARD",
+      "naf_code": "01.11Z",
+      "hq_city": "CHEMILLE-EN-ANJOU",
+      "hq_dept": "49",
+      "headcount_band": "Unreported",
+      "founded_date": "1987-12-31",
+      "latest_fin_year": "",
+      "revenue_eur": null,
+      "net_income_eur": null,
+      "executives": [
+        {
+          "name": "PIERRE BAUMARD",
+          "role": ""
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/414450288",
+      "match_method": "NAME_STRICT",
+      "enriched_at_utc": "2026-12-27T16:13:39+00:00",
+      "status": "MATCHED"
+    }
+  ],
+  "run_logs": [
+    {
+      "run_id": 1,
+      "run_at_utc": "2026-12-27T16:11:54+00:00",
+      "raw_collected": 1106,
+      "normalized_count": 604,
+      "db_total_signals": 604,
+      "new_signals_count": 604,
+      "apis_ok": 25,
+      "apis_total": 25,
+      "orgs_enriched": 31,
+      "dropped_opsec": 0,
+      "duration_ms": 116288
     }
   ]
 }

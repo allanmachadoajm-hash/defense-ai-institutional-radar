@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EU–FR Defense &amp; Tech Monitor // Intelligence Platform</title>
+<title>EuroStrat Intelligence Monitor // Cross-Sector Anthology</title>
 <style>
   :root {
     --bg: #080A0F;
@@ -31,7 +31,7 @@
     --dim: #5A6578;
     --sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
     --mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
-    --sb-w: 228px;
+    --sb-w: 236px;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -59,7 +59,7 @@
     border: 1px solid var(--border-hi); background: var(--elevated);
     color: var(--text-hi); font-size: 15px; cursor: pointer; align-items: center; justify-content: center;
   }
-  .tb-mid { display: flex; align-items: center; gap: 12px; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; }
+  .tb-mid { display: flex; align-items: center; gap: 10px; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; }
   .tb-mid strong { color: var(--text-hi); font-family: var(--mono); }
   .tb-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
@@ -97,7 +97,7 @@
     overflow-y: auto; background: #0B0E14;
     border-right: 1px solid var(--border);
     padding: 12px 10px 24px;
-    display: flex; flex-direction: column; gap: 14px;
+    display: flex; flex-direction: column; gap: 13px;
   }
   .sb-group-title {
     font-family: var(--mono); font-size: 9.5px; font-weight: 700;
@@ -106,16 +106,16 @@
   }
   .sb-item {
     width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    padding: 6.5px 8px; border-radius: 5px; border: none; background: transparent;
-    color: var(--muted); font-size: 12px; font-weight: 500; cursor: pointer; text-align: left;
+    padding: 6px 8px; border-radius: 5px; border: none; background: transparent;
+    color: var(--muted); font-size: 11.8px; font-weight: 500; cursor: pointer; text-align: left;
     text-decoration: none;
   }
   .sb-item:hover { background: var(--elevated); color: var(--text-hi); }
   .sb-item.active { background: var(--accent-soft); color: var(--accent-hi); font-weight: 600; }
   .sb-item .sb-cnt {
-    font-family: var(--mono); font-size: 10px; color: var(--muted);
+    font-family: var(--mono); font-size: 9.8px; color: var(--muted);
     background: var(--elevated); border: 1px solid var(--border);
-    padding: 0 5px; border-radius: 99px; line-height: 16px;
+    padding: 0 5px; border-radius: 99px; line-height: 16px; flex-shrink: 0;
   }
   .sb-item.active .sb-cnt { background: rgba(59, 130, 246, 0.22); border-color: rgba(59, 130, 246, 0.4); color: var(--accent-hi); }
   .sb-wl-row { display: flex; align-items: center; gap: 2px; }
@@ -135,7 +135,6 @@
     border-bottom: 1px solid var(--border); border-left: 3px solid var(--accent);
     font-size: 11.5px; line-height: 1.4;
   }
-  .analyst-strip.hidden { display: none; }
   .analyst-k { font-family: var(--mono); font-size: 9.5px; font-weight: 600; color: var(--accent-hi); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1px; }
 
   /* INSIGHTS STRIP */
@@ -153,24 +152,23 @@
   .bar-fill.ok { background: var(--ok); }
   .bar-fill.warn { background: var(--warn); }
   .bar-fill.alert { background: var(--alert); }
-  .bar-fill.teal { background: var(--teal); }
 
   /* MILESTONES */
-  .ms-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .ms-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
   .ms-card {
     display: flex; flex-direction: column; gap: 3px; background: var(--surface);
     border: 1px solid var(--border); border-top: 2px solid var(--violet);
-    border-radius: 6px; padding: 8px 10px; text-decoration: none;
+    border-radius: 6px; padding: 7px 9px; text-decoration: none;
   }
   .ms-card:hover { background: var(--elevated); border-color: var(--accent); }
-  .ms-top { display: flex; justify-content: space-between; align-items: center; }
-  .ms-date { font-family: var(--mono); font-size: 10px; font-weight: 700; color: #C4B5FD; }
-  .ms-tag { font-family: var(--mono); font-size: 8.5px; padding: 1px 4px; border-radius: 3px; background: var(--violet-soft); color: #C4B5FD; }
-  .ms-title { font-size: 11px; font-weight: 600; color: var(--text-hi); line-height: 1.25; }
-  .ms-detail { font-size: 9.5px; color: var(--muted); line-height: 1.28; }
+  .ms-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+  .ms-date { font-family: var(--mono); font-size: 9.5px; font-weight: 700; color: #C4B5FD; }
+  .ms-tag { font-family: var(--mono); font-size: 8px; padding: 1px 4px; border-radius: 3px; background: var(--violet-soft); color: #C4B5FD; white-space: nowrap; }
+  .ms-title { font-size: 10.5px; font-weight: 600; color: var(--text-hi); line-height: 1.25; }
+  .ms-detail { font-size: 9px; color: var(--muted); line-height: 1.25; }
 
   /* FEED SPLIT WORKSPACE */
-  .workspace { display: grid; grid-template-columns: 1fr 410px; align-items: start; }
+  .workspace { display: grid; grid-template-columns: 1fr 420px; align-items: start; }
   .list-pane { display: flex; flex-direction: column; min-width: 0; border-right: 1px solid var(--border); background: var(--bg); }
   .filter-bar { padding: 9px 16px; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 7px; }
   .f-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -182,29 +180,30 @@
   .sel { height: 30px; background: var(--bg); border: 1px solid var(--border-hi); border-radius: 5px; padding: 0 8px; font-size: 11.5px; color: var(--text-hi); outline: none; cursor: pointer; }
   .chip {
     padding: 3px 8px; border-radius: 4px; border: 1px solid var(--border);
-    background: var(--bg); color: var(--muted); font-size: 11px; font-weight: 500; cursor: pointer;
+    background: var(--bg); color: var(--muted); font-size: 10.8px; font-weight: 500; cursor: pointer;
   }
   .chip:hover { color: var(--text-hi); border-color: var(--border-hi); }
   .chip.active { background: var(--accent-soft); border-color: rgba(59, 130, 246, 0.45); color: var(--accent-hi); font-weight: 600; }
 
   .sig-row {
     display: grid; grid-template-columns: 22px 22px 1fr auto; gap: 9px;
-    align-items: start; padding: 11px 16px; border-bottom: 1px solid #151C27; cursor: pointer;
+    align-items: start; padding: 10.5px 16px; border-bottom: 1px solid #151C27; cursor: pointer;
   }
   .sig-row:hover { background: var(--surface); }
   .sig-row.selected { background: rgba(59, 130, 246, 0.08); box-shadow: inset 2.5px 0 0 var(--accent); }
   .memo-chk { margin-top: 4px; width: 14px; height: 14px; accent-color: var(--accent); cursor: pointer; }
   .star-btn { background: transparent; border: none; font-size: 14px; color: var(--dim); cursor: pointer; padding-top: 1px; }
   .star-btn.on { color: var(--accent-hi); }
-  .sig-title { font-size: 13px; font-weight: 550; color: var(--text-hi); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .sig-sub { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 4px; font-size: 11px; color: var(--muted); }
-  .sig-winner { font-size: 11px; color: #2DD4BF; font-weight: 600; margin-top: 3px; }
-  .sig-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; min-width: 110px; }
+  .sig-title { font-size: 12.8px; font-weight: 550; color: var(--text-hi); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .sig-sub { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 4px; font-size: 10.8px; color: var(--muted); }
+  .sig-winner { font-size: 10.8px; color: #2DD4BF; font-weight: 600; margin-top: 3px; }
+  .sig-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; min-width: 112px; }
 
   /* PILLS */
-  .pill { display: inline-flex; align-items: center; padding: 1.5px 6px; border-radius: 4px; font-family: var(--mono); font-size: 9.5px; font-weight: 600; white-space: nowrap; }
+  .pill { display: inline-flex; align-items: center; padding: 1.5px 6px; border-radius: 4px; font-family: var(--mono); font-size: 9.3px; font-weight: 600; white-space: nowrap; }
   .p-val { background: var(--ok-soft); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.3); }
   .p-open { background: var(--ok-soft); color: #34D399; }
+  .p-new { background: rgba(59, 130, 246, 0.22); color: #93C5FD; border: 1px solid rgba(59, 130, 246, 0.45); }
   .p-warn { background: var(--warn-soft); color: #FBBF24; border: 1px solid rgba(217, 119, 6, 0.32); }
   .p-alert { background: var(--alert-soft); color: #F87171; }
   .p-src { background: var(--elevated); color: var(--text); border: 1px solid var(--border-hi); }
@@ -225,37 +224,62 @@
   .dos-banner.reg { background: var(--violet-soft); color: #C4B5FD; }
   .dos-banner.bis { background: var(--alert-soft); color: #FCA5A5; }
   .dos-banner.info { background: var(--elevated); color: var(--muted); }
-  .dos-body { flex: 1; overflow-y: auto; padding: 15px; }
-  .dos-title { font-size: 15px; font-weight: 650; color: var(--text-hi); line-height: 1.36; margin: 9px 0 12px; }
-  .winner-box { background: rgba(20, 184, 166, 0.09); border: 1px solid rgba(20, 184, 166, 0.35); border-radius: 6px; padding: 9px 11px; margin-bottom: 12px; }
-  .fact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 12px; }
+  .dos-body { flex: 1; overflow-y: auto; padding: 14px 15px; }
+  .dos-title { font-size: 14.5px; font-weight: 650; color: var(--text-hi); line-height: 1.35; margin: 9px 0 11px; }
+  .winner-box { background: rgba(20, 184, 166, 0.09); border: 1px solid rgba(20, 184, 166, 0.35); border-radius: 6px; padding: 9px 11px; margin-bottom: 10px; }
+  .dinum-card {
+    background: #0B111B; border: 1px solid rgba(59, 130, 246, 0.35);
+    border-radius: 6px; padding: 10px 11px; margin-bottom: 11px;
+  }
+  .dinum-hd { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 7px; }
+  .dinum-title { font-family: var(--mono); font-size: 9px; font-weight: 700; color: var(--accent-hi); text-transform: uppercase; letter-spacing: 0.06em; }
+  .dinum-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 11px; }
+  .dinum-k { font-family: var(--mono); font-size: 8.5px; color: var(--muted); text-transform: uppercase; }
+  .dinum-v { color: var(--text-hi); font-weight: 550; }
+  .fact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 11px; }
   .fact { background: var(--elevated); border: 1px solid var(--border); border-radius: 5px; padding: 7px 9px; }
-  .fact-k { font-family: var(--mono); font-size: 9px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
-  .fact-v { font-size: 11.5px; font-weight: 550; color: var(--text-hi); margin-top: 2px; word-break: break-word; }
+  .fact-k { font-family: var(--mono); font-size: 8.8px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
+  .fact-v { font-size: 11.3px; font-weight: 550; color: var(--text-hi); margin-top: 2px; word-break: break-word; }
   .dos-sec { background: var(--elevated); border: 1px solid var(--border); border-radius: 6px; padding: 10px 11px; margin-bottom: 10px; }
   .dos-sec-k { font-family: var(--mono); font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px; }
-  .notes-area { width: 100%; min-height: 60px; background: var(--bg); border: 1px solid var(--border-hi); border-radius: 5px; padding: 7px 9px; font-size: 11.5px; color: var(--text-hi); margin-top: 7px; resize: vertical; outline: none; }
-  .dos-foot { padding: 11px 15px; background: var(--bg); border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .notes-area { width: 100%; min-height: 58px; background: var(--bg); border: 1px solid var(--border-hi); border-radius: 5px; padding: 7px 9px; font-size: 11.5px; color: var(--text-hi); margin-top: 7px; resize: vertical; outline: none; }
+  .dos-foot { padding: 10px 15px; background: var(--bg); border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
   .mob-back-btn { display: none; background: transparent; border: 1px solid currentColor; border-radius: 4px; color: inherit; font-family: var(--mono); font-size: 10px; padding: 2px 6px; cursor: pointer; margin-right: 6px; }
 
-  /* MODULE SHELL (ENTITIES / GRAPH / MATRIX) */
-  .mod-wrap { padding: 18px 20px 36px; display: flex; flex-direction: column; gap: 14px; }
+  /* MODULE SHELL */
+  .mod-wrap { padding: 18px 20px 36px; display: flex; flex-direction: column; gap: 13px; }
   .mod-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
   .mod-kicker { font-family: var(--mono); font-size: 10px; color: var(--accent-hi); text-transform: uppercase; letter-spacing: 0.08em; }
   .mod-head h1 { font-size: 19px; font-weight: 700; color: var(--text-hi); margin-top: 2px; }
   .mod-desc { font-size: 12px; color: var(--muted); }
+
+  /* KPI ROW FOR MODULE 04 */
+  .db-kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .db-kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 7px; padding: 10px 12px; }
+  .db-kpi-k { font-family: var(--mono); font-size: 9px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
+  .db-kpi-v { font-family: var(--mono); font-size: 20px; font-weight: 700; color: var(--text-hi); margin-top: 3px; }
+  .sub-tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  .sub-tab { padding: 6px 11px; border-radius: 5px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 11.8px; font-weight: 500; cursor: pointer; }
+  .sub-tab:hover { color: var(--text-hi); background: var(--elevated); }
+  .sub-tab.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-hi); font-weight: 600; }
+  .tbl-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 7px; }
+  .tbl { width: 100%; border-collapse: collapse; text-align: left; font-size: 11.3px; }
+  .tbl th { padding: 8px 10px; font-family: var(--mono); font-size: 9.2px; text-transform: uppercase; color: var(--muted); background: var(--elevated); border-bottom: 1px solid var(--border); white-space: nowrap; }
+  .tbl td { padding: 7.5px 10px; border-bottom: 1px solid #18202D; vertical-align: top; }
+  .tbl tr:hover td { background: rgba(255, 255, 255, 0.02); }
+  .pager { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); }
 
   /* MODULE A: ENTITY PROFILES */
   .ent-layout { display: grid; grid-template-columns: 1.05fr 1fr; gap: 14px; align-items: start; }
   .ent-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
   .ent-card {
     background: var(--surface); border: 1px solid var(--border); border-radius: 7px;
-    padding: 11px 12px; cursor: pointer; transition: border-color 0.12s, background 0.12s;
+    padding: 10px 12px; cursor: pointer; transition: border-color 0.12s, background 0.12s;
   }
   .ent-card:hover { background: var(--elevated); border-color: var(--border-hi); }
   .ent-card.active { border-color: var(--accent); background: rgba(59, 130, 246, 0.08); }
-  .ent-name { font-size: 13px; font-weight: 650; color: var(--text-hi); margin: 4px 0; }
-  .ent-stats { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-top: 6px; }
+  .ent-name { font-size: 12.8px; font-weight: 650; color: var(--text-hi); margin: 4px 0; }
+  .ent-stats { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.3px; color: var(--muted); margin-top: 5px; }
   .ent-dossier { position: sticky; top: 66px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 15px; max-height: calc(100vh - 82px); overflow-y: auto; }
   .mini-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin: 12px 0; }
   .mk { background: var(--elevated); border: 1px solid var(--border); border-radius: 5px; padding: 7px 9px; }
@@ -265,20 +289,20 @@
   /* MODULE B: RELATIONSHIP GRAPH */
   .graph-layout { display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px; align-items: start; }
   .graph-card { background: #0B0E14; border: 1px solid var(--border); border-radius: 8px; padding: 12px; overflow-x: auto; }
-  .g-node { cursor: pointer; transition: opacity 0.14s; }
-  .g-edge { fill: none; transition: stroke-opacity 0.14s, stroke-width 0.14s; }
+  .g-node { cursor: pointer; }
+  .g-edge { fill: none; }
   .graph-insp { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; max-height: 540px; overflow-y: auto; }
 
-  /* MODULE C: 2027 RISK & EXPORT MATRIX */
+  /* MODULE C: 6x6 RISK MATRIX */
   .mx-tbl { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-  .mx-tbl th { padding: 10px; font-family: var(--mono); font-size: 10px; text-transform: uppercase; color: var(--muted); background: var(--elevated); border-bottom: 1px solid var(--border); text-align: center; }
+  .mx-tbl th { padding: 9px 8px; font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; color: var(--muted); background: var(--elevated); border-bottom: 1px solid var(--border); text-align: center; }
   .mx-tbl th:first-child { text-align: left; }
-  .mx-tbl td { padding: 12px 10px; border: 1px solid var(--border); text-align: center; font-family: var(--mono); cursor: pointer; transition: outline 0.1s; }
-  .mx-tbl td:first-child { text-align: left; font-family: var(--sans); font-weight: 600; color: var(--text-hi); background: #0C1017; cursor: default; }
+  .mx-tbl td { padding: 10px 8px; border: 1px solid var(--border); text-align: center; font-family: var(--mono); cursor: pointer; }
+  .mx-tbl td:first-child { text-align: left; font-family: var(--sans); font-weight: 600; font-size: 11.8px; color: var(--text-hi); background: #0C1017; cursor: default; white-space: nowrap; }
   .mx-cell:hover { outline: 2px solid var(--accent-hi); outline-offset: -2px; }
   .mx-cell.active { outline: 2px solid var(--accent); outline-offset: -2px; }
-  .mx-cnt { font-size: 17px; font-weight: 700; color: var(--text-hi); }
-  .mx-lvl { font-size: 8.5px; letter-spacing: 0.06em; margin-top: 2px; }
+  .mx-cnt { font-size: 16px; font-weight: 700; color: var(--text-hi); }
+  .mx-lvl { font-size: 8.2px; letter-spacing: 0.06em; margin-top: 2px; }
 
   /* FLOATING MULTI-SELECT BAR */
   .sel-bar {
@@ -300,21 +324,18 @@
   .drawer { width: min(620px, 95vw); height: 100%; background: var(--surface); border-left: 1px solid var(--border-hi); display: flex; flex-direction: column; }
   .ad-drawer { width: min(760px, 96vw); height: 100%; background: var(--surface); border-left: 1px solid var(--border-hi); display: flex; flex-direction: column; }
   .modal-wrap { align-items: center; justify-content: center; padding: 20px; }
-  .modal-box { width: min(860px, 96vw); max-height: 90vh; background: var(--surface); border: 1px solid var(--border-hi); border-radius: 9px; display: flex; flex-direction: column; overflow: hidden; }
+  .modal-box { width: min(880px, 96vw); max-height: 90vh; background: var(--surface); border: 1px solid var(--border-hi); border-radius: 9px; display: flex; flex-direction: column; overflow: hidden; }
   .modal-hd { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--elevated); }
   .modal-hd h2 { font-size: 14.5px; font-weight: 650; color: var(--text-hi); }
   .modal-bd { flex: 1; overflow-y: auto; padding: 14px 16px; }
-  .tbl { width: 100%; border-collapse: collapse; text-align: left; font-size: 11.5px; }
-  .tbl th { padding: 7px 9px; font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--border); }
-  .tbl td { padding: 8px 9px; border-bottom: 1px solid #18202D; }
 
   .exp-wrap { position: relative; }
-  .exp-menu { position: absolute; right: 0; top: 34px; min-width: 235px; background: var(--elevated); border: 1px solid var(--border-hi); border-radius: 7px; padding: 4px; display: none; flex-direction: column; z-index: 95; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.7); }
+  .exp-menu { position: absolute; right: 0; top: 34px; min-width: 240px; background: var(--elevated); border: 1px solid var(--border-hi); border-radius: 7px; padding: 4px; display: none; flex-direction: column; z-index: 95; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.7); }
   .exp-menu.open { display: flex; }
   .exp-menu button { background: transparent; border: none; text-align: left; padding: 7px 9px; font-size: 12px; color: var(--text); border-radius: 4px; cursor: pointer; }
   .exp-menu button:hover { background: var(--hover); color: var(--text-hi); }
 
-  /* PRINT MEMO / NOTE CODIR */
+  /* PRINT MEMO */
   .memo-sheet { width: min(980px, 96vw); max-height: 92vh; overflow-y: auto; background: #FFFFFF; color: #0F172A; border-radius: 8px; padding: 26px 30px; }
   .br-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; border-bottom: 2px solid #0F172A; padding-bottom: 11px; margin-bottom: 14px; }
   .br-kicker { font-family: var(--mono); font-size: 9.5px; font-weight: 700; color: #2563EB; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -326,7 +347,7 @@
   .br-btn { padding: 5px 11px; border-radius: 5px; border: 1px solid #0F172A; background: #0F172A; color: #FFFFFF; font-size: 11.5px; font-weight: 600; cursor: pointer; }
   .br-btn.alt { background: #FFFFFF; color: #0F172A; }
 
-  /* APPLY DESK STYLES */
+  /* APPLY DESK */
   .ad-tabs { display: flex; gap: 4px; padding: 9px 16px 0; border-bottom: 1px solid var(--border); background: #0B0E14; }
   .ad-tab { padding: 7px 11px; background: transparent; border: none; border-bottom: 2px solid transparent; color: var(--muted); font-size: 12px; cursor: pointer; }
   .ad-tab.active { color: var(--text-hi); border-bottom-color: var(--accent); font-weight: 600; }
@@ -352,10 +373,11 @@
     .memo-sheet { width: 100%; max-height: none; padding: 0; }
     .no-print { display: none !important; }
   }
-  @media (max-width: 1180px) {
+  @media (max-width: 1220px) {
     .ent-layout, .graph-layout { grid-template-columns: 1fr; }
     .ent-grid { grid-template-columns: 1fr; }
-    .ms-grid { grid-template-columns: repeat(2, 1fr); }
+    .ms-grid { grid-template-columns: repeat(3, 1fr); }
+    .db-kpis { grid-template-columns: repeat(3, 1fr); }
     .insights-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 1024px) {
@@ -365,14 +387,15 @@
     .sidebar.mob-open { transform: translateX(0); }
     .workspace { grid-template-columns: 1fr; }
     .list-pane { border-right: none; }
-    .sig-row { grid-template-columns: 20px 20px 1fr; padding: 11px 12px; }
+    .sig-row { grid-template-columns: 20px 20px 1fr; padding: 10px 12px; }
     .sig-right { grid-column: 3; flex-direction: row; align-items: center; flex-wrap: wrap; min-width: 0; margin-top: 3px; }
     .dossier { display: none; position: fixed; inset: 0; top: 0; height: 100vh; z-index: 145; }
     .dossier.mob-open { display: flex; }
     .mob-back-btn { display: inline-flex; }
     .ms-grid { grid-template-columns: 1fr; }
+    .db-kpis { grid-template-columns: repeat(2, 1fr); }
     .mod-wrap { padding: 14px 12px 32px; }
-    .mx-tbl { font-size: 10.5px; }
+    .mx-tbl { font-size: 10px; }
   }
 </style>
 </head>
@@ -386,7 +409,7 @@
         <path d="M5 12H19M12 5V19" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round"/>
         <circle cx="12" cy="12" r="3" fill="#080A0F" stroke="#F3F5F8" stroke-width="1.5"/>
       </svg>
-      <div class="brand-title">EU–FR Defense &amp; Tech Monitor</div>
+      <div class="brand-title">EuroStrat Intelligence Monitor</div>
     </div>
   </div>
 
@@ -402,11 +425,13 @@
       <button class="btn btn-primary" id="exp-toggle"><span data-i18n="btn_export">Export</span> ▾</button>
       <div class="exp-menu" id="exp-menu">
         <button id="exp-csv" data-i18n="exp_csv">Filtered feed (.csv)</button>
+        <button id="exp-full-csv" data-i18n="exp_full_csv">Full DB (.csv)</button>
+        <button id="exp-full-json" data-i18n="exp_full_json">Full DB (.json)</button>
         <button id="exp-sl-csv" data-i18n="exp_sl_csv">Shortlist (.csv)</button>
         <button id="exp-memo" data-i18n="exp_memo">Intelligence Memo Builder</button>
       </div>
     </div>
-    <button class="status-pill" id="open-sources"><span class="status-dot"></span><span id="api-status-lbl">14/14 APIs</span></button>
+    <button class="status-pill" id="open-sources"><span class="status-dot"></span><span id="api-status-lbl">25/25 APIs</span></button>
   </div>
 </header>
 
@@ -489,14 +514,27 @@
 <script src="data.js"></script>
 <script>
 (() => {
-  const SIGNALS = (window.SIGNAL_RADAR_DATA && window.SIGNAL_RADAR_DATA.signals) || [];
-  const STATS = (window.SIGNAL_RADAR_DATA && window.SIGNAL_RADAR_DATA.stats) || {};
-  const EDITORIAL = (window.SIGNAL_RADAR_DATA && window.SIGNAL_RADAR_DATA.editorial) || null;
+  const DATA = window.SIGNAL_RADAR_DATA || {};
+  const SIGNALS = DATA.signals || [];
+  const STATS = DATA.stats || {};
+  const ORGS = DATA.organizations || STATS.organizations || [];
+  const RUN_LOGS = DATA.run_logs || STATS.run_logs || [];
+  const DB_STATS = DATA.db_stats || STATS.db_stats || {};
+  const EDITORIAL = DATA.editorial || null;
   const REF_DATE = STATS.reference_date || new Date().toISOString().slice(0, 10);
+
+  const ALL_SECTORS = [
+    "Defense & Space",
+    "AI, Cyber & Digital Policy",
+    "Semiconductors & Critical Tech",
+    "Energy, Nuclear & Industry",
+    "Trade, Sanctions & Geopolitics",
+    "Health, Agri & Public Affairs",
+  ];
 
   const LANG_KEY = "defmonitor_v4_lang";
   const SL_KEY = "defmonitor_v4_shortlist";
-  const WL_KEY = "defmonitor_v5_watchlists";
+  const WL_KEY = "defmonitor_v6_watchlists";
   const AD_KEY = "defmonitor_v4_apply_vault";
 
   let lang = localStorage.getItem(LANG_KEY) || "en";
@@ -506,7 +544,7 @@
   let analystDismissed = false;
   let showInsights = window.innerWidth > 960;
 
-  let activeView = "procurement"; // procurement | awards | regulatory | entities | graph | matrix
+  let activeView = "procurement"; // procurement | awards | regulatory | entities | graph | matrix | database
   let selectedId = null;
   let activeEntityKey = null;
   let activeGraphNode = null;
@@ -514,28 +552,43 @@
   let slStageFilter = "ALL";
   let entSearch = "";
 
+  // Module 04 (Database Explorer) state
+  let dbSubTab = "signals"; // signals | orgs | etl
+  let dbSearch = "";
+  let dbSector = "ALL";
+  let dbSource = "ALL";
+  let dbLifecycle = "ALL";
+  let dbPage = 1;
+  const DB_PAGE_SIZE = 50;
+  let orgSearch = "";
+
   const DEFAULT_WATCHLISTS = [
-    { id: "wl_edf10", name: "EDF / EDIP ≥ €10M", builtin: true, view: "procurement", f: { q: "EDF", valMin: 10000000 } },
-    { id: "wl_us_exp", name: "U.S. BIS & ITAR", builtin: true, view: "regulatory", f: { sourceGroup: "US_EXPORT" } },
-    { id: "wl_sov_def", name: "Sovereign Defense", builtin: true, view: "procurement", f: { sector: "Defense & Dual-Use", sovOnly: true, openOnly: true } },
+    { id: "wl_def_space", name: "Defense & Space (EDF/ITAR)", builtin: true, view: "all", f: { sector: "Defense & Space" } },
+    { id: "wl_ai_cyber", name: "AI, Cyber & Digital Policy", builtin: true, view: "all", f: { sector: "AI, Cyber & Digital Policy" } },
+    { id: "wl_semis", name: "Semis & Critical Tech", builtin: true, view: "all", f: { sector: "Semiconductors & Critical Tech" } },
+    { id: "wl_energy", name: "Energy, Nuclear & Industry", builtin: true, view: "all", f: { sector: "Energy, Nuclear & Industry" } },
+    { id: "wl_trade", name: "Trade, Sanctions & Macro", builtin: true, view: "all", f: { sector: "Trade, Sanctions & Geopolitics" } },
+    { id: "wl_health", name: "Health, Agri & FR/EU Law", builtin: true, view: "all", f: { sector: "Health, Agri & Public Affairs" } },
     { id: "wl_awd5", name: "Awards ≥ €5M", builtin: true, view: "awards", f: { valMin: 5000000 } },
   ];
   let customWatchlists = JSON.parse(localStorage.getItem(WL_KEY) || "[]");
 
   const filters = {
     q: "", sector: "ALL", country: "ALL", source: "ALL", sourceGroup: "",
-    horizon: "ALL", sovOnly: false, valOnly: false, openOnly: false, slOnly: false,
+    sovOnly: false, valOnly: false, openOnly: false, slOnly: false,
     valMin: 0, sort: "priority",
   };
 
   const I18N = {
     en: {
-      sb_feeds: "Live Feeds", sb_intel: "Intelligence Modules", sb_wl: "Saved Watchlists", sb_tools: "Analyst Tools",
-      v_procurement: "Procurement & Grants", v_awards: "Contract Awards", v_regulatory: "Regulatory & Export",
-      v_entities: "Entities & Primes", v_graph: "Relationship Graph", v_matrix: "2027 Risk Matrix",
+      sb_feeds: "Live Feeds", sb_intel: "Intelligence Modules", sb_wl: "Cross-Sector Watchlists", sb_tools: "Analyst Tools",
+      v_procurement: "Procurement & Grants", v_awards: "Contract Awards", v_regulatory: "Policy, Reg & Export",
+      v_entities: "Entities & Primes", v_graph: "Relationship Graph", v_matrix: "2027 Risk Matrix (6×6)",
+      v_database: "Database Explorer & ETL",
       btn_memo: "Memo Builder", btn_shortlist: "Shortlist", btn_sources: "Sources & APIs", btn_portfolio: "Portfolio ↗",
-      btn_export: "Export", exp_csv: "Filtered feed (.csv)", exp_sl_csv: "Shortlist (.csv)", exp_memo: "Intelligence Memo Builder",
-      tel_open: "open", tel_disclosed: "disclosed", tel_awards: "awards", tel_reg: "reg & export",
+      btn_export: "Export", exp_csv: "Filtered feed (.csv)", exp_full_csv: "Full SQLite DB (.csv)",
+      exp_full_json: "Full SQLite DB (.json)", exp_sl_csv: "Shortlist (.csv)", exp_memo: "Intelligence Memo Builder",
+      tel_db: "DB", tel_open: "open", tel_disclosed: "disclosed", tel_orgs: "DINUM orgs",
       search_ph: "Filter title, authority, winner, entity, CPV…", jur_all: "All CC", src_all: "All Sources",
       sec_all: "All Sectors", sort_priority: "High-impact open", sort_deadline: "Soonest deadline",
       sort_value: "Highest value (€)", sort_recent: "Most recent", sort_source: "Source",
@@ -544,23 +597,26 @@
       hide_ins: "Hide insights", show_ins: "Insights", analyst_lbl: "Analyst Take",
       sov_badge: "Sovereign", undisclosed: "Undisclosed", no_deadline: "No fixed deadline",
       open_badge: "OPEN", award_badge: "AWARDED", winner_lbl: "Awarded Winner",
-      f_auth: "Authority / Issuer", f_sec: "Sector", f_val: "Disclosed Value", f_proc: "Procedure / Type",
-      f_pub: "Published", f_dl: "Deadline", f_dur: "Duration / Lots", f_cpv: "CPV Code",
+      f_auth: "Authority / Issuer", f_sec: "Vertical", f_val: "Disclosed Value", f_proc: "Procedure / Type",
+      f_pub: "Published", f_dl: "Deadline", f_dur: "Duration", f_cpv: "CPV Code", f_lead: "Bid Window",
       sec_ent: "Entities & Programs", sec_sum: "Official Summary", sec_qual: "Qualification (Local)",
       btn_notice: "Open Official Notice ↗", btn_add_sl: "+ Shortlist", btn_in_sl: "★ Shortlisted",
-      btn_md: "Brief (.md)", btn_copy: "Copy Citation", sl_title: "Shortlist & Qualification",
+      btn_copy: "Copy Citation", sl_title: "Shortlist & Qualification",
       src_title: "Sources, Methodology & API Status",
-      ent_title: "Entity & Prime Contractor Profiles", ent_desc: "Consolidated exposure across sovereign authorities, EU programmes, export-control regimes, and awarded primes.",
-      gr_title: "Institutional Relationship Graph", gr_desc: "Hover any node to isolate its subgraph. Click to inspect linked tenders, awards, and export rules.",
-      mx_title: "2027 Compliance & Export Exposure Matrix", mx_desc: "Click any sector × regime cell to inspect live evidence and statutory 2027 milestones.",
+      ent_title: "Entity, Authority & Corporate Profiles", ent_desc: "Consolidated exposure across sovereign authorities, EU/US/CH/UK programmes, and DINUM-verified French contractors.",
+      gr_title: "Cross-Sector Relationship Graph", gr_desc: "Click any node to isolate linked issuers, regulatory regimes, and verticals across the 25-API anthology.",
+      mx_title: "2027 Cross-Sector Compliance & Export Matrix", mx_desc: "6 verticals × 6 regulatory & procurement regimes. Click any cell to inspect live evidence.",
+      db_title: "Database Explorer & ETL Audit", db_desc: "Cumulative SQLite repository backing the live monitor — paginated corpus, DINUM corporate directory & ETL run log.",
     },
     fr: {
-      sb_feeds: "Flux en direct", sb_intel: "Modules d’analyse", sb_wl: "Watchlists", sb_tools: "Outils analyste",
-      v_procurement: "Marchés & Subventions", v_awards: "Attributions", v_regulatory: "Réglementaire & Export",
-      v_entities: "Acteurs & Primes", v_graph: "Graphe relationnel", v_matrix: "Matrice Risque 2027",
+      sb_feeds: "Flux en direct", sb_intel: "Modules d’analyse", sb_wl: "Watchlists sectorielles", sb_tools: "Outils analyste",
+      v_procurement: "Marchés & Subventions", v_awards: "Attributions", v_regulatory: "Politiques, Réglem. & Export",
+      v_entities: "Acteurs & Entreprises", v_graph: "Graphe relationnel", v_matrix: "Matrice Risque 2027 (6×6)",
+      v_database: "Base SQLite & ETL",
       btn_memo: "Note d’Intelligence", btn_shortlist: "Suivi", btn_sources: "Sources & API", btn_portfolio: "Portfolio ↗",
-      btn_export: "Exporter", exp_csv: "Flux filtré (.csv)", exp_sl_csv: "Suivi (.csv)", exp_memo: "Générateur Note d’Intel",
-      tel_open: "ouverts", tel_disclosed: "publiés", tel_awards: "attributions", tel_reg: "réglem. & export",
+      btn_export: "Exporter", exp_csv: "Flux filtré (.csv)", exp_full_csv: "Base complète (.csv)",
+      exp_full_json: "Base complète (.json)", exp_sl_csv: "Suivi (.csv)", exp_memo: "Générateur Note d’Intel",
+      tel_db: "base", tel_open: "ouverts", tel_disclosed: "publiés", tel_orgs: "orgs DINUM",
       search_ph: "Filtrer titre, acheteur, lauréat, entité, CPV…", jur_all: "Tous pays", src_all: "Toutes sources",
       sec_all: "Tous secteurs", sort_priority: "Enjeux prioritaires", sort_deadline: "Échéance proche",
       sort_value: "Montant (€)", sort_recent: "Plus récent", sort_source: "Source",
@@ -569,28 +625,87 @@
       hide_ins: "Masquer", show_ins: "Synthèses", analyst_lbl: "Lecture de la semaine",
       sov_badge: "Souverain", undisclosed: "Non communiqué", no_deadline: "Sans échéance fixe",
       open_badge: "OUVERT", award_badge: "ATTRIBUÉ", winner_lbl: "Lauréat attribué",
-      f_auth: "Autorité / Émetteur", f_sec: "Secteur", f_val: "Montant publié", f_proc: "Procédure / Type",
-      f_pub: "Publication", f_dl: "Échéance", f_dur: "Durée / Lots", f_cpv: "Code CPV",
+      f_auth: "Autorité / Émetteur", f_sec: "Verticale", f_val: "Montant publié", f_proc: "Procédure / Type",
+      f_pub: "Publication", f_dl: "Échéance", f_dur: "Durée", f_cpv: "Code CPV", f_lead: "Délai réponse",
       sec_ent: "Entités & programmes", sec_sum: "Résumé officiel", sec_qual: "Qualification (locale)",
       btn_notice: "Ouvrir l’avis officiel ↗", btn_add_sl: "+ Suivre", btn_in_sl: "★ Suivi",
-      btn_md: "Fiche (.md)", btn_copy: "Copier", sl_title: "Suivi & Qualification",
+      btn_copy: "Copier", sl_title: "Suivi & Qualification",
       src_title: "Sources, Méthodologie & Statut API",
-      ent_title: "Fiches Acteurs, Autorités & Primes", ent_desc: "Exposition consolidée des autorités souveraines, programmes UE, régimes export et lauréats.",
-      gr_title: "Graphe relationnel institutionnel", gr_desc: "Survolez un nœud pour isoler ses liens. Cliquez pour inspecter les avis, attributions et règles associés.",
-      mx_title: "Matrice d’exposition Conformité & Export 2027", mx_desc: "Cliquez une cellule secteur × régime pour afficher les preuves live et les jalons 2027.",
+      ent_title: "Fiches Acteurs, Autorités & Entreprises", ent_desc: "Exposition consolidée des autorités publiques, régimes UE/US/UK/CH et entreprises enrichies DINUM.",
+      gr_title: "Graphe relationnel multi-sectoriel", gr_desc: "Cliquez un nœud pour isoler les émetteurs, régimes réglementaires et verticales liés.",
+      mx_title: "Matrice d’exposition Conformité & Export 2027", mx_desc: "6 verticales × 6 régimes réglementaires et marchés. Cliquez une cellule pour afficher les preuves live.",
+      db_title: "Explorateur Base SQLite & Journal ETL", db_desc: "Dépôt cumulatif SQLite du monitor — corpus paginé, annuaire DINUM enrichi et historique d’exécution ETL.",
     },
   };
   const t = (k) => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
   const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const daysTo = (d) => d ? Math.round((new Date(d + "T00:00:00Z") - new Date(REF_DATE + "T00:00:00Z")) / 86400000) : null;
   const isOpen = (s) => { const d = daysTo(s.deadline); return d !== null && d >= 0 && (s.notice_kind === "TENDER" || s.notice_kind === "FUNDING"); };
-  const fmtEur = (n) => { if (!n || n <= 0) return "—"; if (n >= 1e9) return `€${(n / 1e9).toFixed(2)}B`; if (n >= 1e6) return `€${(n / 1e6).toFixed(1)}M`; return `€${Math.round(n / 1e3)}k`; };
+  const fmtEur = (n) => { if (n == null || n <= 0) return "—"; if (n >= 1e9) return `€${(n / 1e9).toFixed(2)}B`; if (n >= 1e6) return `€${(n / 1e6).toFixed(1)}M`; return `€${Math.round(n / 1e3)}k`; };
+  const fmtSignedEur = (n) => { if (n == null || n === 0) return "—"; const abs = Math.abs(n); const s = n < 0 ? "-" : ""; if (abs >= 1e9) return `${s}€${(abs / 1e9).toFixed(2)}B`; if (abs >= 1e6) return `${s}€${(abs / 1e6).toFixed(1)}M`; return `${s}€${Math.round(abs / 1e3)}k`; };
+  const normKey = (str) => String(str || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
   const toast = (m) => { const el = document.getElementById("toast"); el.textContent = m; el.classList.add("show"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 1600); };
   const saveSL = () => localStorage.setItem(SL_KEY, JSON.stringify(shortlist));
   const inSL = (id) => Object.prototype.hasOwnProperty.call(shortlist, id);
-  const srcPillCls = (src) => src === "EU_FUNDING" ? "p-grant" : (src === "BOAMP_AWARD" || src === "TED_AWARD" || src === "DECP_FR") ? "p-award" : (src === "US_BIS" || src === "US_ITAR_DOD") ? "p-bis" : (src === "EURLEX" || src === "EUROPARL" || src === "EC_PRESS") ? "p-reg" : src === "CERT_FR" ? "p-warn" : "p-src";
+
+  const srcPillCls = (src) =>
+    src === "EU_FUNDING" ? "p-grant"
+    : ["BOAMP_AWARD", "TED_AWARD", "DECP_FR"].includes(src) ? "p-award"
+    : ["US_BIS", "US_ITAR_DOD", "US_OFAC_USTR"].includes(src) ? "p-bis"
+    : ["EURLEX", "EUROPARL", "EC_PRESS", "SENAT_FR", "VIE_PUBLIQUE", "GOV_UK", "SWISS_FED"].includes(src) ? "p-reg"
+    : ["CERT_FR", "CISA_KEV", "CNIL_FR"].includes(src) ? "p-warn"
+    : "p-src";
+
+  const lcPillCls = (lc) =>
+    lc === "OPEN" ? "p-open"
+    : lc === "CLOSING_SOON" ? "p-alert"
+    : lc === "AWARDED" ? "p-award"
+    : lc === "ACTIVE_RULE" ? "p-reg"
+    : lc === "CLOSED" ? "p-src"
+    : "p-ent";
+
+  // Match French winner against DINUM registry (exact SIREN first, then normalized org_key)
+  const orgBySiren = new Map();
+  const orgByKey = new Map();
+  ORGS.forEach((o) => {
+    if (o.siren) orgBySiren.set(o.siren, o);
+    if (o.org_key) orgByKey.set(o.org_key, o);
+    if (o.legal_name) orgByKey.set(normKey(o.legal_name), o);
+  });
+  function findOrgForWinner(winnerName, winnerSiret) {
+    if (winnerSiret) {
+      const s9 = String(winnerSiret).replace(/\D/g, "").slice(0, 9);
+      if (s9.length === 9 && orgBySiren.has(s9)) return orgBySiren.get(s9);
+    }
+    if (!winnerName) return null;
+    const first = String(winnerName).replace(/\(\+\d+\)/g, "").split(/\s+\/\s+/)[0].trim();
+    const k = normKey(first);
+    if (orgByKey.has(k)) return orgByKey.get(k);
+    return null;
+  }
+
+  function renderDinumCard(org) {
+    if (!org) return "";
+    const execs = (org.executives || []).map((e) => `${esc(e.name)}${e.role ? ` (${esc(e.role)})` : ""}`).join(" · ");
+    return `<div class="dinum-card">
+      <div class="dinum-hd">
+        <span class="dinum-title">DINUM Corporate Registry · ${esc(org.match_method || "VERIFIED")}</span>
+        ${org.registry_url ? `<a class="btn btn-subtle btn-sm" href="${esc(org.registry_url)}" target="_blank" rel="noopener">SIREN ${esc(org.siren)} ↗</a>` : `<span class="num" style="font-size:10px;">${esc(org.siren)}</span>`}
+      </div>
+      <div style="font-size:12.5px;font-weight:650;color:var(--text-hi);margin-bottom:7px;">${esc(org.legal_name || org.raw_name)}</div>
+      <div class="dinum-grid">
+        <div><div class="dinum-k">Revenue (CA${org.latest_fin_year ? ` ${esc(org.latest_fin_year)}` : ""})</div><div class="dinum-v num" style="color:${org.revenue_eur ? "#34D399" : "var(--muted)"};">${org.revenue_eur ? fmtEur(org.revenue_eur) : t("undisclosed")}</div></div>
+        <div><div class="dinum-k">Net Income</div><div class="dinum-v num" style="color:${org.net_income_eur != null ? (org.net_income_eur >= 0 ? "#34D399" : "#F87171") : "var(--muted)"};">${org.net_income_eur != null ? fmtSignedEur(org.net_income_eur) : t("undisclosed")}</div></div>
+        <div><div class="dinum-k">Headcount (INSEE)</div><div class="dinum-v">${esc(org.headcount_band || "—")}</div></div>
+        <div><div class="dinum-k">NAF / HQ</div><div class="dinum-v">${esc(org.naf_code || "—")}${org.hq_city ? ` · ${esc(org.hq_city)}` : ""}${org.hq_dept ? ` (${esc(org.hq_dept)})` : ""}</div></div>
+        ${org.founded_date ? `<div><div class="dinum-k">Founded</div><div class="dinum-v num">${esc(org.founded_date)}</div></div>` : ""}
+        ${execs ? `<div style="grid-column:1/-1;"><div class="dinum-k">Key Executives</div><div class="dinum-v" style="font-weight:500;font-size:10.8px;">${execs}</div></div>` : ""}
+      </div>
+    </div>`;
+  }
 
   function viewSignals(view) {
+    if (view === "all") return SIGNALS;
     if (view === "procurement") return SIGNALS.filter((s) => s.notice_kind === "TENDER" || s.notice_kind === "FUNDING");
     if (view === "awards") return SIGNALS.filter((s) => s.notice_kind === "AWARD");
     return SIGNALS.filter((s) => s.notice_kind === "EXPORT_CONTROL" || s.notice_kind === "REGULATORY" || s.notice_kind === "INSTITUTIONAL");
@@ -601,14 +716,14 @@
       if (f.sector && f.sector !== "ALL" && s.sector !== f.sector) return false;
       if (f.country && f.country !== "ALL" && s.country !== f.country) return false;
       if (f.source && f.source !== "ALL" && s.source !== f.source) return false;
-      if (f.sourceGroup === "US_EXPORT" && s.source !== "US_BIS" && s.source !== "US_ITAR_DOD") return false;
+      if (f.sourceGroup === "US_EXPORT" && !["US_BIS", "US_ITAR_DOD", "US_OFAC_USTR"].includes(s.source)) return false;
       if (f.sovOnly && !s.is_sovereign_buyer) return false;
       if (f.valOnly && !s.value_display) return false;
       if (f.valMin && (s.value_eur || 0) < f.valMin) return false;
       if (f.openOnly && !isOpen(s)) return false;
       if (f.slOnly && !inSL(s.id)) return false;
       if (f.q) {
-        const hay = `${s.id} ${s.title} ${s.buyer} ${s.winner || ""} ${s.sector} ${s.country} ${s.procedure_type || ""} ${(s.entities || []).join(" ")}`.toLowerCase();
+        const hay = `${s.id} ${s.title} ${s.buyer} ${s.winner || ""} ${s.sector} ${s.country} ${s.procedure_type || ""} ${s.cpv_code || ""} ${s.cpv_label || ""} ${(s.entities || []).join(" ")}`.toLowerCase();
         if (!hay.includes(f.q.toLowerCase())) return false;
       }
       return true;
@@ -635,41 +750,40 @@
     return list;
   }
 
-  // ENTITY PROFILES AGGREGATOR
+  // ENTITY PROFILES AGGREGATOR (including DINUM enriched French contractors)
   function buildEntityProfiles() {
     const map = new Map();
-    const upsert = (key, name, type) => {
-      if (!map.has(key)) map.set(key, { key, name, type, items: [], eur: 0, awards: 0, open: 0, sectors: {} });
-      return map.get(key);
+    const upsert = (key, name, type, org = null) => {
+      if (!map.has(key)) map.set(key, { key, name, type, org, items: [], eur: 0, awards: 0, open: 0 });
+      const entry = map.get(key);
+      if (org && !entry.org) entry.org = org;
+      return entry;
     };
     SIGNALS.forEach((s) => {
       (s.entities || []).forEach((ent) => {
-        const typ = /Thales|KNDS|Heliaq|INEO|Airbus|Safran/.test(ent) ? "Prime Contractor"
-          : /BIS|ITAR|DFARS|ANSSI/.test(ent) ? "Regulatory / Cyber"
-          : /EDF|Horizon|Digital|France 2030/.test(ent) ? "Programme"
-          : "Authority / Domain";
+        const typ = /Thales|KNDS|Heliaq|INEO|Airbus|Safran|Naval|Dassault|MBDA|Air Liquide|Veolia|Schneider|EDF \/ Engie|Eutelsat|LVMH/.test(ent) ? "Prime / Corporate"
+          : /BIS|ITAR|DFARS|OFAC|USTR|ANSSI|CISA|CNIL|EMA|IAEA/.test(ent) ? "Regulatory / Agency"
+          : /EDF \/ EDIP|Horizon|Digital|France 2030|ASML/.test(ent) ? "Programme"
+          : "Authority / Regime";
         const p = upsert(ent, ent, typ);
         if (!p.items.some((x) => x.id === s.id)) {
-          p.items.push(s);
-          p.eur += s.value_eur || 0;
+          p.items.push(s); p.eur += s.value_eur || 0;
           if (s.notice_kind === "AWARD") p.awards += 1;
           if (isOpen(s)) p.open += 1;
-          p.sectors[s.sector] = (p.sectors[s.sector] || 0) + 1;
         }
       });
-      if (s.buyer && /European Commission|U\.S\. Bureau|U\.S\. Department|ANSSI|European Parliament|DSNA|DGAP|CNRS|Ministère des armées/i.test(s.buyer)) {
-        const bKey = s.buyer.split("—")[0].trim();
-        const p = upsert(`B:${bKey}`, bKey, "Sovereign Authority");
-        if (!p.items.some((x) => x.id === s.id)) {
-          p.items.push(s);
-          p.eur += s.value_eur || 0;
-          if (s.notice_kind === "AWARD") p.awards += 1;
-          if (isOpen(s)) p.open += 1;
-          p.sectors[s.sector] = (p.sectors[s.sector] || 0) + 1;
+      if (s.notice_kind === "AWARD" && s.winner) {
+        const org = findOrgForWinner(s.winner, s.winner_siret);
+        if (org) {
+          const k = `ORG:${org.siren}`;
+          const p = upsert(k, org.legal_name || org.raw_name, "DINUM Contractor", org);
+          if (!p.items.some((x) => x.id === s.id)) {
+            p.items.push(s); p.eur += s.value_eur || 0; p.awards += 1;
+          }
         }
       }
     });
-    return [...map.values()].filter((x) => x.items.length >= 1).sort((a, b) => (b.items.length - a.items.length) || (b.eur - a.eur));
+    return [...map.values()].filter((x) => x.items.length >= 1).sort((a, b) => (b.org ? 1 : 0) - (a.org ? 1 : 0) || (b.items.length - a.items.length) || (b.eur - a.eur));
   }
 
   function renderTopBar() {
@@ -677,19 +791,18 @@
     const okCount = health.filter((h) => h.status === "OK").length;
     const sp = document.getElementById("open-sources");
     sp.classList.toggle("degraded", okCount < health.length);
-    document.getElementById("api-status-lbl").textContent = `${okCount}/${health.length || 14} APIs`;
+    document.getElementById("api-status-lbl").textContent = `${okCount}/${health.length || 25} APIs`;
     document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
     document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
 
     document.getElementById("tb-telemetry").innerHTML = `
+      <span><strong>${SIGNALS.length}</strong> ${t("tel_db")}</span><span>·</span>
       <span><strong>${SIGNALS.filter(isOpen).length}</strong> ${t("tel_open")}</span><span>·</span>
       <span><strong>${fmtEur(STATS.disclosed_value_eur_total)}</strong> ${t("tel_disclosed")}</span><span>·</span>
-      <span><strong>${SIGNALS.filter((s) => s.notice_kind === "AWARD").length}</strong> ${t("tel_awards")}</span><span>·</span>
-      <span><strong>${SIGNALS.filter((s) => s.notice_kind === "EXPORT_CONTROL" || s.notice_kind === "REGULATORY").length}</strong> ${t("tel_reg")}</span><span>·</span>
+      <span><strong>${ORGS.length}</strong> ${t("tel_orgs")}</span><span>·</span>
       <span class="num">${REF_DATE} · Daily 07:00 CET</span>
     `;
-    const sb = document.getElementById("sel-bar");
-    sb.classList.toggle("show", memoSel.size > 0);
+    document.getElementById("sel-bar").classList.toggle("show", memoSel.size > 0);
     document.getElementById("sel-bar-cnt").textContent = memoSel.size;
   }
 
@@ -708,6 +821,7 @@
         <button class="sb-item ${activeView === "entities" ? "active" : ""}" data-sv="entities"><span>${t("v_entities")}</span><span class="sb-cnt">${profiles.length}</span></button>
         <button class="sb-item ${activeView === "graph" ? "active" : ""}" data-sv="graph"><span>${t("v_graph")}</span></button>
         <button class="sb-item ${activeView === "matrix" ? "active" : ""}" data-sv="matrix"><span>${t("v_matrix")}</span></button>
+        <button class="sb-item ${activeView === "database" ? "active" : ""}" data-sv="database"><span>${t("v_database")}</span><span class="sb-cnt">${SIGNALS.length}</span></button>
       </div>
       <div>
         <div class="sb-group-title">${t("sb_wl")}</div>
@@ -735,7 +849,7 @@
       const w = wls.find((x) => x.id === b.dataset.wl);
       if (!w) return;
       document.getElementById("sidebar").classList.remove("mob-open");
-      Object.assign(filters, { q: "", sector: "ALL", country: "ALL", source: "ALL", sourceGroup: "", horizon: "ALL", sovOnly: false, valOnly: false, openOnly: false, slOnly: false, valMin: 0 }, w.f);
+      Object.assign(filters, { q: "", sector: "ALL", country: "ALL", source: "ALL", sourceGroup: "", sovOnly: false, valOnly: false, openOnly: false, slOnly: false, valMin: 0 }, w.f);
       switchView(w.view, true);
     }));
     document.querySelectorAll("[data-wl-del]").forEach((b) => b.addEventListener("click", () => {
@@ -752,6 +866,7 @@
     if (activeView === "entities") return renderEntitiesView();
     if (activeView === "graph") return renderGraphView();
     if (activeView === "matrix") return renderMatrixView();
+    if (activeView === "database") return renderDatabaseView();
     return renderFeedView();
   }
 
@@ -762,7 +877,6 @@
     if (list.length && !list.some((s) => s.id === selectedId)) selectedId = list[0].id;
     const edText = EDITORIAL && !analystDismissed ? (EDITORIAL[lang] || EDITORIAL.en || "") : "";
 
-    // Insights HTML
     let insHtml = "";
     if (showInsights) {
       if (activeView === "regulatory") {
@@ -771,13 +885,13 @@
       } else {
         const secCounts = Object.entries(base.reduce((a, s) => { a[s.sector] = (a[s.sector] || 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]);
         const sMax = secCounts[0] ? secCounts[0][1] : 1;
-        const ccCounts = Object.entries(base.reduce((a, s) => { a[s.country] = (a[s.country] || 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]).slice(0, 4);
+        const ccCounts = Object.entries(base.reduce((a, s) => { a[s.country] = (a[s.country] || 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]).slice(0, 5);
         const cMax = ccCounts[0] ? ccCounts[0][1] : 1;
         const thirdCard = activeView === "awards"
-          ? `<div class="ins-card"><div class="ins-title">Top Disclosed Winners</div>${[...base].filter((s) => s.value_eur).sort((a, b) => b.value_eur - a.value_eur).slice(0, 4).map((s) => `<div class="bar-row" data-jump="${esc(s.id)}"><span class="bar-lbl">${esc(s.winner || s.buyer)}</span><span class="bar-val" style="color:#34D399;">${esc(s.value_display)}</span></div>`).join("")}</div>`
+          ? `<div class="ins-card"><div class="ins-title">Top Disclosed Winners</div>${[...base].filter((s) => s.value_eur).sort((a, b) => b.value_eur - a.value_eur).slice(0, 5).map((s) => `<div class="bar-row" data-jump="${esc(s.id)}"><span class="bar-lbl">${esc(s.winner || s.buyer)}</span><span class="bar-val" style="color:#34D399;">${esc(s.value_display)}</span></div>`).join("")}</div>`
           : `<div class="ins-card"><div class="ins-title">Submission Horizon</div>${[["≤ 14d", base.filter((s) => isOpen(s) && daysTo(s.deadline) <= 14).length, "alert"], ["15–30d", base.filter((s) => { const d = daysTo(s.deadline); return isOpen(s) && d > 14 && d <= 30; }).length, "warn"], ["31–60d", base.filter((s) => { const d = daysTo(s.deadline); return isOpen(s) && d > 30 && d <= 60; }).length, ""], ["60+ d", base.filter((s) => isOpen(s) && daysTo(s.deadline) > 60).length, "ok"]].map(([l, n, c]) => `<div class="bar-row"><span class="bar-lbl">${l}</span><span class="bar-val">${n}</span><div class="bar-track"><div class="bar-fill ${c}" style="width:${(n / Math.max(base.filter(isOpen).length, 1)) * 100}%"></div></div></div>`).join("")}</div>`;
         insHtml = `<div class="insights-grid">
-          <div class="ins-card"><div class="ins-title">By Sector</div>${secCounts.map(([k, n]) => `<div class="bar-row" data-isec="${esc(k)}"><span class="bar-lbl">${esc(k)}</span><span class="bar-val">${n}</span><div class="bar-track"><div class="bar-fill" style="width:${(n / sMax) * 100}%"></div></div></div>`).join("")}</div>
+          <div class="ins-card"><div class="ins-title">By Vertical</div>${secCounts.map(([k, n]) => `<div class="bar-row" data-isec="${esc(k)}"><span class="bar-lbl">${esc(k)}</span><span class="bar-val">${n}</span><div class="bar-track"><div class="bar-fill" style="width:${(n / sMax) * 100}%"></div></div></div>`).join("")}</div>
           <div class="ins-card"><div class="ins-title">By Jurisdiction</div>${ccCounts.map(([k, n]) => `<div class="bar-row" data-icc="${esc(k)}"><span class="bar-lbl">${esc(k)}</span><span class="bar-val">${n}</span><div class="bar-track"><div class="bar-fill" style="width:${(n / cMax) * 100}%"></div></div></div>`).join("")}</div>
           ${thirdCard}
         </div>`;
@@ -786,8 +900,8 @@
 
     const ccs = [...new Set(base.map((s) => s.country))].sort();
     const srcMap = {}; base.forEach((s) => { srcMap[s.source] = s.source_label; });
-    const sectors = ["ALL", ...new Set(base.map((s) => s.sector))].sort((a, b) => a === "ALL" ? -1 : b === "ALL" ? 1 : a.localeCompare(b));
-    const sortOpts = activeView === "procurement"
+    const sectors = ["ALL", ...ALL_SECTORS.filter((sec) => base.some((s) => s.sector === sec))];
+    const sortOpts = activeView === "procurement" || activeView === "all"
       ? [["priority", t("sort_priority")], ["deadline_asc", t("sort_deadline")], ["value_desc", t("sort_value")], ["date_desc", t("sort_recent")]]
       : activeView === "awards" ? [["value_desc", t("sort_value")], ["date_desc", t("sort_recent")], ["source_asc", t("sort_source")]]
       : [["date_desc", t("sort_recent")], ["source_asc", t("sort_source")]];
@@ -810,7 +924,7 @@
               <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
                 <button class="chip ${filters.sovOnly ? "active" : ""}" id="f-sov">${t("chip_sov")}</button>
                 <button class="chip ${filters.valOnly ? "active" : ""}" id="f-val">${t("chip_val")}</button>
-                ${activeView === "procurement" ? `<button class="chip ${filters.openOnly ? "active" : ""}" id="f-open">${t("chip_open")}</button>` : ""}
+                ${activeView === "procurement" || activeView === "all" ? `<button class="chip ${filters.openOnly ? "active" : ""}" id="f-open">${t("chip_open")}</button>` : ""}
                 <button class="chip ${filters.slOnly ? "active" : ""}" id="f-sl">${t("chip_sl")}</button>
                 <span class="num" style="font-size:11px;color:var(--muted);"><strong style="color:var(--text-hi);">${list.length}</strong></span>
                 <button class="btn btn-subtle btn-sm" id="f-save-wl">${t("btn_save_wl")}</button>
@@ -819,23 +933,9 @@
               </div>
             </div>
           </div>
-          <div id="feed-rows">${list.map((s) => {
-            const du = daysTo(s.deadline);
-            const openS = isOpen(s);
-            const statusHtml = openS ? `<span class="pill ${du <= 7 ? "p-alert" : du <= 14 ? "p-warn" : "p-open"}">${t("open_badge")} · ${du}d</span>` : `<span class="num" style="font-size:10.5px;color:var(--muted);">${esc(s.published_date || "")}</span>`;
-            return `<div class="sig-row ${s.id === selectedId ? "selected" : ""}" data-id="${esc(s.id)}">
-              <input type="checkbox" class="memo-chk" data-mchk="${esc(s.id)}" ${memoSel.has(s.id) ? "checked" : ""} title="Select for Intelligence Memo">
-              <button class="star-btn ${inSL(s.id) ? "on" : ""}" data-star="${esc(s.id)}">${inSL(s.id) ? "★" : "☆"}</button>
-              <div style="min-width:0;">
-                <div class="sig-title">${esc(s.title)}</div>
-                <div class="sig-sub"><span>${esc(s.buyer)}</span><span>·</span><span class="num">${esc(s.country)}</span>${s.is_sovereign_buyer ? `<span class="pill p-sov">${t("sov_badge")}</span>` : ""}${s.procedure_type ? `<span>· ${esc(s.procedure_type)}</span>` : ""}${(s.entities || []).slice(0, 2).map((e) => `<span class="pill p-ent">${esc(e)}</span>`).join("")}</div>
-                ${s.winner ? `<div class="sig-winner">${t("winner_lbl")}: ${esc(s.winner)}</div>` : ""}
-              </div>
-              <div class="sig-right">${s.value_display ? `<span class="pill p-val">${esc(s.value_display)}</span>` : ""}${statusHtml}<span class="pill ${srcPillCls(s.source)}">${esc(s.source_label)}</span></div>
-            </div>`;
-          }).join("") || `<div style="padding:40px;text-align:center;color:var(--muted);">No records match active filters.</div>`}</div>
+          <div id="feed-rows">${renderFeedRowList(list)}</div>
           <footer class="list-footer">
-            <span>EU–FR Defense &amp; Tech Monitor · ${(STATS.source_health || []).length || 14} official public APIs · Daily refresh (07:00 CET)</span>
+            <span>EuroStrat Intelligence Monitor · ${(STATS.source_health || []).length || 25} official public APIs · Cumulative SQLite + DINUM Registry</span>
             <span>Allan Machado · <a href="portfolio.html">Portfolio</a> · <a href="https://www.linkedin.com/in/allan-m-09b7912b4" target="_blank" rel="noopener">LinkedIn ↗</a></span>
           </footer>
         </section>
@@ -870,27 +970,35 @@
     document.getElementById("f-save-wl").addEventListener("click", () => {
       const name = prompt(lang === "fr" ? "Nom de la watchlist :" : "Watchlist name:", filters.q || filters.sector !== "ALL" ? `${filters.sector !== "ALL" ? filters.sector.split(" ")[0] : ""} ${filters.q}`.trim() : "Custom Watchlist");
       if (!name) return;
-      customWatchlists.push({ id: "wl_" + Date.now(), name: name.slice(0, 26), builtin: false, view: activeView, f: { ...filters } });
+      customWatchlists.push({ id: "wl_" + Date.now(), name: name.slice(0, 28), builtin: false, view: activeView, f: { ...filters } });
       localStorage.setItem(WL_KEY, JSON.stringify(customWatchlists));
       renderSidebar(); toast("Watchlist saved");
     });
     wireRowHandlers();
   }
 
-  function renderFeedRowsOnly() {
-    const list = getFiltered();
-    const box = document.getElementById("feed-rows");
-    if (!box) return;
-    box.innerHTML = list.map((s) => {
+  function renderFeedRowList(list) {
+    return list.map((s) => {
       const du = daysTo(s.deadline); const openS = isOpen(s);
-      const statusHtml = openS ? `<span class="pill ${du <= 7 ? "p-alert" : du <= 14 ? "p-warn" : "p-open"}">${t("open_badge")} · ${du}d</span>` : `<span class="num" style="font-size:10.5px;color:var(--muted);">${esc(s.published_date || "")}</span>`;
+      const statusHtml = openS ? `<span class="pill ${du <= 7 ? "p-alert" : du <= 14 ? "p-warn" : "p-open"}">${t("open_badge")} · ${du}d</span>` : `<span class="num" style="font-size:10.2px;color:var(--muted);">${esc(s.published_date || "")}</span>`;
+      const hasOrg = s.notice_kind === "AWARD" && !!findOrgForWinner(s.winner, s.winner_siret);
       return `<div class="sig-row ${s.id === selectedId ? "selected" : ""}" data-id="${esc(s.id)}">
         <input type="checkbox" class="memo-chk" data-mchk="${esc(s.id)}" ${memoSel.has(s.id) ? "checked" : ""}>
         <button class="star-btn ${inSL(s.id) ? "on" : ""}" data-star="${esc(s.id)}">${inSL(s.id) ? "★" : "☆"}</button>
-        <div style="min-width:0;"><div class="sig-title">${esc(s.title)}</div><div class="sig-sub"><span>${esc(s.buyer)}</span><span>·</span><span class="num">${esc(s.country)}</span>${s.is_sovereign_buyer ? `<span class="pill p-sov">${t("sov_badge")}</span>` : ""}</div>${s.winner ? `<div class="sig-winner">${t("winner_lbl")}: ${esc(s.winner)}</div>` : ""}</div>
+        <div style="min-width:0;">
+          <div class="sig-title">${s.is_new_72h ? `<span class="pill p-new" style="margin-right:5px;vertical-align:middle;">NEW</span>` : ""}${esc(s.title)}</div>
+          <div class="sig-sub"><span>${esc(s.buyer)}</span><span>·</span><span class="num">${esc(s.country)}</span>${s.is_sovereign_buyer ? `<span class="pill p-sov">${t("sov_badge")}</span>` : ""}${hasOrg ? `<span class="pill p-grant">DINUM</span>` : ""}${(s.entities || []).slice(0, 2).map((e) => `<span class="pill p-ent">${esc(e)}</span>`).join("")}</div>
+          ${s.winner ? `<div class="sig-winner">${t("winner_lbl")}: ${esc(s.winner)}</div>` : ""}
+        </div>
         <div class="sig-right">${s.value_display ? `<span class="pill p-val">${esc(s.value_display)}</span>` : ""}${statusHtml}<span class="pill ${srcPillCls(s.source)}">${esc(s.source_label)}</span></div>
       </div>`;
-    }).join("") || `<div style="padding:40px;text-align:center;color:var(--muted);">No records match.</div>`;
+    }).join("") || `<div style="padding:40px;text-align:center;color:var(--muted);">No records match active filters.</div>`;
+  }
+
+  function renderFeedRowsOnly() {
+    const box = document.getElementById("feed-rows");
+    if (!box) return;
+    box.innerHTML = renderFeedRowList(getFiltered());
     wireRowHandlers();
   }
 
@@ -921,19 +1029,21 @@
     const s = SIGNALS.find((x) => x.id === selectedId);
     if (!s) { el.innerHTML = `<div style="padding:30px;color:var(--muted);">Select a record.</div>`; return; }
     const du = daysTo(s.deadline);
-    let bCls = "info", bTxt = s.notice_kind;
+    let bCls = "info", bTxt = s.lifecycle_status || s.notice_kind;
     if (isOpen(s)) { bCls = du <= 7 ? "urgent" : du <= 14 ? "warn" : "open"; bTxt = `${t("open_badge")} · ${du}d`; }
     else if (s.notice_kind === "AWARD") { bCls = "award"; bTxt = t("award_badge"); }
-    else if (s.notice_kind === "EXPORT_CONTROL") { bCls = "bis"; bTxt = "EXPORT CONTROL"; }
-    else if (s.notice_kind === "REGULATORY") { bCls = "reg"; bTxt = "REGULATORY / ALERT"; }
+    else if (s.notice_kind === "EXPORT_CONTROL") { bCls = "bis"; bTxt = "EXPORT / SANCTIONS"; }
+    else if (s.notice_kind === "REGULATORY") { bCls = "reg"; bTxt = "REGULATORY / POLICY"; }
     const entry = shortlist[s.id] || { stage: "Unreviewed", notes: "" };
+    const org = s.notice_kind === "AWARD" ? findOrgForWinner(s.winner, s.winner_siret) : null;
 
     el.innerHTML = `
       <div class="dos-banner ${bCls}"><span style="display:inline-flex;align-items:center;"><button class="mob-back-btn" id="mob-dos-back">← Back</button>${bTxt}</span><span>${esc(s.id)}</span></div>
       <div class="dos-body">
-        <div style="display:flex;gap:5px;flex-wrap:wrap;"><span class="pill ${srcPillCls(s.source)}">${esc(s.source_label)}</span><span class="pill p-src">${esc(s.country)}</span>${s.is_sovereign_buyer ? `<span class="pill p-sov">${t("sov_badge")}</span>` : ""}${s.value_display ? `<span class="pill p-val">${esc(s.value_display)}</span>` : ""}</div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;"><span class="pill ${srcPillCls(s.source)}">${esc(s.source_label)}</span><span class="pill p-src">${esc(s.country)}</span>${s.is_new_72h ? `<span class="pill p-new">NEW ≤72h</span>` : ""}${s.is_sovereign_buyer ? `<span class="pill p-sov">${t("sov_badge")}</span>` : ""}${s.value_display ? `<span class="pill p-val">${esc(s.value_display)}</span>` : ""}</div>
         <div class="dos-title">${esc(s.title)}</div>
-        ${s.winner ? `<div class="winner-box"><div class="fact-k" style="color:#2DD4BF;">${t("winner_lbl")}</div><div style="font-size:13px;font-weight:650;color:var(--text-hi);">${esc(s.winner)}</div></div>` : ""}
+        ${s.winner ? `<div class="winner-box"><div class="fact-k" style="color:#2DD4BF;">${t("winner_lbl")}</div><div style="font-size:13px;font-weight:650;color:var(--text-hi);">${esc(s.winner)}</div>${s.winner_siret ? `<div class="num" style="font-size:10px;color:var(--muted);margin-top:2px;">SIRET: ${esc(s.winner_siret)}</div>` : ""}</div>` : ""}
+        ${renderDinumCard(org)}
         <div class="fact-grid">
           <div class="fact"><div class="fact-k">${t("f_auth")}</div><div class="fact-v">${esc(s.buyer)}</div></div>
           <div class="fact"><div class="fact-k">${t("f_sec")}</div><div class="fact-v">${esc(s.sector)}</div></div>
@@ -942,7 +1052,8 @@
           <div class="fact"><div class="fact-k">${t("f_pub")}</div><div class="fact-v num">${esc(s.published_date || "—")}</div></div>
           <div class="fact"><div class="fact-k">${t("f_dl")}</div><div class="fact-v num">${esc(s.deadline || t("no_deadline"))}</div></div>
           ${s.duration_display ? `<div class="fact"><div class="fact-k">${t("f_dur")}</div><div class="fact-v num">${esc(s.duration_display)}</div></div>` : ""}
-          ${s.cpv_code ? `<div class="fact"><div class="fact-k">${t("f_cpv")}</div><div class="fact-v num">${esc(s.cpv_code)}</div></div>` : ""}
+          ${s.lead_time_days != null ? `<div class="fact"><div class="fact-k">${t("f_lead")}</div><div class="fact-v num">${s.lead_time_days} d</div></div>` : ""}
+          ${s.cpv_code ? `<div class="fact" style="grid-column:1/-1;"><div class="fact-k">${t("f_cpv")}</div><div class="fact-v num">${esc(s.cpv_code)}${s.cpv_label ? ` — ${esc(s.cpv_label)}` : ""}</div></div>` : ""}
         </div>
         ${(s.entities || []).length ? `<div class="dos-sec"><div class="dos-sec-k">${t("sec_ent")}</div><div style="display:flex;gap:5px;flex-wrap:wrap;">${s.entities.map((e) => `<button class="chip" data-open-ent="${esc(e)}">${esc(e)}</button>`).join("")}</div></div>` : ""}
         <div class="dos-sec"><div class="dos-sec-k">${t("sec_sum")}</div><div style="font-size:11.5px;line-height:1.48;">${esc(s.summary)}</div></div>
@@ -967,10 +1078,10 @@
     document.getElementById("dos-copy").addEventListener("click", () => navigator.clipboard.writeText(`[${s.id}] ${s.title} — ${s.buyer} | ${s.url}`).then(() => toast("Copied")));
   }
 
-  // MODULE A: ENTITY & PRIME PROFILES
+  // MODULE 01: ENTITY & PRIME PROFILES (+ DINUM CARDS)
   function renderEntitiesView() {
     const profiles = buildEntityProfiles();
-    const filtered = profiles.filter((p) => !entSearch || `${p.name} ${p.type}`.toLowerCase().includes(entSearch.toLowerCase()));
+    const filtered = profiles.filter((p) => !entSearch || `${p.name} ${p.type} ${p.org ? p.org.siren : ""}`.toLowerCase().includes(entSearch.toLowerCase()));
     if (!activeEntityKey || !filtered.some((p) => p.key === activeEntityKey)) activeEntityKey = filtered[0] ? filtered[0].key : null;
     const cur = profiles.find((p) => p.key === activeEntityKey);
 
@@ -978,19 +1089,23 @@
       <div class="mod-wrap">
         <div class="mod-head">
           <div><div class="mod-kicker">INTELLIGENCE MODULE // 01</div><h1>${t("ent_title")}</h1><div class="mod-desc">${t("ent_desc")}</div></div>
-          <input class="search-in" id="ent-q" value="${esc(entSearch)}" placeholder="Search actor, prime, agency…" style="max-width:260px;">
+          <input class="search-in" id="ent-q" value="${esc(entSearch)}" placeholder="Search actor, prime, SIREN…" style="max-width:260px;">
         </div>
         <div class="ent-layout">
           <div class="ent-grid">${filtered.map((p) => `
             <div class="ent-card ${p.key === activeEntityKey ? "active" : ""}" data-ek="${esc(p.key)}">
-              <span class="pill ${p.type === "Prime Contractor" ? "p-award" : p.type === "Regulatory / Cyber" ? "p-bis" : p.type === "Programme" ? "p-grant" : "p-sov"}">${esc(p.type)}</span>
+              <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                <span class="pill ${p.org ? "p-grant" : p.type === "Prime / Corporate" ? "p-award" : p.type === "Regulatory / Agency" ? "p-bis" : "p-sov"}">${esc(p.type)}</span>
+                ${p.org && p.org.revenue_eur ? `<span class="pill p-val">CA ${fmtEur(p.org.revenue_eur)}</span>` : ""}
+              </div>
               <div class="ent-name">${esc(p.name)}</div>
               <div class="ent-stats"><span>${p.items.length} signals</span><span style="color:#34D399;">${p.eur ? fmtEur(p.eur) : "—"}</span></div>
             </div>`).join("")}
           </div>
           <div class="ent-dossier">${cur ? `
-            <span class="pill p-sov">${esc(cur.type)}</span>
-            <h2 style="font-size:18px;color:var(--text-hi);margin:8px 0 4px;">${esc(cur.name)}</h2>
+            <span class="pill ${cur.org ? "p-grant" : "p-sov"}">${esc(cur.type)}</span>
+            <h2 style="font-size:18px;color:var(--text-hi);margin:8px 0 8px;">${esc(cur.name)}</h2>
+            ${renderDinumCard(cur.org)}
             <div class="mini-kpis">
               <div class="mk"><div class="mk-k">Signals</div><div class="mk-v">${cur.items.length}</div></div>
               <div class="mk"><div class="mk-k">Open Calls</div><div class="mk-v">${cur.open}</div></div>
@@ -998,7 +1113,7 @@
               <div class="mk"><div class="mk-k">Disclosed</div><div class="mk-v" style="color:#34D399;">${fmtEur(cur.eur)}</div></div>
             </div>
             <div class="dos-sec-k" style="margin-top:10px;">Linked Notices &amp; Rules</div>
-            ${cur.items.slice(0, 18).map((s) => `<div style="padding:8px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:10px;align-items:start;">
+            ${cur.items.slice(0, 20).map((s) => `<div style="padding:8px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:10px;align-items:start;">
               <div style="min-width:0;"><div style="font-size:12px;font-weight:550;color:var(--text-hi);cursor:pointer;" data-ejump="${esc(s.id)}">${esc(s.title)}</div><div style="font-size:10.5px;color:var(--muted);margin-top:2px;">${esc(s.source_label)} · ${esc(s.published_date || s.deadline || "")}${s.winner ? ` · <span style="color:#2DD4BF;">${esc(s.winner)}</span>` : ""}</div></div>
               <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">${s.value_display ? `<span class="pill p-val">${esc(s.value_display)}</span>` : ""}<a class="btn btn-subtle btn-sm" href="${esc(s.url)}" target="_blank" rel="noopener">↗</a></div>
             </div>`).join("")}
@@ -1011,32 +1126,32 @@
     document.querySelectorAll("[data-ejump]").forEach((el) => el.addEventListener("click", () => jumpToSignal(el.dataset.ejump)));
   }
 
-  // MODULE B: INTERACTIVE RELATIONSHIP GRAPH (PALANTIR-STYLE SVG)
+  // MODULE 02: CROSS-SECTOR RELATIONSHIP GRAPH
   function renderGraphView() {
     const cols = [
       [
-        { id: "N_EC", lbl: "European Comm.", col: "#3B82F6", match: (s) => /European Commission|European Union/i.test(s.buyer) },
-        { id: "N_BIS", lbl: "U.S. BIS", col: "#EF4444", match: (s) => s.source === "US_BIS" },
-        { id: "N_ITAR", lbl: "U.S. State / DoD", col: "#F97316", match: (s) => s.source === "US_ITAR_DOD" },
-        { id: "N_ANSSI", lbl: "ANSSI / CERT-FR", col: "#D97706", match: (s) => s.source === "CERT_FR" },
-        { id: "N_EP", lbl: "Euro. Parliament", col: "#8B5CF6", match: (s) => s.source === "EUROPARL" },
-        { id: "N_FRGOV", lbl: "FR State / DSNA", col: "#14B8A6", match: (s) => s.country === "FRA" && s.is_sovereign_buyer && s.source !== "CERT_FR" },
+        { id: "N_EU", lbl: "EC / EP / EUR-Lex", col: "#3B82F6", match: (s) => ["EU_FUNDING", "EURLEX", "EUROPARL", "EC_PRESS", "TED", "TED_AWARD"].includes(s.source) },
+        { id: "N_FR", lbl: "FR State / Sénat / CNIL", col: "#14B8A6", match: (s) => ["BOAMP", "BOAMP_AWARD", "DECP_FR", "SENAT_FR", "VIE_PUBLIQUE", "CNIL_FR", "INSTITUTIONAL"].includes(s.source) },
+        { id: "N_UKCH", lbl: "UK Gov / Swiss Fed", col: "#60A5FA", match: (s) => ["UK_FTS", "GOV_UK", "SWISS_FED"].includes(s.source) },
+        { id: "N_US", lbl: "U.S. BIS / OFAC / ITAR", col: "#EF4444", match: (s) => ["US_BIS", "US_ITAR_DOD", "US_OFAC_USTR"].includes(s.source) },
+        { id: "N_CYB", lbl: "ANSSI / CISA", col: "#D97706", match: (s) => ["CERT_FR", "CISA_KEV"].includes(s.source) },
+        { id: "N_INT", lbl: "IAEA / EMA / WTO / ECB", col: "#8B5CF6", match: (s) => ["IAEA_NUC", "EMA_EU", "WTO_TRADE", "ECB_EU"].includes(s.source) },
       ],
       [
-        { id: "R_EDF", lbl: "EDF / EDIP", col: "#3B82F6", match: (s) => (s.entities || []).includes("EDF / EDIP") },
-        { id: "R_HZ", lbl: "Horizon Europe", col: "#60A5FA", match: (s) => (s.entities || []).includes("Horizon Europe") },
-        { id: "R_EAR", lbl: "EAR / Entity List", col: "#EF4444", match: (s) => s.source === "US_BIS" },
-        { id: "R_ITR", lbl: "ITAR / DFARS", col: "#F97316", match: (s) => s.source === "US_ITAR_DOD" },
-        { id: "R_EU", lbl: "EU Policy / Law", col: "#8B5CF6", match: (s) => s.source === "EURLEX" || s.source === "EUROPARL" || s.source === "EC_PRESS" },
-        { id: "R_PROC", lbl: "BOAMP / DECP / TED", col: "#10B981", match: (s) => ["BOAMP", "BOAMP_AWARD", "DECP_FR", "TED", "TED_AWARD"].includes(s.source) },
+        { id: "R_TND", lbl: "Open Tenders & Grants", col: "#10B981", match: (s) => s.notice_kind === "TENDER" || s.notice_kind === "FUNDING" },
+        { id: "R_AWD", lbl: "Contract Awards", col: "#14B8A6", match: (s) => s.notice_kind === "AWARD" },
+        { id: "R_EXP", lbl: "Export & Sanctions", col: "#EF4444", match: (s) => s.notice_kind === "EXPORT_CONTROL" },
+        { id: "R_LAW", lbl: "Law & Policy Feeds", col: "#8B5CF6", match: (s) => ["EURLEX", "EUROPARL", "EC_PRESS", "SENAT_FR", "VIE_PUBLIQUE", "GOV_UK", "SWISS_FED"].includes(s.source) },
+        { id: "R_ALR", lbl: "Cyber & Data Advisories", col: "#D97706", match: (s) => ["CERT_FR", "CISA_KEV", "CNIL_FR"].includes(s.source) },
+        { id: "R_GLO", lbl: "Trade, Macro & Safety", col: "#60A5FA", match: (s) => ["IAEA_NUC", "EMA_EU", "WTO_TRADE", "ECB_EU", "INSTITUTIONAL"].includes(s.source) },
       ],
       [
-        { id: "S_DEF", lbl: "Defense & Dual-Use", col: "#3B82F6", match: (s) => s.sector === "Defense & Dual-Use" },
-        { id: "S_CYB", lbl: "AI & Cyber", col: "#D97706", match: (s) => s.sector === "AI & Cyber" },
-        { id: "S_SEM", lbl: "Semis & Crit. Tech", col: "#8B5CF6", match: (s) => s.sector === "Semiconductors & Critical Tech" },
-        { id: "P_THA", lbl: "Thales / Nexter", col: "#14B8A6", match: (s) => /thales|nexter/i.test(`${s.winner} ${s.title}`) },
-        { id: "P_HEL", lbl: "Heliaq / Nuances", col: "#14B8A6", match: (s) => /heliaq|nuances/i.test(`${s.winner} ${s.title}`) },
-        { id: "S_ENE", lbl: "Energy & Sov.", col: "#10B981", match: (s) => s.sector === "Energy & Sovereignty" },
+        { id: "S_DEF", lbl: "Defense & Space", col: "#3B82F6", match: (s) => s.sector === "Defense & Space" },
+        { id: "S_AI", lbl: "AI, Cyber & Digital", col: "#D97706", match: (s) => s.sector === "AI, Cyber & Digital Policy" },
+        { id: "S_SEM", lbl: "Semis & Critical Tech", col: "#8B5CF6", match: (s) => s.sector === "Semiconductors & Critical Tech" },
+        { id: "S_ENE", lbl: "Energy, Nuclear & Ind.", col: "#10B981", match: (s) => s.sector === "Energy, Nuclear & Industry" },
+        { id: "S_TRD", lbl: "Trade, Sanctions & Geo", col: "#EF4444", match: (s) => s.sector === "Trade, Sanctions & Geopolitics" },
+        { id: "S_HEA", lbl: "Health, Agri & PA", col: "#14B8A6", match: (s) => s.sector === "Health, Agri & Public Affairs" },
       ],
     ];
     const allNodes = [];
@@ -1057,7 +1172,7 @@
         if (shared > 0) edges.push({ a, b, w: shared });
       }));
     }
-    if (!activeGraphNode) activeGraphNode = "R_EDF";
+    if (!activeGraphNode) activeGraphNode = "R_TND";
     const selNode = allNodes.find((n) => n.id === activeGraphNode) || allNodes[0];
 
     document.getElementById("main-stage").innerHTML = `
@@ -1068,22 +1183,22 @@
         <div class="graph-layout">
           <div class="graph-card">
             <svg viewBox="0 0 880 490" width="100%" height="470">
-              <text x="120" y="26" fill="#5A6578" font-family="monospace" font-size="10" text-anchor="middle" font-weight="700">AUTHORITIES &amp; ISSUERS</text>
-              <text x="440" y="26" fill="#5A6578" font-family="monospace" font-size="10" text-anchor="middle" font-weight="700">PROGRAMS &amp; REGIMES</text>
-              <text x="760" y="26" fill="#5A6578" font-family="monospace" font-size="10" text-anchor="middle" font-weight="700">SECTORS &amp; PRIMES</text>
+              <text x="120" y="26" fill="#5A6578" font-family="monospace" font-size="10" text-anchor="middle" font-weight="700">ISSUING BLOCS (25 APIS)</text>
+              <text x="440" y="26" fill="#5A6578" font-family="monospace" font-size="10" text-anchor="middle" font-weight="700">INSTRUMENTS &amp; REGIMES</text>
+              <text x="760" y="26" fill="#5A6578" font-family="monospace" font-size="10" text-anchor="middle" font-weight="700">6 STRATEGIC VERTICALS</text>
               ${edges.map((e) => {
                 const hi = e.a.id === selNode.id || e.b.id === selNode.id;
                 const mx = (e.a.x + e.b.x) / 2;
-                const sw = Math.min(7, 1 + Math.sqrt(e.w) * 0.9);
-                return `<path class="g-edge" d="M${e.a.x + 86},${e.a.y} C${mx},${e.a.y} ${mx},${e.b.y} ${e.b.x - 86},${e.b.y}" stroke="${hi ? e.a.col : "#2E3A4D"}" stroke-opacity="${hi ? 0.8 : 0.25}" stroke-width="${hi ? sw + 1 : sw}"/>`;
+                const sw = Math.min(7, 1 + Math.sqrt(e.w) * 0.65);
+                return `<path class="g-edge" d="M${e.a.x + 92},${e.a.y} C${mx},${e.a.y} ${mx},${e.b.y} ${e.b.x - 92},${e.b.y}" stroke="${hi ? e.a.col : "#2E3A4D"}" stroke-opacity="${hi ? 0.85 : 0.22}" stroke-width="${hi ? sw + 1 : sw}"/>`;
               }).join("")}
               ${allNodes.map((n) => {
                 const isSel = n.id === selNode.id;
                 return `<g class="g-node" data-gn="${n.id}">
-                  <rect x="${n.x - 86}" y="${n.y - 20}" width="172" height="40" rx="6" fill="${isSel ? "#1A2230" : "#0E1219"}" stroke="${isSel ? n.col : "#2E3A4D"}" stroke-width="${isSel ? 2 : 1}"/>
-                  <circle cx="${n.x - 72}" cy="${n.y}" r="4.5" fill="${n.col}"/>
-                  <text x="${n.x - 60}" y="${n.y + 4}" fill="#F3F5F8" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">${esc(n.lbl)}</text>
-                  <text x="${n.x + 76}" y="${n.y + 4}" fill="#8490A4" font-family="monospace" font-size="10.5" text-anchor="end">${n.items.length}</text>
+                  <rect x="${n.x - 92}" y="${n.y - 20}" width="184" height="40" rx="6" fill="${isSel ? "#1A2230" : "#0E1219"}" stroke="${isSel ? n.col : "#2E3A4D"}" stroke-width="${isSel ? 2 : 1}"/>
+                  <circle cx="${n.x - 78}" cy="${n.y}" r="4.5" fill="${n.col}"/>
+                  <text x="${n.x - 66}" y="${n.y + 4}" fill="#F3F5F8" font-family="Inter, sans-serif" font-size="11" font-weight="600">${esc(n.lbl)}</text>
+                  <text x="${n.x + 82}" y="${n.y + 4}" fill="#8490A4" font-family="monospace" font-size="10.2" text-anchor="end">${n.items.length}</text>
                 </g>`;
               }).join("")}
             </svg>
@@ -1101,17 +1216,17 @@
     document.querySelectorAll("[data-gjump]").forEach((el) => el.addEventListener("click", () => jumpToSignal(el.dataset.gjump)));
   }
 
-  // MODULE C: 2027 COMPLIANCE & EXPORT MATRIX
+  // MODULE 03: 6×6 CROSS-SECTOR COMPLIANCE & EXPORT MATRIX
   function renderMatrixView() {
-    const sectors = ["Defense & Dual-Use", "AI & Cyber", "Semiconductors & Critical Tech", "Energy & Sovereignty"];
     const regimes = [
-      { id: "BIS", lbl: "U.S. BIS (EAR)", fn: (s) => s.source === "US_BIS" },
-      { id: "ITAR", lbl: "U.S. ITAR / DFARS", fn: (s) => s.source === "US_ITAR_DOD" },
-      { id: "EU", lbl: "EU Law / EP / EC", fn: (s) => ["EURLEX", "EUROPARL", "EC_PRESS"].includes(s.source) },
-      { id: "CERT", lbl: "ANSSI Cyber Alerts", fn: (s) => s.source === "CERT_FR" },
-      { id: "GRANTS", lbl: "EDF / Horizon / Digital", fn: (s) => s.source === "EU_FUNDING" },
+      { id: "US", lbl: "U.S. Export & Sanctions", fn: (s) => ["US_BIS", "US_ITAR_DOD", "US_OFAC_USTR"].includes(s.source) },
+      { id: "EU", lbl: "EU Law & Trade", fn: (s) => ["EURLEX", "EUROPARL", "EC_PRESS"].includes(s.source) },
+      { id: "NAT", lbl: "FR / UK / CH Policy", fn: (s) => ["SENAT_FR", "VIE_PUBLIQUE", "GOV_UK", "SWISS_FED"].includes(s.source) },
+      { id: "CYB", lbl: "Cyber & Data", fn: (s) => ["CERT_FR", "CISA_KEV", "CNIL_FR"].includes(s.source) },
+      { id: "INT", lbl: "Nuclear / Health / Macro", fn: (s) => ["IAEA_NUC", "EMA_EU", "WTO_TRADE", "ECB_EU"].includes(s.source) },
+      { id: "PROC", lbl: "Tenders & EU Grants", fn: (s) => ["BOAMP", "BOAMP_AWARD", "DECP_FR", "TED", "TED_AWARD", "UK_FTS", "EU_FUNDING"].includes(s.source) },
     ];
-    if (!activeMatrixCell) activeMatrixCell = { sec: "Defense & Dual-Use", reg: "GRANTS" };
+    if (!activeMatrixCell) activeMatrixCell = { sec: "Defense & Space", reg: "PROC" };
     const selReg = regimes.find((r) => r.id === activeMatrixCell.reg) || regimes[0];
     const evidence = SIGNALS.filter((s) => s.sector === activeMatrixCell.sec && selReg.fn(s));
 
@@ -1122,21 +1237,21 @@
         </div>
         <div style="overflow-x:auto;">
           <table class="mx-tbl">
-            <thead><tr><th>Sector</th>${regimes.map((r) => `<th>${esc(r.lbl)}</th>`).join("")}</tr></thead>
-            <tbody>${sectors.map((sec) => `<tr><td>${esc(sec)}</td>${regimes.map((r) => {
+            <thead><tr><th>Vertical (6)</th>${regimes.map((r) => `<th>${esc(r.lbl)}</th>`).join("")}</tr></thead>
+            <tbody>${ALL_SECTORS.map((sec) => `<tr><td>${esc(sec)}</td>${regimes.map((r) => {
               const cnt = SIGNALS.filter((s) => s.sector === sec && r.fn(s)).length;
               const isAct = activeMatrixCell.sec === sec && activeMatrixCell.reg === r.id;
-              const bg = cnt >= 8 ? "rgba(239,68,68,0.20)" : cnt >= 3 ? "rgba(217,119,6,0.16)" : cnt >= 1 ? "rgba(59,130,246,0.14)" : "transparent";
-              const lvl = cnt >= 8 ? "HIGH" : cnt >= 3 ? "ACTIVE" : cnt >= 1 ? "WATCH" : "—";
-              const col = cnt >= 8 ? "#FCA5A5" : cnt >= 3 ? "#FBBF24" : cnt >= 1 ? "#93C5FD" : "#5A6578";
+              const bg = cnt >= 25 ? "rgba(239,68,68,0.22)" : cnt >= 10 ? "rgba(217,119,6,0.18)" : cnt >= 1 ? "rgba(59,130,246,0.14)" : "transparent";
+              const lvl = cnt >= 25 ? "HIGH" : cnt >= 10 ? "ACTIVE" : cnt >= 1 ? "WATCH" : "—";
+              const col = cnt >= 25 ? "#FCA5A5" : cnt >= 10 ? "#FBBF24" : cnt >= 1 ? "#93C5FD" : "#5A6578";
               return `<td class="mx-cell ${isAct ? "active" : ""}" data-mxs="${esc(sec)}" data-mxr="${r.id}" style="background:${bg};"><div class="mx-cnt">${cnt}</div><div class="mx-lvl" style="color:${col};">${lvl}</div></td>`;
             }).join("")}</tr>`).join("")}</tbody>
           </table>
         </div>
         <div class="ins-card" style="padding:14px;">
           <div class="ins-title"><span>Evidence: ${esc(activeMatrixCell.sec)} × ${esc(selReg.lbl)} (${evidence.length})</span></div>
-          ${evidence.map((s) => `<div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);align-items:start;">
-            <div><div style="font-size:12.5px;font-weight:550;color:var(--text-hi);cursor:pointer;" data-mxj="${esc(s.id)}">${esc(s.title)}</div><div style="font-size:11px;color:var(--muted);margin-top:2px;">${esc(s.source_label)} · ${esc(s.published_date || s.deadline || "")}${s.value_display ? ` · <span style="color:#34D399;">${esc(s.value_display)}</span>` : ""}</div></div>
+          ${evidence.slice(0, 30).map((s) => `<div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);align-items:start;">
+            <div><div style="font-size:12.2px;font-weight:550;color:var(--text-hi);cursor:pointer;" data-mxj="${esc(s.id)}">${esc(s.title)}</div><div style="font-size:10.8px;color:var(--muted);margin-top:2px;">${esc(s.source_label)} · ${esc(s.published_date || s.deadline || "")}${s.value_display ? ` · <span style="color:#34D399;">${esc(s.value_display)}</span>` : ""}</div></div>
             <div style="display:flex;gap:5px;"><button class="btn btn-subtle btn-sm" data-mxm="${esc(s.id)}">${memoSel.has(s.id) ? "✓ Memo" : "+ Memo"}</button><a class="btn btn-sm" href="${esc(s.url)}" target="_blank" rel="noopener">↗</a></div>
           </div>`).join("") || `<div style="color:var(--muted);padding:12px 0;">No active records in this cell.</div>`}
         </div>
@@ -1147,28 +1262,182 @@
     document.querySelectorAll("[data-mxm]").forEach((b) => b.addEventListener("click", () => { const id = b.dataset.mxm; if (memoSel.has(id)) memoSel.delete(id); else memoSel.add(id); renderTopBar(); renderSidebar(); renderMatrixView(); }));
   }
 
+  // MODULE 04: DATABASE EXPLORER & ETL AUDIT
+  function renderDatabaseView() {
+    const health = STATS.source_health || [];
+    const okApis = health.filter((h) => h.status === "OK").length;
+    const new72 = SIGNALS.filter((s) => s.is_new_72h).length;
+    const openCnt = SIGNALS.filter(isOpen).length;
+    const stage = document.getElementById("main-stage");
+
+    let bodyHtml = "";
+    if (dbSubTab === "signals") {
+      const srcMap = {}; SIGNALS.forEach((s) => { srcMap[s.source] = s.source_label; });
+      const rows = SIGNALS.filter((s) => {
+        if (dbSector !== "ALL" && s.sector !== dbSector) return false;
+        if (dbSource !== "ALL" && s.source !== dbSource) return false;
+        if (dbLifecycle === "NEW72" && !s.is_new_72h) return false;
+        if (dbLifecycle !== "ALL" && dbLifecycle !== "NEW72" && (s.lifecycle_status || "") !== dbLifecycle) return false;
+        if (dbSearch) {
+          const hay = `${s.id} ${s.title} ${s.buyer} ${s.winner || ""} ${s.sector} ${s.source_label} ${s.cpv_code || ""} ${s.cpv_label || ""}`.toLowerCase();
+          if (!hay.includes(dbSearch.toLowerCase())) return false;
+        }
+        return true;
+      });
+      const totalPages = Math.max(1, Math.ceil(rows.length / DB_PAGE_SIZE));
+      if (dbPage > totalPages) dbPage = totalPages;
+      const start = (dbPage - 1) * DB_PAGE_SIZE;
+      const pageRows = rows.slice(start, start + DB_PAGE_SIZE);
+
+      bodyHtml = `
+        <div class="f-row">
+          <input class="search-in" id="db-q" value="${esc(dbSearch)}" placeholder="Search all ${SIGNALS.length} DB records (ID, title, buyer, winner, CPV)…">
+          <select class="sel" id="db-sec"><option value="ALL">${t("sec_all")}</option>${ALL_SECTORS.map((sec) => `<option value="${esc(sec)}" ${dbSector === sec ? "selected" : ""}>${esc(sec)}</option>`).join("")}</select>
+          <select class="sel" id="db-src"><option value="ALL">${t("src_all")}</option>${Object.keys(srcMap).sort().map((sc) => `<option value="${esc(sc)}" ${dbSource === sc ? "selected" : ""}>${esc(srcMap[sc])}</option>`).join("")}</select>
+        </div>
+        <div class="f-row">
+          ${[["ALL", "All"], ["NEW72", "NEW ≤72h"], ["OPEN", "Open"], ["CLOSING_SOON", "Closing ≤14d"], ["AWARDED", "Awarded"], ["ACTIVE_RULE", "Active Rules"], ["PUBLISHED", "Published"], ["CLOSED", "Closed"]].map(([k, l]) => `<button class="chip ${dbLifecycle === k ? "active" : ""}" data-dblc="${k}">${l}</button>`).join("")}
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>ID</th><th>Status</th><th>Vertical</th><th>Title</th><th>Authority / Winner</th><th>Source</th><th>Value</th><th>Date / DL</th></tr></thead>
+            <tbody>${pageRows.map((s) => `<tr style="cursor:pointer;" data-dbjump="${esc(s.id)}">
+              <td class="num" style="color:var(--muted);white-space:nowrap;font-size:10px;">${esc(s.id)}</td>
+              <td><span class="pill ${lcPillCls(s.lifecycle_status)}">${esc(s.lifecycle_status || s.notice_kind)}</span>${s.is_new_72h ? ` <span class="pill p-new">NEW</span>` : ""}</td>
+              <td style="white-space:nowrap;font-size:10.5px;color:var(--muted);">${esc(s.sector)}</td>
+              <td style="color:var(--text-hi);font-weight:500;max-width:340px;">${esc(s.title)}</td>
+              <td style="max-width:200px;font-size:10.8px;">${esc(s.buyer)}${s.winner ? `<br><span style="color:#2DD4BF;font-weight:600;">${esc(s.winner)}</span>` : ""}</td>
+              <td><span class="pill ${srcPillCls(s.source)}">${esc(s.source_label)}</span></td>
+              <td class="num" style="color:#34D399;white-space:nowrap;">${esc(s.value_display || "—")}</td>
+              <td class="num" style="color:var(--muted);white-space:nowrap;">${esc(s.deadline || s.published_date || "—")}</td>
+            </tr>`).join("") || `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">No matching records.</td></tr>`}</tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <span>Showing <strong class="num">${rows.length ? start + 1 : 0}–${Math.min(start + DB_PAGE_SIZE, rows.length)}</strong> of <strong class="num">${rows.length}</strong> records (Page ${dbPage}/${totalPages})</span>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-sm" id="db-prev" ${dbPage <= 1 ? "disabled" : ""}>← Prev</button>
+            <button class="btn btn-sm" id="db-next" ${dbPage >= totalPages ? "disabled" : ""}>Next →</button>
+          </div>
+        </div>
+      `;
+    } else if (dbSubTab === "orgs") {
+      const filteredOrgs = ORGS.filter((o) => !orgSearch || `${o.legal_name} ${o.raw_name} ${o.siren} ${o.naf_code} ${o.hq_city}`.toLowerCase().includes(orgSearch.toLowerCase()));
+      bodyHtml = `
+        <div class="f-row" style="justify-content:space-between;">
+          <input class="search-in" id="org-q" value="${esc(orgSearch)}" placeholder="Search company, SIREN, NAF, city…" style="max-width:360px;">
+          <button class="btn btn-sm" id="org-exp-csv">Export Directory (.csv)</button>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>Legal Name</th><th>SIREN</th><th>NAF</th><th>HQ</th><th>Headcount</th><th>Revenue (CA)</th><th>Net Income</th><th>Executives</th><th>Match</th></tr></thead>
+            <tbody>${filteredOrgs.map((o) => `<tr>
+              <td style="color:var(--text-hi);font-weight:600;">${esc(o.legal_name || o.raw_name)}</td>
+              <td class="num">${o.registry_url ? `<a href="${esc(o.registry_url)}" target="_blank" rel="noopener" style="color:var(--accent-hi);text-decoration:none;">${esc(o.siren)} ↗</a>` : esc(o.siren)}</td>
+              <td class="num" style="color:var(--muted);">${esc(o.naf_code || "—")}</td>
+              <td style="white-space:nowrap;">${esc(o.hq_city || "—")}${o.hq_dept ? ` (${esc(o.hq_dept)})` : ""}</td>
+              <td class="num" style="white-space:nowrap;">${esc(o.headcount_band || "—")}</td>
+              <td class="num" style="color:${o.revenue_eur ? "#34D399" : "var(--muted)"};white-space:nowrap;">${o.revenue_eur ? `${fmtEur(o.revenue_eur)} (${esc(o.latest_fin_year)})` : "—"}</td>
+              <td class="num" style="color:${o.net_income_eur != null ? (o.net_income_eur >= 0 ? "#34D399" : "#F87171") : "var(--muted)"};white-space:nowrap;">${o.net_income_eur != null ? fmtSignedEur(o.net_income_eur) : "—"}</td>
+              <td style="font-size:10.5px;max-width:220px;">${(o.executives || []).map((e) => esc(e.name)).join(", ") || "—"}</td>
+              <td><span class="pill p-grant">${esc(o.match_method || "—")}</span></td>
+            </tr>`).join("") || `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:24px;">No enriched organizations found.</td></tr>`}</tbody>
+          </table>
+        </div>
+      `;
+    } else {
+      bodyHtml = `
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>Run #</th><th>Timestamp (UTC)</th><th>Raw Collected</th><th>Normalized Batch</th><th>DB Total</th><th>New Signals</th><th>APIs OK</th><th>DINUM Orgs</th><th>OPSEC Dropped</th><th>Duration</th></tr></thead>
+            <tbody>${RUN_LOGS.map((r) => `<tr>
+              <td class="num" style="color:var(--muted);">#${esc(r.run_id)}</td>
+              <td class="num">${esc((r.run_at_utc || "").replace("T", " ").slice(0, 19))}</td>
+              <td class="num">${r.raw_collected}</td>
+              <td class="num">${r.normalized_count}</td>
+              <td class="num" style="color:var(--text-hi);font-weight:700;">${r.db_total_signals}</td>
+              <td class="num" style="color:#34D399;">+${r.new_signals_count}</td>
+              <td><span class="pill ${r.apis_ok === r.apis_total ? "p-open" : "p-warn"}">${r.apis_ok}/${r.apis_total}</span></td>
+              <td class="num">${r.orgs_enriched}</td>
+              <td class="num">${r.dropped_opsec}</td>
+              <td class="num" style="color:var(--muted);">${(r.duration_ms / 1000).toFixed(1)}s</td>
+            </tr>`).join("") || `<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:24px;">No ETL runs logged yet.</td></tr>`}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    stage.innerHTML = `
+      <div class="mod-wrap">
+        <div class="mod-head">
+          <div><div class="mod-kicker">INTELLIGENCE MODULE // 04</div><h1>${t("db_title")}</h1><div class="mod-desc">${t("db_desc")}</div></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" id="db-exp-csv">Export Full DB (.csv)</button>
+            <button class="btn btn-sm" id="db-exp-json">Export Full DB (.json)</button>
+          </div>
+        </div>
+        <div class="db-kpis">
+          <div class="db-kpi"><div class="db-kpi-k">Total DB Signals</div><div class="db-kpi-v">${SIGNALS.length}</div></div>
+          <div class="db-kpi"><div class="db-kpi-k">New (≤72h)</div><div class="db-kpi-v" style="color:var(--accent-hi);">${new72}</div></div>
+          <div class="db-kpi"><div class="db-kpi-k">Open Tenders/Grants</div><div class="db-kpi-v" style="color:#34D399;">${openCnt}</div></div>
+          <div class="db-kpi"><div class="db-kpi-k">DINUM Orgs</div><div class="db-kpi-v" style="color:#2DD4BF;">${ORGS.length}</div></div>
+          <div class="db-kpi"><div class="db-kpi-k">Live APIs OK</div><div class="db-kpi-v" style="color:#34D399;">${okApis}/${health.length || 25}</div></div>
+          <div class="db-kpi"><div class="db-kpi-k">ETL Runs</div><div class="db-kpi-v">${RUN_LOGS.length}</div></div>
+        </div>
+        <div class="sub-tabs">
+          <button class="sub-tab ${dbSubTab === "signals" ? "active" : ""}" data-dbtab="signals">Signals Database (${SIGNALS.length})</button>
+          <button class="sub-tab ${dbSubTab === "orgs" ? "active" : ""}" data-dbtab="orgs">Corporate Directory — DINUM (${ORGS.length})</button>
+          <button class="sub-tab ${dbSubTab === "etl" ? "active" : ""}" data-dbtab="etl">ETL Run Audit Log (${RUN_LOGS.length})</button>
+        </div>
+        ${bodyHtml}
+      </div>
+    `;
+
+    document.getElementById("db-exp-csv").addEventListener("click", () => exportCsv(SIGNALS, "eurostrat_full_db.csv"));
+    document.getElementById("db-exp-json").addEventListener("click", () => download("eurostrat_full_db.json", JSON.stringify(SIGNALS, null, 2), "application/json"));
+    document.querySelectorAll("[data-dbtab]").forEach((b) => b.addEventListener("click", () => { dbSubTab = b.dataset.dbtab; renderDatabaseView(); }));
+
+    if (dbSubTab === "signals") {
+      document.getElementById("db-q").addEventListener("input", (e) => { dbSearch = e.target.value; dbPage = 1; renderDatabaseView(); });
+      document.getElementById("db-sec").addEventListener("change", (e) => { dbSector = e.target.value; dbPage = 1; renderDatabaseView(); });
+      document.getElementById("db-src").addEventListener("change", (e) => { dbSource = e.target.value; dbPage = 1; renderDatabaseView(); });
+      document.querySelectorAll("[data-dblc]").forEach((b) => b.addEventListener("click", () => { dbLifecycle = b.dataset.dblc; dbPage = 1; renderDatabaseView(); }));
+      document.querySelectorAll("[data-dbjump]").forEach((tr) => tr.addEventListener("click", () => jumpToSignal(tr.dataset.dbjump)));
+      const prev = document.getElementById("db-prev"), next = document.getElementById("db-next");
+      if (prev) prev.addEventListener("click", () => { if (dbPage > 1) { dbPage -= 1; renderDatabaseView(); } });
+      if (next) next.addEventListener("click", () => { dbPage += 1; renderDatabaseView(); });
+    } else if (dbSubTab === "orgs") {
+      document.getElementById("org-q").addEventListener("input", (e) => { orgSearch = e.target.value; renderDatabaseView(); });
+      document.getElementById("org-exp-csv").addEventListener("click", () => {
+        const cols = ["legal_name", "siren", "naf_code", "hq_city", "hq_dept", "headcount_band", "latest_fin_year", "revenue_eur", "net_income_eur", "match_method", "registry_url"];
+        const e = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        download("dinum_corporate_directory.csv", "\uFEFF" + [cols.join(","), ...ORGS.map((r) => cols.map((c) => e(r[c])).join(","))].join("\n"), "text/csv;charset=utf-8");
+        toast(`Exported ${ORGS.length} orgs`);
+      });
+    }
+  }
+
   // INTELLIGENCE MEMO BUILDER
   function openMemoBuilder() {
     let items = SIGNALS.filter((s) => memoSel.has(s.id));
     if (!items.length) {
-      // Auto-pick top 6 high-impact signals across tabs for instant usability
       const topP = viewSignals("procurement").filter(isOpen).sort((a, b) => (b.value_eur || 0) - (a.value_eur || 0)).slice(0, 3);
       const topA = viewSignals("awards").sort((a, b) => (b.value_eur || 0) - (a.value_eur || 0)).slice(0, 2);
-      const topR = viewSignals("regulatory").slice(0, 2);
+      const topR = viewSignals("regulatory").slice(0, 3);
       items = [...topP, ...topA, ...topR];
     }
     const groups = [
       ["1. Procurement & Grants", items.filter((s) => s.notice_kind === "TENDER" || s.notice_kind === "FUNDING")],
       ["2. Contract Awards (Winner Intel)", items.filter((s) => s.notice_kind === "AWARD")],
-      ["3. Regulatory, Export Controls & Cyber", items.filter((s) => s.notice_kind === "EXPORT_CONTROL" || s.notice_kind === "REGULATORY" || s.notice_kind === "INSTITUTIONAL")],
+      ["3. Policy, Regulatory, Sanctions & Cyber", items.filter((s) => ["EXPORT_CONTROL", "REGULATORY", "INSTITUTIONAL"].includes(s.notice_kind))],
     ].filter(([, arr]) => arr.length);
 
     document.getElementById("memo-sheet").innerHTML = `
       <div class="br-top">
         <div style="flex:1;">
-          <div class="br-kicker">EU–FR DEFENSE &amp; TECH MONITOR // INTELLIGENCE MEMO</div>
-          <input id="memo-title-in" value="${lang === "fr" ? "Note d'Intelligence Stratégique — Défense & Tech" : "Executive Intelligence Memo — Defense & Critical Tech"}" style="width:100%;font-size:19px;font-weight:700;color:#0F172A;border:none;border-bottom:1px dashed #CBD5E1;outline:none;margin:3px 0;background:transparent;">
-          <div style="font-size:11px;color:#475569;">Date: <strong>${REF_DATE}</strong> · Signals selected: <strong>${items.length}</strong> · 100% official primary sources</div>
+          <div class="br-kicker">EUROSTRAT INTELLIGENCE MONITOR // INTELLIGENCE MEMO</div>
+          <input id="memo-title-in" value="${lang === "fr" ? "Note d'Intelligence Multi-Sectorielle" : "Cross-Sector Executive Intelligence Memo"}" style="width:100%;font-size:19px;font-weight:700;color:#0F172A;border:none;border-bottom:1px dashed #CBD5E1;outline:none;margin:3px 0;background:transparent;">
+          <div style="font-size:11px;color:#475569;">Date: <strong>${REF_DATE}</strong> · Signals selected: <strong>${items.length}</strong> · 25 official primary APIs</div>
         </div>
         <div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;">
           <button class="br-btn" id="memo-print">Print / PDF</button>
@@ -1182,7 +1451,7 @@
         <table class="br-tbl"><thead><tr><th>Title</th><th>Authority / Winner</th><th>Source</th><th>Value</th><th>Date / DL</th></tr></thead>
         <tbody>${arr.map((s) => `<tr><td>${esc(s.title)}</td><td>${esc(s.buyer)}${s.winner ? `<br><strong style="color:#0F766E;">Winner: ${esc(s.winner)}</strong>` : ""}</td><td>${esc(s.source_label)}</td><td class="nw">${esc(s.value_display || "—")}</td><td class="nw">${esc(s.deadline || s.published_date || "—")}</td></tr>`).join("")}</tbody></table>
       `).join("")}
-      <div style="margin-top:14px;padding-top:8px;border-top:1px solid #CBD5E1;font-size:9.5px;color:#64748B;display:flex;justify-content:space-between;"><span>EU–FR Defense &amp; Tech Monitor · Allan Machado</span><span>https://allanmachadoajm-hash.github.io/defense-ai-institutional-radar/</span></div>
+      <div style="margin-top:14px;padding-top:8px;border-top:1px solid #CBD5E1;font-size:9.5px;color:#64748B;display:flex;justify-content:space-between;"><span>EuroStrat Intelligence Monitor · Allan Machado</span><span>https://allanmachadoajm-hash.github.io/defense-ai-institutional-radar/</span></div>
     `;
     document.getElementById("memo-overlay").classList.add("open");
     document.getElementById("memo-print").addEventListener("click", () => window.print());
@@ -1195,8 +1464,8 @@
 
   function switchView(view, keepFilters = false) {
     activeView = view;
-    if (!keepFilters) Object.assign(filters, { q: "", sector: "ALL", country: "ALL", source: "ALL", sourceGroup: "", horizon: "ALL", sovOnly: false, valOnly: false, openOnly: false, slOnly: false, valMin: 0 });
-    filters.sort = view === "procurement" ? "priority" : view === "awards" ? "value_desc" : "date_desc";
+    if (!keepFilters) Object.assign(filters, { q: "", sector: "ALL", country: "ALL", source: "ALL", sourceGroup: "", sovOnly: false, valOnly: false, openOnly: false, slOnly: false, valMin: 0 });
+    filters.sort = (view === "procurement" || view === "all") ? "priority" : view === "awards" ? "value_desc" : "date_desc";
     selectedId = null;
     renderTopBar(); renderSidebar(); renderMain();
   }
@@ -1231,7 +1500,7 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 400);
   }
   function exportCsv(rows, name) {
-    const cols = ["id", "source_label", "notice_kind", "country", "sector", "value_display", "procedure_type", "winner", "published_date", "deadline", "buyer", "title", "url"];
+    const cols = ["id", "source_label", "notice_kind", "lifecycle_status", "country", "sector", "value_display", "procedure_type", "cpv_code", "cpv_label", "winner", "winner_siret", "published_date", "deadline", "lead_time_days", "buyer", "title", "url"];
     const e = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
     download(name, "\uFEFF" + [cols.join(","), ...rows.map((r) => cols.map((c) => e(r[c])).join(","))].join("\n"), "text/csv;charset=utf-8");
     toast(`Exported ${rows.length} rows`);
@@ -1247,8 +1516,9 @@
       { cat: "Module", l: t("v_entities"), r: () => switchView("entities") },
       { cat: "Module", l: t("v_graph"), r: () => switchView("graph") },
       { cat: "Module", l: t("v_matrix"), r: () => switchView("matrix") },
+      { cat: "Module", l: t("v_database"), r: () => switchView("database") },
       { cat: "Tool", l: t("btn_memo"), r: openMemoBuilder },
-      ...SIGNALS.slice(0, 50).map((s) => ({ cat: s.source_label, l: `${s.value_display ? s.value_display + " · " : ""}${s.title.slice(0, 62)}`, r: () => jumpToSignal(s.id) })),
+      ...SIGNALS.slice(0, 60).map((s) => ({ cat: s.source_label, l: `${s.value_display ? s.value_display + " · " : ""}${s.title.slice(0, 62)}`, r: () => jumpToSignal(s.id) })),
     ].filter((x) => `${x.cat} ${x.l}`.toLowerCase().includes(q)).slice(0, 14);
     const box = document.getElementById("cmd-list");
     box.innerHTML = all.map((x, i) => `<div style="display:flex;justify-content:space-between;padding:8px 10px;border-radius:5px;cursor:pointer;font-size:12px;" data-ci="${i}"><span>${esc(x.l)}</span><span class="num" style="color:var(--accent-hi);font-size:10px;">${esc(x.cat)}</span></div>`).join("");
@@ -1257,17 +1527,17 @@
 
   // PRIVATE APPLY DESK (HIDDEN — Ctrl+Shift+A / 5x logo click / ?apply=1)
   let adTab = "quick", adStatusFilter = "ALL", logoClicks = [];
-  let adCover = { company: "", role: "", track: "Defense & Dual-Use", lang: "EN", hook: "" };
+  let adCover = { company: "", role: "", track: "Defense & Space", lang: "EN", hook: "" };
   const loadVault = () => { try { return JSON.parse(localStorage.getItem(AD_KEY) || "null"); } catch (_) { return null; } };
   const saveVault = (v) => { localStorage.setItem(AD_KEY, JSON.stringify(v)); document.getElementById("ad-qcount").textContent = v && v.portals ? v.portals.length : 0; };
   const copyTxt = (x, m) => x && navigator.clipboard.writeText(x).then(() => toast(m || "Copied"));
   function makeCover(cfg, p) {
     const mon = p.monitor_url || window.location.href.split("?")[0];
     const pf = p.portfolio_url || mon.replace(/[^/]*$/, "portfolio.html");
-    const dl = cfg.track === "Defense & Dual-Use" ? `${mon}?tab=procurement&sector=Defense&sovereign=1&lang=${cfg.lang.toLowerCase()}` : `${mon}?tab=regulatory&q=BIS&lang=${cfg.lang.toLowerCase()}`;
+    const dl = cfg.track === "Defense & Dual-Use" || cfg.track === "Defense & Space" ? `${mon}?tab=procurement&sector=Defense&sovereign=1&lang=${cfg.lang.toLowerCase()}` : `${mon}?tab=regulatory&q=BIS&lang=${cfg.lang.toLowerCase()}`;
     return cfg.lang === "FR"
-      ? `Bonjour,\n\nJe candidate au poste « ${cfg.role || "Affaires publiques / Stratégie"} » chez ${cfg.company || "[Entreprise]"}. Parcours hybride affaires publiques & intelligence stratégique (Assemblée nationale, Préfecture / France 2030, L’Oréal, Puig, M2 Sorbonne Nouvelle semi-conducteurs US–Chine) + pipelines autonomes Python/OSINT.\n${cfg.hook ? "Focus 2027 : " + cfg.hook + ".\n" : ""}\n— Monitor live : ${dl}\n— Portfolio & Brief Gallium/SiC : ${pf}\n\nDisponible immédiatement à Paris.\nBien cordialement,\n${p.name || ""} ${p.phone || ""} ${p.email || ""}`.trim()
-      : `Hello,\n\nApplying for ${cfg.role || "Public Affairs / Strategy"} at ${cfg.company || "[Company]"}. Hybrid public affairs & strategic intelligence background (French National Assembly, Prefecture / France 2030, L’Oréal, Puig, MA on US–China semiconductors) paired with autonomous Python/OSINT pipelines.\n${cfg.hook ? "2027 focus: " + cfg.hook + ".\n" : ""}\n— Live Monitor: ${dl}\n— Portfolio & Gallium/SiC Brief: ${pf}\n\nBased in Paris, unrestricted EU work authorization, available immediately.\nBest regards,\n${p.name || ""} ${p.phone || ""} ${p.email || ""}`.trim();
+      ? `Bonjour,\n\nJe candidate au poste « ${cfg.role || "Affaires publiques / Stratégie"} » chez ${cfg.company || "[Entreprise]"}. Parcours hybride affaires publiques & intelligence stratégique (Assemblée nationale, Préfecture / France 2030, L’Oréal, Puig, M2 Sorbonne Nouvelle semi-conducteurs US–Chine) + pipelines autonomes Python/OSINT (25 API officielles).\n${cfg.hook ? "Focus 2027 : " + cfg.hook + ".\n" : ""}\n— Monitor live : ${dl}\n— Portfolio & Brief Gallium/SiC : ${pf}\n\nDisponible immédiatement à Paris.\nBien cordialement,\n${p.name || ""} ${p.phone || ""} ${p.email || ""}`.trim()
+      : `Hello,\n\nApplying for ${cfg.role || "Public Affairs / Strategy"} at ${cfg.company || "[Company]"}. Hybrid public affairs & strategic intelligence background (French National Assembly, Prefecture / France 2030, L’Oréal, Puig, MA on US–China semiconductors) paired with autonomous Python/OSINT pipelines (25 official APIs).\n${cfg.hook ? "2027 focus: " + cfg.hook + ".\n" : ""}\n— Live Monitor: ${dl}\n— Portfolio & Gallium/SiC Brief: ${pf}\n\nBased in Paris, unrestricted EU work authorization, available immediately.\nBest regards,\n${p.name || ""} ${p.phone || ""} ${p.email || ""}`.trim();
   }
   function renderApplyDesk() {
     const v = loadVault();
@@ -1315,7 +1585,9 @@
   const expMenu = document.getElementById("exp-menu");
   document.getElementById("exp-toggle").addEventListener("click", (e) => { e.stopPropagation(); expMenu.classList.toggle("open"); });
   document.addEventListener("click", () => expMenu.classList.remove("open"));
-  document.getElementById("exp-csv").addEventListener("click", () => exportCsv(getFiltered(), `defense_tech_${activeView}.csv`));
+  document.getElementById("exp-csv").addEventListener("click", () => exportCsv(getFiltered(), `eurostrat_${activeView}.csv`));
+  document.getElementById("exp-full-csv").addEventListener("click", () => exportCsv(SIGNALS, "eurostrat_full_db.csv"));
+  document.getElementById("exp-full-json").addEventListener("click", () => download("eurostrat_full_db.json", JSON.stringify(SIGNALS, null, 2), "application/json"));
   document.getElementById("exp-sl-csv").addEventListener("click", () => exportCsv(Object.keys(shortlist).map((id) => SIGNALS.find((x) => x.id === id)).filter(Boolean), "shortlist.csv"));
   document.getElementById("exp-memo").addEventListener("click", openMemoBuilder);
   document.getElementById("sel-build-memo").addEventListener("click", openMemoBuilder);
@@ -1340,12 +1612,12 @@
   const qp = new URLSearchParams(window.location.search);
   if (qp.get("lang") === "en" || qp.get("lang") === "fr") lang = qp.get("lang");
   const reqView = qp.get("view") || qp.get("tab");
-  if (["procurement", "awards", "regulatory", "entities", "graph", "matrix"].includes(reqView)) activeView = reqView;
+  if (["procurement", "awards", "regulatory", "entities", "graph", "matrix", "database", "all"].includes(reqView)) activeView = reqView;
   if (qp.get("q")) filters.q = qp.get("q");
   if (qp.get("sovereign") === "1") filters.sovOnly = true;
   if (qp.get("open") === "1") filters.openOnly = true;
   if (qp.get("sector")) {
-    const m = [...new Set(SIGNALS.map((s) => s.sector))].find((s) => s.toLowerCase().includes(qp.get("sector").toLowerCase()));
+    const m = ALL_SECTORS.find((s) => s.toLowerCase().includes(qp.get("sector").toLowerCase()));
     if (m) filters.sector = m;
   }
   switchView(activeView, true);

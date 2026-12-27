@@ -15,18 +15,73 @@ import json
 import re
 import sys
 import unicodedata
+import time
 from collections import Counter
 from pathlib import Path
 from typing import Any
 
 from collect_tenders import collect_all
+from db_store import (
+    export_corpus,
+    get_db_stats,
+    get_recent_runs,
+    init_db,
+    log_run,
+    upsert_signals,
+)
+from enrich_orgs import enrich_winners
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
+DB_PATH = DATA_DIR / "radar.db"
 DENYLIST_PATH = ROOT_DIR.parent / "00_SHARED_CORE" / "opsec_denylist.txt"
 
+CPV_LABEL_MAP: dict[str, str] = {
+    "09": "Energy / Fuels",
+    "31": "Electrical / Electronics",
+    "32": "Radio / Telecom / Comms",
+    "35": "Defence / Security Systems",
+    "38": "Sensors / Optics / Precision",
+    "48": "Software Packages & Cyber",
+    "71": "Engineering / Consulting",
+    "72": "IT / Cyber / AI Services",
+    "73": "R&D / Scientific Services",
+    "3171": "Electronic Equipment & Chips",
+    "3220": "Transmission / Radio Systems",
+    "3250": "Telecom Equipment",
+    "3520": "Police / Security Equipment",
+    "3530": "Weapons & Ammunition",
+    "3540": "Military Vehicles & Parts",
+    "3560": "Military Aircraft & Space",
+    "3570": "Military Electronic Systems",
+    "3810": "Navigation & Radar",
+    "3860": "Optical Instruments",
+    "4873": "Security Software",
+    "7221": "Software Programming",
+    "7222": "Systems & Technical Advice",
+    "7226": "Software-Related Services",
+    "7250": "Computer-Related Services",
+    "7280": "Computer Audit & Testing",
+    "7310": "Research & Experimental Dev",
+    "7320": "R&D Consultancy",
+    "0931": "Electricity",
+    "0933": "Solar Energy",
+    "3112": "Generators & Transformers",
+    "3168": "Electrical Supplies",
+    "7131": "Energy & Environment Eng.",
+}
+
+
+def _resolve_cpv_label(cpv_code: str) -> str:
+    digits = re.sub(r"\D", "", cpv_code or "")
+    if len(digits) >= 4 and digits[:4] in CPV_LABEL_MAP:
+        return CPV_LABEL_MAP[digits[:4]]
+    if len(digits) >= 2 and digits[:2] in CPV_LABEL_MAP:
+        return CPV_LABEL_MAP[digits[:2]]
+    return ""
+
 SECTOR_KEYWORDS: dict[str, list[str]] = {
-    "Defense & Dual-Use": [
+    "Defense & Space": [
         "defense",
         "defence",
         "defens",
@@ -45,14 +100,26 @@ SECTOR_KEYWORDS: dict[str, list[str]] = {
         "tactique",
         "blind",
         "munitions",
-        "souverainete",
         "base de defense",
         "edip",
         "edf",
         "dual-use",
         "cfsp",
+        "satellite",
+        "spatial",
+        "space",
+        "orbital",
+        "aerospace",
+        "aviation",
+        "missile",
+        "air defence",
+        "c-uas",
+        "counter-uas",
+        "itar",
+        "dfars",
+        "naval",
     ],
-    "AI & Cyber": [
+    "AI, Cyber & Digital Policy": [
         "cyber",
         "intelligence artificielle",
         "artificial intelligence",
@@ -73,6 +140,18 @@ SECTOR_KEYWORDS: dict[str, list[str]] = {
         "platform",
         "eccc",
         "cyber hub",
+        "rgpd",
+        "gdpr",
+        "cnil",
+        "ofcom",
+        "cisa",
+        "kev",
+        "cve-",
+        "datacenter",
+        "centre de donnees",
+        "ai act",
+        "gambling",
+        "telecom",
     ],
     "Semiconductors & Critical Tech": [
         "semi-conduct",
@@ -86,8 +165,6 @@ SECTOR_KEYWORDS: dict[str, list[str]] = {
         "sensor",
         "quantique",
         "quantum",
-        "telecom",
-        "radio",
         "wafer",
         "gallium",
         "germanium",
@@ -95,30 +172,33 @@ SECTOR_KEYWORDS: dict[str, list[str]] = {
         "microelectron",
         "composant",
         "laser",
-        "satellite",
-        "spatial",
-        "space",
         "critical raw",
         "critical minerals",
         "chips",
         "entity list",
         "export administration",
         "eee components",
+        "cern",
+        "euv",
+        "lithograph",
+        "supraconduct",
+        "superconduct",
+        "research security",
     ],
-    "Energy & Sovereignty": [
+    "Energy, Nuclear & Industry": [
         "energie",
         "energy",
-        "france 2030",
         "hydrogene",
         "hydrogen",
         "batter",
         "nucleair",
         "nuclear",
+        "iaea",
+        "aiea",
+        "asnr",
         "decarbon",
         "industrie",
         "industrial",
-        "souverain",
-        "sovereign",
         "electri",
         "renouvel",
         "renewable",
@@ -128,6 +208,83 @@ SECTOR_KEYWORDS: dict[str, list[str]] = {
         "solar",
         "eolien",
         "wind",
+        "chimie",
+        "chemical",
+        "eau potable",
+        "traitement de l'eau",
+        "water",
+        "carbon",
+        "cbam",
+        "mecanique",
+        "manufacturing",
+    ],
+    "Trade, Sanctions & Geopolitics": [
+        "sanction",
+        "ofac",
+        "ustr",
+        "tariff",
+        "tarif",
+        "douane",
+        "customs",
+        "trade",
+        "commerce",
+        "wto",
+        "omc",
+        "ecb",
+        "bce",
+        "monetary",
+        "financial",
+        "finance",
+        "macro",
+        "competition",
+        "concurrence",
+        "antitrust",
+        "geopolit",
+        "export control",
+        "seco",
+        "swiss",
+        "china",
+        "chine",
+        "inflation",
+        "bank",
+        "banque",
+        "luxury",
+        "luxe",
+        "investment",
+        "foreign direct",
+        "economic coercion",
+    ],
+    "Health, Agri & Public Affairs": [
+        "sante",
+        "health",
+        "pharma",
+        "medicine",
+        "medicament",
+        "ema",
+        "hopital",
+        "hospital",
+        "nhs",
+        "biotech",
+        "bio-",
+        "agricult",
+        "agri",
+        "agro",
+        "food",
+        "alimentation",
+        "pac ",
+        "biodiversit",
+        "senat",
+        "assemblee",
+        "parlement",
+        "decret",
+        "loi ",
+        "reforme",
+        "transition ecologique",
+        "etude d'impact",
+        "public policy",
+        "mutuelle",
+        "assurance maladie",
+        "france 2030",
     ],
 }
 
@@ -252,10 +409,13 @@ HORIZON_EXCLUSION_PATTERNS: tuple[str, ...] = (
 STRATEGIC_BOAMP_TERMS: tuple[str, ...] = (
     "drone", "radar", "militaire", "balistique", "optronique", "defense",
     "anti-drone", "c-uas", "cyber", "intelligence artificielle", "siem",
-    "cloud souverain", "cryptograph", "pentest", "semi-conduct", "photon",
-    "laser", "quantique", "satellite", "spatial", "microelectronique",
+    "cloud", "datacenter", "centre de donnees", "cryptograph", "pentest",
+    "semi-conduct", "photon", "laser", "quantique", "satellite", "spatial",
+    "microelectronique", "supraconduct", "instrumentation scientifique",
     "hydrogene", "nucleaire", "decarbon", "batterie", "souverain", "france 2030",
-    "smart grid", "photovoltaique", "securite des systemes d'information",
+    "smart grid", "reseau electrique", "photovoltaique", "securite des systemes d'information",
+    "sante numerique", "hopital numerique", "agriculture", "traitement de l'eau",
+    "biodiversite", "etude d'impact", "transition ecologique",
 )
 
 SOVEREIGN_BUYER_PATTERNS: tuple[str, ...] = (
@@ -264,16 +424,24 @@ SOVEREIGN_BUYER_PATTERNS: tuple[str, ...] = (
     r"armee de ", r"marine nationale", r"gendarmerie",
     r"commissariat a l'energie atomique", r"\bcea\b", r"\bcnes\b", r"\bonera\b",
     r"\bcnrs\b", r"ctre nat de la recherche scientifique", r"\binria\b",
-    r"\bdgac\b", r"\bdsna\b", r"\banssi\b", r"\bsgdsn\b",
+    r"\bdgac\b", r"\bdsna\b", r"\banssi\b", r"\bsgdsn\b", r"\bcnil\b",
+    r"\bsenat\b", r"vie-publique", r"\bdila\b", r"\basnr\b", r"\bedf\b", r"\brte\b",
+    r"agence de l'eau", r"ministere de la sante", r"ministere de l'agriculture",
     r"ministere de l'economie", r"ministere de l'interieur", r"ministere de la justice",
     r"ministere de l'europe", r"ministere de l'enseignement", r"administration penitentiaire",
     r"\bdgap\b", r"france 2030",
     r"\bbpifrance\b", r"\bademe\b", r"meteo-france", r"\bshom\b", r"\bign\b",
     r"european commission", r"european union", r"\boccar\b", r"\bnspa\b",
     r"\bnato\b", r"\botan\b", r"european defence", r"european space agency",
+    r"european medicines agency", r"\bema\b", r"european central bank", r"\becb\b",
+    r"world trade organization", r"\bwto\b", r"international atomic energy", r"\biaea\b",
     r"u\.s\. bureau of industry and security", r"u\.s\. department of state",
+    r"u\.s\. treasury", r"\bofac\b", r"trade representative", r"\bustr\b",
+    r"\bcisa\b", r"cybersecurity & infrastructure",
     r"defense acquisition regulations", r"\bdfars\b", r"\bddtc\b",
-    r"ministry of defen", r"\bdstl\b", r"uk space agency",
+    r"ministry of defen", r"\bdstl\b", r"uk space agency", r"uk government",
+    r"hm treasury", r"department for science", r"department for energy",
+    r"department for digital", r"\bofcom\b", r"swiss federal council",
     r"european parliament", r"cert-fr",
     r"armed forces", r"forsvarets", r"forsvarsmateriell", r"bundeswehr",
     r"ministero della difesa", r"ministerio de defensa", r"\bdreal\b", r"\bsgar\b",
@@ -301,7 +469,9 @@ def _is_sovereign_buyer(buyer: str) -> bool:
 
 ENTITY_PATTERNS: list[tuple[str, str]] = [
     (r"\bdga\b|direction generale de l'armement", "DGA"),
-    (r"\banssi\b", "ANSSI"),
+    (r"\banssi\b|cert-fr", "ANSSI / CERT-FR"),
+    (r"\bcisa\b|\bkev\b", "CISA"),
+    (r"\bcnil\b|\brgpd\b|\bgdpr\b", "CNIL / GDPR"),
     (r"\bcea\b", "CEA"),
     (r"\bcnes\b", "CNES"),
     (r"\bonera\b", "ONERA"),
@@ -310,16 +480,26 @@ ENTITY_PATTERNS: list[tuple[str, str]] = [
     (r"\bedf\b|\bedip\b|european defence fund", "EDF / EDIP"),
     (r"digital europe|\beccc\b", "Digital Europe"),
     (r"horizon europe|horizon-", "Horizon Europe"),
-    (r"chips act|chips joint", "EU Chips Act"),
+    (r"chips act|chips joint|\basml\b", "ASML / Chips"),
     (r"ai act|artificial intelligence act", "AI Act"),
     (r"bureau of industry and security|\bbis\b", "US BIS"),
+    (r"\bofac\b", "OFAC Sanctions"),
+    (r"\bustr\b|trade representative", "USTR / Tariffs"),
     (r"\bitar\b|\bddtc\b", "ITAR / DDTC"),
     (r"\bdfars\b", "DFARS"),
-    (r"cert-fr|\banssi\b", "ANSSI / CERT-FR"),
+    (r"\bwto\b|world trade organization", "WTO"),
+    (r"\becb\b|european central bank", "ECB"),
+    (r"\biaea\b|atomic energy|nuclear|\bnucleair", "IAEA / Nuclear"),
+    (r"\bema\b|european medicines agency", "EMA / Health"),
+    (r"\bsenat\b", "Sénat FR"),
+    (r"\bofcom\b|gov\.uk|uk government", "UK Gov / Ofcom"),
+    (r"swiss federal|\bseco\b", "Swiss Federal Council"),
     (r"european parliament", "European Parliament"),
     (r"ministry of defence|\bdstl\b", "UK MoD"),
     (r"entity list", "Entity List"),
     (r"critical raw|critical minerals", "Critical Raw Materials"),
+    (r"\bcbam\b|\bcsrd\b", "CBAM / CSRD"),
+    (r"agricult|\bcap\b|\bpac\b", "CAP / Agriculture"),
     (r"\bairbus\b", "Airbus"),
     (r"\bthales\b", "Thales"),
     (r"\bnexter\b|\bknds\b", "KNDS / Nexter"),
@@ -333,13 +513,19 @@ ENTITY_PATTERNS: list[tuple[str, str]] = [
     (r"\bdassault\b", "Dassault"),
     (r"\bmbda\b", "MBDA"),
     (r"naval group", "Naval Group"),
+    (r"engie|electricite de france", "EDF / Engie"),
+    (r"air liquide", "Air Liquide"),
+    (r"veolia", "Veolia"),
+    (r"schneider electric", "Schneider Electric"),
+    (r"eutelsat|\bses\b", "Eutelsat / SES"),
+    (r"\blvmh\b", "LVMH / Trade"),
     (r"\bspace\b|\bspatial\b|\bsatellite\b", "Space / Spatial"),
 ]
 
 REGULATORY_MILESTONES_2027: list[dict[str, str]] = [
     {
         "date": "2027-01-14",
-        "tag": "EU GRANT",
+        "tag": "CYBER / EU",
         "title": "Digital Europe Cybersecurity Call Cutoff",
         "detail": "ECCC-2027 legislative cyber capacity strengthening (€20M envelope).",
         "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/digital-eccc-2027-deploy-cyber-11-euleg",
@@ -359,10 +545,17 @@ REGULATORY_MILESTONES_2027: list[dict[str, str]] = [
         "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
     },
     {
+        "date": "2027-Q3",
+        "tag": "HEALTH / NIS2",
+        "title": "EU Health Data Space & NIS2 Audits",
+        "detail": "Member-state enforcement reviews across hospitals, cloud hosts & pharma supply chains.",
+        "url": "https://health.ec.europa.eu/ehealth-digital-health-and-care/european-health-data-space-regulation-ehds_en",
+    },
+    {
         "date": "2027-Q4",
-        "tag": "CRMA",
-        "title": "EU Critical Raw Materials Act — Strategic Review",
-        "detail": "Reg. (EU) 2024/1252 national exploration, single-point permitting & supply risk audits.",
+        "tag": "CRMA / CBAM",
+        "title": "EU CRMA & CBAM/CSRD 2027 Strategic Review",
+        "detail": "Reg. (EU) 2024/1252 critical minerals permitting & carbon border adjustment compliance.",
         "url": "https://eur-lex.europa.eu/eli/reg/2024/1252/oj",
     },
     {
@@ -454,7 +647,7 @@ def _classify_sector(title: str, summary: str, hint: str) -> str:
     best_sector = max(scores, key=lambda s: scores[s])
     if scores[best_sector] > 0:
         return best_sector
-    return hint or "Energy & Sovereignty"
+    return hint or "Energy, Nuclear & Industry"
 
 
 def _extract_entities(rec: dict[str, Any]) -> list[str]:
@@ -717,9 +910,11 @@ def _update_history(today_iso: str, snapshot: dict[str, Any]) -> tuple[list[dict
 
 
 def run_pipeline() -> None:
+    t0 = time.perf_counter()
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     today = dt.date.today()
     today_iso = today.isoformat()
+    now_utc = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     denylist = _load_denylist()
 
     raw_records, source_health = collect_all()
@@ -772,6 +967,12 @@ def run_pipeline() -> None:
         val_display = _format_value(val_amount, val_cur)
         buyer_clean = " ".join(str(raw.get("buyer") or "").split())
         is_sovereign = _is_sovereign_buyer(buyer_clean)
+        cpv_code = str(raw.get("cpv_code") or "").strip()
+        cpv_label = _resolve_cpv_label(cpv_code)
+        pub_dt = _parse_date(str(raw.get("published_date") or ""))
+        dl_dt = _parse_date(str(raw.get("deadline") or ""))
+        lead_time_days = (dl_dt - pub_dt).days if (pub_dt and dl_dt and dl_dt >= pub_dt) else None
+        winner_siret = str(raw.get("winner_siret") or (raw.get("extra") or {}).get("siret") or "").strip()
 
         normalized.append(
             {
@@ -798,31 +999,81 @@ def run_pipeline() -> None:
                 "contract_type": str(raw.get("contract_type") or ""),
                 "duration_display": str(raw.get("duration_display") or ""),
                 "lots_count": raw.get("lots_count"),
-                "cpv_code": str(raw.get("cpv_code") or ""),
+                "cpv_code": cpv_code,
+                "cpv_label": cpv_label,
+                "lead_time_days": lead_time_days,
                 "winner": " ".join(str(raw.get("winner") or "").split()),
+                "winner_siret": winner_siret,
                 "summary": " ".join(str(raw.get("summary") or "").split()),
                 "url": url,
+                "extra": raw.get("extra") or {},
             }
         )
 
-    final_signals = _select_balanced(
+    batch_signals = _select_balanced(
         normalized,
         max_per_source={
-            "BOAMP": 24,
-            "BOAMP_AWARD": 10,
-            "DECP_FR": 12,
-            "TED": 24,
-            "TED_AWARD": 10,
-            "UK_FTS": 10,
-            "EU_FUNDING": 20,
-            "US_BIS": 10,
-            "US_ITAR_DOD": 10,
-            "EURLEX": 8,
-            "EC_PRESS": 8,
-            "EUROPARL": 10,
-            "CERT_FR": 8,
-            "INSTITUTIONAL": 10,
+            "BOAMP": 80,
+            "BOAMP_AWARD": 55,
+            "DECP_FR": 80,
+            "TED": 85,
+            "TED_AWARD": 55,
+            "UK_FTS": 30,
+            "EU_FUNDING": 50,
+            "US_BIS": 25,
+            "US_ITAR_DOD": 24,
+            "US_OFAC_USTR": 24,
+            "CISA_KEV": 15,
+            "GOV_UK": 24,
+            "SWISS_FED": 15,
+            "EURLEX": 25,
+            "EC_PRESS": 24,
+            "EUROPARL": 25,
+            "SENAT_FR": 15,
+            "VIE_PUBLIQUE": 15,
+            "CNIL_FR": 10,
+            "CERT_FR": 15,
+            "EMA_EU": 12,
+            "IAEA_NUC": 12,
+            "WTO_TRADE": 12,
+            "ECB_EU": 12,
+            "INSTITUTIONAL": 35,
         },
+    )
+
+    # Cumulative SQLite persistence + DINUM French corporate enrichment
+    conn = init_db(DB_PATH)
+    new_count, updated_count = upsert_signals(conn, batch_signals, now_utc, today_iso)
+    final_signals = export_corpus(conn, now_utc, today_iso, limit=1000)
+
+    matched_orgs, orgs_enriched_new = enrich_winners(conn, final_signals, max_lookups=35)
+    apis_ok = sum(1 for h in source_health if h.get("status") == "OK")
+    apis_total = len(source_health)
+    duration_ms = int((time.perf_counter() - t0) * 1000)
+
+    db_stats = get_db_stats(conn)
+    log_run(
+        conn,
+        {
+            "run_at_utc": now_utc,
+            "raw_collected": len(raw_records),
+            "normalized_count": len(batch_signals),
+            "db_total_signals": db_stats["total_signals"],
+            "new_signals_count": new_count,
+            "apis_ok": apis_ok,
+            "apis_total": apis_total,
+            "orgs_enriched": len(matched_orgs),
+            "dropped_opsec": dropped_opsec,
+            "duration_ms": duration_ms,
+        },
+    )
+    run_logs = get_recent_runs(conn, limit=15)
+    db_stats = get_db_stats(conn)
+    conn.close()
+
+    # Save enriched organizations JSON
+    (DATA_DIR / "organizations.json").write_text(
+        json.dumps(matched_orgs, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 
     # Save JSON
@@ -837,6 +1088,7 @@ def run_pipeline() -> None:
         "source",
         "source_label",
         "notice_kind",
+        "lifecycle_status",
         "is_sovereign_buyer",
         "title",
         "buyer",
@@ -844,10 +1096,16 @@ def run_pipeline() -> None:
         "sector",
         "published_date",
         "deadline",
+        "lead_time_days",
         "score",
         "value_display",
         "procedure_type",
+        "cpv_code",
+        "cpv_label",
         "winner",
+        "winner_siret",
+        "first_seen_utc",
+        "is_new_72h",
         "entities",
         "tags",
         "summary",
@@ -925,11 +1183,16 @@ def run_pipeline() -> None:
         "history": history,
         "wow_delta": wow_delta,
         "regulatory_milestones_2027": REGULATORY_MILESTONES_2027,
+        "db_stats": db_stats,
+        "organizations_count": len(matched_orgs),
+        "organizations": matched_orgs,
+        "run_logs": run_logs,
     }
     (DATA_DIR / "stats.json").write_text(json.dumps(stats, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    print(f"Pipeline complete -> {len(final_signals)} verified live signals.")
-    print(f"  Raw: {len(raw_records)} | Filtered/Dupes: {dropped_dupes} | OPSEC filtered: {dropped_opsec}")
+    print(f"Pipeline v6.0 complete -> {len(final_signals)} cumulative signals in radar.db ({new_count} new, {updated_count} updated).")
+    print(f"  Raw: {len(raw_records)} | Batch: {len(batch_signals)} | Filtered/Dupes: {dropped_dupes} | OPSEC filtered: {dropped_opsec}")
+    print(f"  APIs OK: {apis_ok}/{apis_total} | DINUM Orgs Matched: {len(matched_orgs)} (+{orgs_enriched_new} fetched) | Duration: {duration_ms}ms")
     print(f"  By source: {dict(by_source)}")
     print(f"  By kind: {dict(by_kind)}")
     print(f"  By sector: {dict(by_sector)}")

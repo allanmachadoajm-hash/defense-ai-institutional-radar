@@ -42,70 +42,100 @@ DECP_ENDPOINT = "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets
 EUROPARL_ENDPOINT = "https://data.europarl.europa.eu/api/v2/adopted-texts"
 CERT_FR_ENDPOINT = "https://www.cert.ssi.gouv.fr/alerte/feed/"
 EC_PRESS_ENDPOINT = "https://ec.europa.eu/commission/presscorner/api/search"
+CISA_KEV_ENDPOINT = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+GOV_UK_SEARCH_ENDPOINT = "https://www.gov.uk/api/search.json"
+SWISS_FED_RSS_ENDPOINT = "https://www.newsd.admin.ch/newsd/feeds/rss?lang=en&org-nr=1"
+SENAT_ATOM_ENDPOINT = "https://www.senat.fr/rss/textes.xml"
+VIE_PUBLIQUE_RSS_ENDPOINT = "https://www.vie-publique.fr/actualites-feeds.xml"
+CNIL_RSS_ENDPOINT = "https://www.cnil.fr/fr/rss.xml"
+EMA_RSS_ENDPOINT = "https://www.ema.europa.eu/en/news.xml"
+IAEA_RSS_ENDPOINT = "https://www.iaea.org/feeds/topnews"
+WTO_RSS_ENDPOINT = "https://www.wto.org/library/rss/latest_news_e.xml"
+ECB_RSS_ENDPOINT = "https://www.ecb.europa.eu/rss/press.html"
 EURLEX_CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "eurlex_cache.json"
 
 BOAMP_BUCKETS: list[dict[str, Any]] = [
     {
-        "sector": "Defense & Dual-Use",
+        "sector": "Defense & Space",
         "objet_where": (
             '(search(objet, "drone") OR search(objet, "radar") '
             'OR search(objet, "militaire") OR search(objet, "balistique") '
             'OR search(objet, "optronique") OR search(objet, "defense nationale") '
-            'OR search(objet, "anti-drone") OR search(objet, "c-uas"))'
+            'OR search(objet, "anti-drone") OR search(objet, "spatial") OR search(objet, "satellite"))'
         ),
-        "limit": 25,
+        "limit": 35,
     },
     {
-        "sector": "AI & Cyber",
+        "sector": "AI, Cyber & Digital Policy",
         "objet_where": (
             '(search(objet, "cybersecurite") OR search(objet, "intelligence artificielle") '
             'OR search(objet, "siem") OR search(objet, "cloud souverain") '
             'OR search(objet, "cryptographie") OR search(objet, "pentest") '
             'OR search(objet, "cyberdefense") OR search(objet, "analyse de la menace"))'
         ),
-        "limit": 25,
+        "limit": 35,
     },
     {
         "sector": "Semiconductors & Critical Tech",
         "objet_where": (
             '(search(objet, "semi-conducteur") OR search(objet, "photonique") '
             'OR search(objet, "laser") OR search(objet, "quantique") '
-            'OR search(objet, "satellite") OR search(objet, "spatial") '
-            'OR search(objet, "microelectronique") OR search(objet, "optronique"))'
+            'OR search(objet, "microelectronique") OR search(objet, "capteur optique") '
+            'OR search(objet, "supraconducteur") OR search(objet, "instrumentation scientifique"))'
         ),
-        "limit": 25,
+        "limit": 35,
     },
     {
-        "sector": "Energy & Sovereignty",
+        "sector": "Energy, Nuclear & Industry",
         "objet_where": (
             '(search(objet, "hydrogene") OR search(objet, "nucleaire") '
             'OR search(objet, "decarbonation") OR search(objet, "batterie") '
-            'OR search(objet, "souverainete") OR search(objet, "france 2030") '
-            'OR search(objet, "smart grid") OR search(objet, "photovoltaique"))'
+            'OR search(objet, "datacenter") OR search(objet, "centre de donnees") '
+            'OR search(objet, "reseau electrique") OR search(objet, "photovoltaique"))'
         ),
-        "limit": 25,
+        "limit": 35,
+    },
+    {
+        "sector": "Health, Agri & Public Affairs",
+        "objet_where": (
+            '(search(objet, "sante numerique") OR search(objet, "hopital numerique") '
+            'OR search(objet, "agriculture") OR search(objet, "traitement de l\'eau") '
+            'OR search(objet, "biodiversite") OR search(objet, "france 2030") '
+            'OR search(objet, "etude d\'impact") OR search(objet, "transition ecologique"))'
+        ),
+        "limit": 30,
     },
 ]
 
 TED_BUCKETS: list[dict[str, Any]] = [
     {
-        "sector": "Defense & Dual-Use",
+        "sector": "Defense & Space",
         "cpv": ["35200000", "35300000", "35400000", "35600000", "35700000"],
-        "limit": 15,
+        "limit": 20,
     },
     {
-        "sector": "AI & Cyber",
+        "sector": "AI, Cyber & Digital Policy",
         "cpv": ["72212730", "72222300", "72260000", "72500000", "72800000", "48730000"],
-        "limit": 15,
+        "limit": 20,
     },
     {
         "sector": "Semiconductors & Critical Tech",
         "cpv": ["31710000", "32200000", "32500000", "38100000", "38600000", "73100000"],
-        "limit": 15,
+        "limit": 20,
     },
     {
-        "sector": "Energy & Sovereignty",
-        "cpv": ["09310000", "09330000", "31120000", "31682000", "71314000", "73200000"],
+        "sector": "Energy, Nuclear & Industry",
+        "cpv": ["09310000", "09330000", "31120000", "31682000", "71314000", "31150000"],
+        "limit": 20,
+    },
+    {
+        "sector": "Health, Agri & Public Affairs",
+        "cpv": ["33600000", "73110000", "85100000", "77100000"],
+        "limit": 20,
+    },
+    {
+        "sector": "Energy, Nuclear & Industry",
+        "cpv": ["45232000", "65100000", "90500000"],
         "limit": 15,
     },
 ]
@@ -151,33 +181,36 @@ SEDIA_BUCKETS: list[dict[str, Any]] = [
         "programme_ids": ["44181033"],
         "text": "*",
         "buyer": "European Commission — EDF / EDIP",
-        "sector": "Defense & Dual-Use",
-        "page_size": 12,
+        "sector": "Defense & Space",
+        "page_size": 20,
     },
     {
         "label": "Digital Europe",
         "programme_ids": ["43152860"],
         "text": "cybersecurity OR AI OR semiconductor OR chips OR cloud",
         "buyer": "European Commission — Digital Europe",
-        "sector": "AI & Cyber",
-        "page_size": 12,
+        "sector": "AI, Cyber & Digital Policy",
+        "page_size": 20,
     },
     {
         "label": "Horizon Europe",
         "programme_ids": ["43108390"],
-        "text": 'semiconductor OR photonics OR quantum OR cybersecurity OR drone OR space OR "critical raw materials"',
+        "text": 'semiconductor OR photonics OR quantum OR cybersecurity OR drone OR space OR "critical raw materials" OR health OR energy',
         "buyer": "European Commission — Horizon Europe",
         "sector": "Semiconductors & Critical Tech",
-        "page_size": 14,
+        "page_size": 20,
     },
 ]
 
 DATAGOUV_QUERIES: list[dict[str, str]] = [
-    {"query": "france 2030", "sector": "Energy & Sovereignty"},
-    {"query": "defense", "sector": "Defense & Dual-Use"},
+    {"query": "france 2030", "sector": "Energy, Nuclear & Industry"},
+    {"query": "defense", "sector": "Defense & Space"},
     {"query": "semi-conducteurs", "sector": "Semiconductors & Critical Tech"},
-    {"query": "intelligence artificielle", "sector": "AI & Cyber"},
-    {"query": "souverainete industrielle", "sector": "Energy & Sovereignty"},
+    {"query": "intelligence artificielle", "sector": "AI, Cyber & Digital Policy"},
+    {"query": "energie nucleaire", "sector": "Energy, Nuclear & Industry"},
+    {"query": "sante", "sector": "Health, Agri & Public Affairs"},
+    {"query": "agriculture", "sector": "Health, Agri & Public Affairs"},
+    {"query": "commerce exterieur", "sector": "Trade, Sanctions & Geopolitics"},
 ]
 
 
@@ -463,7 +496,7 @@ def collect_boamp_awards(session: requests.Session) -> tuple[list[dict[str, Any]
     for bucket in BOAMP_BUCKETS:
         params = {
             "where": f"nature='ATTRIBUTION' AND {bucket['objet_where']}",
-            "limit": 20,
+            "limit": 30,
             "order_by": "dateparution desc",
         }
         try:
@@ -639,7 +672,7 @@ def collect_ted_awards(session: requests.Session) -> tuple[list[dict[str, Any]],
                 f"AND classification-cpv IN ({cpv_expr}) AND publication-date >= {since_date}"
             ),
             "fields": TED_FIELDS,
-            "limit": 10,
+            "limit": 18,
             "page": 1,
         }
         try:
@@ -825,7 +858,7 @@ def collect_us_bis(session: requests.Session) -> tuple[list[dict[str, Any]], dic
             FEDREG_BIS_ENDPOINT,
             params={
                 "conditions[agencies][]": "industry-and-security-bureau",
-                "per_page": 15,
+                "per_page": 25,
                 "order": "newest",
             },
             timeout=REQUEST_TIMEOUT,
@@ -891,10 +924,10 @@ SELECT DISTINCT ?celex ?date ?title WHERE {{
   ?exp cdm:expression_uses_language <http://publications.europa.eu/resource/authority/language/ENG> .
   ?exp cdm:expression_title ?title .
   FILTER(?date >= "{since_iso}"^^<http://www.w3.org/2001/XMLSchema#date>)
-  FILTER(REGEX(STR(?title), "artificial intelligence|dual-use|semiconductor|defence|cybersecurity|critical raw|chips|space", "i"))
+  FILTER(REGEX(STR(?title), "artificial intelligence|dual-use|semiconductor|defence|cybersecurity|critical raw|chips|space|energy|nuclear|trade|tariff|sanction|health|medicine|agriculture|sustainability|cloud|financial|competition", "i"))
 }}
 ORDER BY DESC(?date)
-LIMIT 15"""
+LIMIT 25"""
 
     for attempt in range(2):
         try:
@@ -922,7 +955,7 @@ LIMIT 15"""
                         "title": title,
                         "buyer": "European Union — Official Journal",
                         "country": "EUR",
-                        "sector_hint": "Defense & Dual-Use",
+                        "sector_hint": "Defense & Space",
                         "published_date": pub_date,
                         "deadline": "",
                         "summary": f"CELEX: {celex} · Official EU legislative or implementing act via EUR-Lex SPARQL.",
@@ -966,14 +999,19 @@ def collect_ec_press(session: requests.Session) -> tuple[list[dict[str, Any]], d
     seen_refs: set[str] = set()
 
     for kw, sector_hint in (
-        ("defence", "Defense & Dual-Use"),
+        ("defence", "Defense & Space"),
         ("semiconductors", "Semiconductors & Critical Tech"),
-        ("cybersecurity", "AI & Cyber"),
+        ("cybersecurity", "AI, Cyber & Digital Policy"),
+        ("energy", "Energy, Nuclear & Industry"),
+        ("trade", "Trade, Sanctions & Geopolitics"),
+        ("health", "Health, Agri & Public Affairs"),
+        ("agriculture", "Health, Agri & Public Affairs"),
+        ("competition", "Trade, Sanctions & Geopolitics"),
     ):
         try:
             resp = session.get(
                 EC_PRESS_ENDPOINT,
-                params={"language": "en", "text": kw, "pagesize": 6},
+                params={"language": "en", "text": kw, "pagesize": 4},
                 timeout=REQUEST_TIMEOUT,
             )
             resp.raise_for_status()
@@ -1020,7 +1058,7 @@ def collect_ec_press(session: requests.Session) -> tuple[list[dict[str, Any]], d
             errors.append(f"{kw}: {exc}")
 
     records.sort(key=lambda x: x["published_date"], reverse=True)
-    return records[:12], _health("EC_PRESS", "EC Presscorner (DG DEFIS/EU)", records[:12], errors, t0)
+    return records[:24], _health("EC_PRESS", "EC Presscorner (DG DEFIS/EU)", records[:24], errors, t0)
 
 
 def collect_datagouv(session: requests.Session) -> tuple[list[dict[str, Any]], dict[str, Any]]:
@@ -1093,6 +1131,8 @@ def collect_uk_fts(session: requests.Session) -> tuple[list[dict[str, Any]], dic
         "ministry of defence", "dstl", "defence", "defense", "military", "cyber",
         "radar", "drone", "uav", "satellite", "space", "semiconductor", "quantum",
         "artificial intelligence", "nuclear", "c-uas", "electronic warfare", "sovereign",
+        "energy", "health", "nhs", "data", "cloud", "digital", "gambling",
+        "trade", "transport", "water",
     )
     excl_kws = ("furniture", "tent", "boiler", "plant room", "catering", "cleaning", "asbestos", "roofing", "plumbing", "painting")
     url: str | None = f"{UK_FTS_ENDPOINT}?limit=100&stages=tender"
@@ -1124,13 +1164,17 @@ def collect_uk_fts(session: requests.Session) -> tuple[list[dict[str, Any]], dic
                 cpv = str((tnd.get("classification") or {}).get("id") or "").strip()
                 notice_url = f"https://www.find-tender.service.gov.uk/Notice/{rel_id}" if rel_id else "https://www.find-tender.service.gov.uk/"
 
-                sector = "Defense & Dual-Use"
-                if any(k in blob for k in ("cyber", "artificial intelligence")):
-                    sector = "AI & Cyber"
-                elif any(k in blob for k in ("semiconductor", "quantum", "space", "satellite")):
+                sector = "Defense & Space"
+                if any(k in blob for k in ("cyber", "artificial intelligence", "data", "cloud", "digital", "gambling")):
+                    sector = "AI, Cyber & Digital Policy"
+                elif any(k in blob for k in ("semiconductor", "quantum")):
                     sector = "Semiconductors & Critical Tech"
-                elif "nuclear" in blob:
-                    sector = "Energy & Sovereignty"
+                elif any(k in blob for k in ("nuclear", "energy", "water")):
+                    sector = "Energy, Nuclear & Industry"
+                elif any(k in blob for k in ("health", "nhs")):
+                    sector = "Health, Agri & Public Affairs"
+                elif "trade" in blob:
+                    sector = "Trade, Sanctions & Geopolitics"
 
                 records.append(
                     {
@@ -1177,10 +1221,14 @@ def collect_decp_fr(session: requests.Session) -> tuple[list[dict[str, Any]], di
             'OR search(objetmarche, "radar") OR search(objetmarche, "intelligence artificielle") '
             'OR search(objetmarche, "satellite") OR search(objetmarche, "quantique") '
             'OR search(objetmarche, "optronique") OR search(objetmarche, "semi-conducteur") '
-            'OR search(objetmarche, "militaire"))'
+            'OR search(objetmarche, "militaire") OR search(objetmarche, "nucleaire") '
+            'OR search(objetmarche, "hydrogene") OR search(objetmarche, "datacenter") '
+            'OR search(objetmarche, "cloud") OR search(objetmarche, "spatial") '
+            'OR search(objetmarche, "sante") OR search(objetmarche, "telecom") '
+            'OR search(objetmarche, "eau"))'
         ),
         "order_by": "datenotification desc",
-        "limit": 40,
+        "limit": 80,
     }
     try:
         resp = session.get(DECP_ENDPOINT, params=params, timeout=REQUEST_TIMEOUT)
@@ -1210,6 +1258,7 @@ def collect_decp_fr(session: requests.Session) -> tuple[list[dict[str, Any]], di
             if cpv:
                 summary_parts.append(f"CPV: {cpv}")
 
+            winner_siret = str(item.get("siretetablissement") or "").strip()
             records.append(
                 {
                     "id": f"DECP-{rid[:18]}",
@@ -1219,7 +1268,7 @@ def collect_decp_fr(session: requests.Session) -> tuple[list[dict[str, Any]], di
                     "title": title,
                     "buyer": buyer,
                     "country": "FRA",
-                    "sector_hint": "Defense & Dual-Use",
+                    "sector_hint": "Defense & Space",
                     "published_date": pub_date,
                     "deadline": "",
                     "summary": " · ".join(summary_parts) + ".",
@@ -1232,7 +1281,8 @@ def collect_decp_fr(session: requests.Session) -> tuple[list[dict[str, Any]], di
                     "lots_count": None,
                     "cpv_code": cpv,
                     "winner": winner,
-                    "extra": {"siret": str(item.get("siretetablissement") or "")},
+                    "winner_siret": winner_siret,
+                    "extra": {"siret": winner_siret},
                 }
             )
     except Exception as exc:
@@ -1253,7 +1303,7 @@ def collect_us_itar_dfars(session: requests.Session) -> tuple[list[dict[str, Any
             {
                 "conditions[agencies][]": "state-department",
                 "conditions[term]": 'ITAR OR "defense articles" OR munitions',
-                "per_page": 8,
+                "per_page": 12,
                 "order": "newest",
             },
             "U.S. Department of State (DDTC / ITAR)",
@@ -1264,7 +1314,7 @@ def collect_us_itar_dfars(session: requests.Session) -> tuple[list[dict[str, Any
             {
                 "conditions[agencies][]": "defense-acquisition-regulations-system",
                 "conditions[type][]": ["RULE", "PRORULE"],
-                "per_page": 8,
+                "per_page": 12,
                 "order": "newest",
             },
             "U.S. DoD — Defense Acquisition Regulations (DFARS)",
@@ -1297,7 +1347,7 @@ def collect_us_itar_dfars(session: requests.Session) -> tuple[list[dict[str, Any
                         "title": title,
                         "buyer": buyer,
                         "country": "USA",
-                        "sector_hint": "Defense & Dual-Use",
+                        "sector_hint": "Defense & Space",
                         "published_date": pub_date,
                         "deadline": "",
                         "summary": summary,
@@ -1328,7 +1378,8 @@ def collect_europarl(session: requests.Session) -> tuple[list[dict[str, Any]], d
         "defence", "defense", "security", "ukraine", "artificial intelligence",
         "cyber", "semiconductor", "chips", "raw materials", "space", "dual-use",
         "export", "sanctions", "strategic", "industrial", "energy", "nuclear",
-        "china", "trade", "quantum",
+        "china", "trade", "tariff", "quantum", "health", "medicine",
+        "agriculture", "sustainability", "cloud", "data", "financial", "competition",
     )
 
     try:
@@ -1372,7 +1423,7 @@ def collect_europarl(session: requests.Session) -> tuple[list[dict[str, Any]], d
                     "title": title,
                     "buyer": "European Parliament — Plenary",
                     "country": "EUR",
-                    "sector_hint": "Defense & Dual-Use",
+                    "sector_hint": "Defense & Space",
                     "published_date": pub_date,
                     "deadline": "",
                     "summary": f"Adopted text {ident} · European Parliament Open Data API v2.",
@@ -1392,7 +1443,7 @@ def collect_europarl(session: requests.Session) -> tuple[list[dict[str, Any]], d
         errors.append(str(exc))
 
     records.sort(key=lambda x: x["published_date"], reverse=True)
-    return records[:20], _health("EUROPARL", "European Parliament API v2", records[:20], errors, t0)
+    return records[:25], _health("EUROPARL", "European Parliament API v2", records[:25], errors, t0)
 
 
 def collect_cert_fr(session: requests.Session) -> tuple[list[dict[str, Any]], dict[str, Any]]:
@@ -1425,7 +1476,7 @@ def collect_cert_fr(session: requests.Session) -> tuple[list[dict[str, Any]], di
             parsed.append((pub_iso, title, link, desc))
         parsed.sort(key=lambda x: x[0], reverse=True)
 
-        for idx, (pub_iso, title, link, desc) in enumerate(parsed[:10], start=1):
+        for idx, (pub_iso, title, link, desc) in enumerate(parsed[:15], start=1):
             code_m = re.search(r"(CERTFR-\d{4}-ALE-\d+)", link)
             rid = code_m.group(1) if code_m else f"CERTFR-{idx}"
             if len(desc) > 220:
@@ -1439,7 +1490,7 @@ def collect_cert_fr(session: requests.Session) -> tuple[list[dict[str, Any]], di
                     "title": title,
                     "buyer": "ANSSI — CERT-FR",
                     "country": "FRA",
-                    "sector_hint": "AI & Cyber",
+                    "sector_hint": "AI, Cyber & Digital Policy",
                     "published_date": pub_iso,
                     "deadline": "",
                     "summary": f"Critical cyber alert ({rid}){' · ' + desc if desc else ''} · Official ANSSI CERT-FR feed.",
@@ -1461,8 +1512,457 @@ def collect_cert_fr(session: requests.Session) -> tuple[list[dict[str, Any]], di
     return records, _health("CERT_FR", "ANSSI / CERT-FR Alerts", records, errors, t0)
 
 
+def _parse_rss_feed(
+    session: requests.Session,
+    url: str,
+    source: str,
+    source_label: str,
+    health_label: str,
+    buyer: str,
+    country: str,
+    sector_hint: str,
+    limit: int = 15,
+    id_prefix: str = "RSS",
+    keywords: tuple[str, ...] | None = None,
+    upgrade_https: bool = False,
+    fix_double_slash: bool = False,
+    proc_label: str = "Official Feed",
+    contract_type: str = "Policy Release",
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    t0 = time.perf_counter()
+    records: list[dict[str, Any]] = []
+    errors: list[str] = []
+    try:
+        resp = session.get(
+            url,
+            headers={"Accept": "application/rss+xml, application/xml, text/xml, */*"},
+            timeout=REQUEST_TIMEOUT,
+        )
+        resp.raise_for_status()
+        root = ET.fromstring(resp.content)
+        parsed = []
+        for it in root.findall(".//item"):
+            title = " ".join((it.findtext("title") or "").split())
+            link = (it.findtext("link") or "").strip()
+            pub_raw = it.findtext("pubDate") or it.findtext("{http://purl.org/dc/elements/1.1/}date") or ""
+            desc = " ".join(re.sub(r"<[^>]+>", " ", (it.findtext("description") or "")).split())
+            if not title or not link:
+                continue
+            if upgrade_https and link.startswith("http://"):
+                link = "https://" + link[7:]
+            if fix_double_slash:
+                link = re.sub(r"(https?://[^/]+)//+", r"\1/", link)
+            if keywords:
+                hay = f"{title} {desc}".lower()
+                if not any(k in hay for k in keywords):
+                    continue
+            pub_iso = ""
+            if pub_raw:
+                try:
+                    pub_iso = parsedate_to_datetime(pub_raw).strftime("%Y-%m-%d")
+                except Exception:
+                    pub_iso = _clean_date(pub_raw)
+            parsed.append((pub_iso, title, link, desc))
+        parsed.sort(key=lambda x: x[0], reverse=True)
+        for idx, (pub_iso, title, link, desc) in enumerate(parsed[:limit], start=1):
+            slug = re.sub(r"[^A-Za-z0-9]+", "-", link.rstrip("/").split("/")[-1])[:18].strip("-")
+            rid = f"{id_prefix}-{slug or idx}"
+            if len(desc) > 220:
+                desc = desc[:217].rstrip() + "..."
+            summary = f"{proc_label}{' · ' + desc if desc else ''} · Official {source_label} feed."
+            records.append(
+                {
+                    "id": rid,
+                    "source": source,
+                    "source_label": source_label,
+                    "notice_kind": "REGULATORY",
+                    "title": title,
+                    "buyer": buyer,
+                    "country": country,
+                    "sector_hint": sector_hint,
+                    "published_date": pub_iso,
+                    "deadline": "",
+                    "summary": summary,
+                    "url": link,
+                    "value_amount": None,
+                    "value_currency": "",
+                    "procedure_type": proc_label,
+                    "contract_type": contract_type,
+                    "duration_display": "",
+                    "lots_count": None,
+                    "cpv_code": "",
+                    "winner": "",
+                    "extra": {},
+                }
+            )
+    except Exception as exc:
+        errors.append(str(exc))
+    return records, _health(source, health_label, records, errors, t0)
+
+
+def collect_us_ofac_ustr(session: requests.Session) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """U.S. OFAC Sanctions & USTR Trade/Tariff actions via Federal Register API."""
+    t0 = time.perf_counter()
+    records: list[dict[str, Any]] = []
+    errors: list[str] = []
+    queries = [
+        ("OFAC", "foreign-assets-control-office", "U.S. Treasury — OFAC Sanctions", "OFAC Sanctions"),
+        ("USTR", "trade-representative-office-of-united-states", "Office of the U.S. Trade Representative (USTR)", "USTR Trade / Tariffs"),
+    ]
+    for prefix, agency, buyer, label_type in queries:
+        try:
+            resp = session.get(
+                FEDREG_BIS_ENDPOINT,
+                params={"conditions[agencies][]": agency, "per_page": 12, "order": "newest"},
+                timeout=REQUEST_TIMEOUT,
+            )
+            resp.raise_for_status()
+            for doc in resp.json().get("results", []):
+                doc_num = str(doc.get("document_number") or "").strip()
+                title = " ".join(str(doc.get("title") or "").split())
+                url = str(doc.get("html_url") or "").strip()
+                if not doc_num or not title or not url:
+                    continue
+                pub_date = _clean_date(doc.get("publication_date"))
+                doc_type = str(doc.get("type") or label_type).strip()
+                abstract = " ".join(str(doc.get("abstract") or "").split())
+                if len(abstract) > 220:
+                    abstract = abstract[:217].rstrip() + "..."
+                records.append(
+                    {
+                        "id": f"{prefix}-{doc_num}",
+                        "source": "US_OFAC_USTR",
+                        "source_label": "US OFAC/USTR",
+                        "notice_kind": "EXPORT_CONTROL",
+                        "title": title,
+                        "buyer": buyer,
+                        "country": "USA",
+                        "sector_hint": "Trade, Sanctions & Geopolitics",
+                        "published_date": pub_date,
+                        "deadline": "",
+                        "summary": f"{label_type} · {doc_type}{' · ' + abstract if abstract else ''} · U.S. Federal Register.",
+                        "url": url,
+                        "value_amount": None,
+                        "value_currency": "",
+                        "procedure_type": f"{label_type} · {doc_type}",
+                        "contract_type": "Sanctions / Trade Rule",
+                        "duration_display": "",
+                        "lots_count": None,
+                        "cpv_code": "",
+                        "winner": "",
+                        "extra": {"document_number": doc_num},
+                    }
+                )
+        except Exception as exc:
+            errors.append(f"{prefix}: {exc}")
+    return records, _health("US_OFAC_USTR", "US OFAC Sanctions & USTR Trade", records, errors, t0)
+
+
+def collect_cisa_kev(session: requests.Session) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """CISA Known Exploited Vulnerabilities (KEV) Catalog — newest critical CVEs."""
+    t0 = time.perf_counter()
+    records: list[dict[str, Any]] = []
+    errors: list[str] = []
+    try:
+        resp = session.get(CISA_KEV_ENDPOINT, timeout=REQUEST_TIMEOUT)
+        resp.raise_for_status()
+        vulns = resp.json().get("vulnerabilities", [])
+        vulns.sort(key=lambda x: str(x.get("dateAdded") or ""), reverse=True)
+        for v in vulns[:15]:
+            cve = str(v.get("cveID") or "").strip()
+            name = " ".join(str(v.get("vulnerabilityName") or cve).split())
+            if not cve:
+                continue
+            vendor = str(v.get("vendorProject") or "").strip()
+            product = str(v.get("product") or "").strip()
+            pub_date = _clean_date(v.get("dateAdded"))
+            desc = " ".join(str(v.get("shortDescription") or "").split())
+            if len(desc) > 210:
+                desc = desc[:207].rstrip() + "..."
+            title = f"{cve} — {vendor} {product}: {name}".strip()
+            records.append(
+                {
+                    "id": f"CISA-{cve}",
+                    "source": "CISA_KEV",
+                    "source_label": "CISA KEV",
+                    "notice_kind": "REGULATORY",
+                    "title": title,
+                    "buyer": "U.S. CISA — Cybersecurity & Infrastructure Security Agency",
+                    "country": "USA",
+                    "sector_hint": "AI, Cyber & Digital Policy",
+                    "published_date": pub_date,
+                    "deadline": _clean_date(v.get("dueDate")),
+                    "summary": f"KEV Advisory ({cve}){' · ' + desc if desc else ''} · Official CISA KEV catalog.",
+                    "url": f"https://nvd.nist.gov/vuln/detail/{cve}",
+                    "value_amount": None,
+                    "value_currency": "",
+                    "procedure_type": "Critical CVE Advisory",
+                    "contract_type": "Cyber Alert",
+                    "duration_display": "",
+                    "lots_count": None,
+                    "cpv_code": "",
+                    "winner": "",
+                    "extra": {"cve": cve, "vendor": vendor},
+                }
+            )
+    except Exception as exc:
+        errors.append(str(exc))
+    return records, _health("CISA_KEV", "CISA KEV Cyber Advisories", records, errors, t0)
+
+
+def collect_gov_uk(session: requests.Session) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """GOV.UK Search API — UK AI/cyber/Ofcom, sanctions/trade, defence/nuclear, digital/gambling policy."""
+    t0 = time.perf_counter()
+    records: list[dict[str, Any]] = []
+    errors: list[str] = []
+    seen_links: set[str] = set()
+    queries = [
+        ("artificial intelligence OR cyber OR ofcom", "AI, Cyber & Digital Policy"),
+        ("sanctions OR export control OR trade tariff", "Trade, Sanctions & Geopolitics"),
+        ("defence OR nuclear OR energy security", "Energy, Nuclear & Industry"),
+        ("gambling regulation OR digital policy", "AI, Cyber & Digital Policy"),
+    ]
+    noise_paths = ("/foreign-travel-advice/", "small-boats", "channel-in-small-boats", "passport")
+    for q, sector_hint in queries:
+        try:
+            resp = session.get(
+                GOV_UK_SEARCH_ENDPOINT,
+                params={"q": q, "count": 6, "order": "-public_timestamp"},
+                timeout=REQUEST_TIMEOUT,
+            )
+            resp.raise_for_status()
+            for item in resp.json().get("results", []):
+                link = str(item.get("link") or "").strip()
+                title = " ".join(str(item.get("title") or "").split())
+                if not link or not title or link in seen_links:
+                    continue
+                if any(np in link.lower() for np in noise_paths):
+                    continue
+                seen_links.add(link)
+                full_url = f"https://www.gov.uk{link}" if link.startswith("/") else link
+                pub_date = _clean_date(item.get("public_timestamp"))
+                orgs = item.get("organisations") or []
+                buyer = str(orgs[0].get("title") if orgs and isinstance(orgs[0], dict) else "UK Government").strip()
+                desc = " ".join(str(item.get("description") or "").split())
+                if len(desc) > 210:
+                    desc = desc[:207].rstrip() + "..."
+                slug = re.sub(r"[^A-Za-z0-9]+", "-", link.strip("/").split("/")[-1])[:18].strip("-")
+                records.append(
+                    {
+                        "id": f"UKGOV-{slug or len(records)+1}",
+                        "source": "GOV_UK",
+                        "source_label": "GOV.UK",
+                        "notice_kind": "REGULATORY",
+                        "title": title,
+                        "buyer": buyer,
+                        "country": "GBR",
+                        "sector_hint": sector_hint,
+                        "published_date": pub_date,
+                        "deadline": "",
+                        "summary": f"UK Official Policy Release{' · ' + desc if desc else ''} · GOV.UK API.",
+                        "url": full_url,
+                        "value_amount": None,
+                        "value_currency": "",
+                        "procedure_type": "UK Policy / Consultation",
+                        "contract_type": "Regulation / Guidance",
+                        "duration_display": "",
+                        "lots_count": None,
+                        "cpv_code": "",
+                        "winner": "",
+                        "extra": {"query": q},
+                    }
+                )
+        except Exception as exc:
+            errors.append(f"{q}: {exc}")
+    return records, _health("GOV_UK", "GOV.UK Policy & Regulators", records, errors, t0)
+
+
+def collect_swiss_fed(session: requests.Session) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    kws = (
+        "ai", "artificial intelligence", "cyber", "sanction", "export", "trade",
+        "tariff", "security", "defence", "defense", "energy", "nuclear", "research",
+        "eu", "digital", "finance", "health", "agriculture", "space", "cern", "seco",
+    )
+    return _parse_rss_feed(
+        session,
+        SWISS_FED_RSS_ENDPOINT,
+        "SWISS_FED",
+        "SWISS GOV",
+        "Swiss Federal Council (admin.ch)",
+        "Swiss Federal Council — News Service Bund",
+        "CHE",
+        "Trade, Sanctions & Geopolitics",
+        limit=15,
+        id_prefix="CH",
+        keywords=kws,
+        proc_label="Swiss Federal Release",
+        contract_type="Policy Release",
+    )
+
+
+def collect_senat_fr(session: requests.Session) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """French Senate Atom 1.0 legislative texts feed."""
+    t0 = time.perf_counter()
+    records: list[dict[str, Any]] = []
+    errors: list[str] = []
+    ns = {"a": "http://www.w3.org/2005/Atom"}
+    try:
+        resp = session.get(
+            SENAT_ATOM_ENDPOINT,
+            headers={"Accept": "application/atom+xml, application/xml, text/xml, */*"},
+            timeout=REQUEST_TIMEOUT,
+        )
+        resp.raise_for_status()
+        root = ET.fromstring(resp.content)
+        entries = root.findall("a:entry", ns)
+        for idx, entry in enumerate(entries[:15], start=1):
+            title = " ".join((entry.findtext("a:title", default="", namespaces=ns) or "").split())
+            link_el = entry.find("a:link", ns)
+            link = (link_el.attrib.get("href", "") if link_el is not None else "").strip()
+            updated = entry.findtext("a:updated", default="", namespaces=ns) or entry.findtext("a:published", default="", namespaces=ns) or ""
+            summary_raw = entry.findtext("a:summary", default="", namespaces=ns) or entry.findtext("a:content", default="", namespaces=ns) or ""
+            desc = " ".join(re.sub(r"<[^>]+>", " ", summary_raw).split())
+            if not title or not link:
+                continue
+            if len(desc) > 210:
+                desc = desc[:207].rstrip() + "..."
+            slug = re.sub(r"[^A-Za-z0-9]+", "-", link.rstrip("/").split("/")[-1])[:18].strip("-")
+            records.append(
+                {
+                    "id": f"SENAT-{slug or idx}",
+                    "source": "SENAT_FR",
+                    "source_label": "SÉNAT FR",
+                    "notice_kind": "REGULATORY",
+                    "title": title,
+                    "buyer": "Sénat — République française",
+                    "country": "FRA",
+                    "sector_hint": "Health, Agri & Public Affairs",
+                    "published_date": _clean_date(updated),
+                    "deadline": "",
+                    "summary": f"Legislative text{' · ' + desc if desc else ''} · Official French Senate Atom feed.",
+                    "url": link,
+                    "value_amount": None,
+                    "value_currency": "",
+                    "procedure_type": "FR Legislative Text",
+                    "contract_type": "Bill / Law",
+                    "duration_display": "",
+                    "lots_count": None,
+                    "cpv_code": "",
+                    "winner": "",
+                    "extra": {},
+                }
+            )
+    except Exception as exc:
+        errors.append(str(exc))
+    return records, _health("SENAT_FR", "Sénat FR Legislative Feed", records, errors, t0)
+
+
+def collect_vie_publique(session: requests.Session) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    return _parse_rss_feed(
+        session,
+        VIE_PUBLIQUE_RSS_ENDPOINT,
+        "VIE_PUBLIQUE",
+        "VIE-PUBLIQUE",
+        "Vie-Publique.fr (DILA FR)",
+        "DILA — Vie-Publique.fr",
+        "FRA",
+        "Health, Agri & Public Affairs",
+        limit=15,
+        id_prefix="VP",
+        proc_label="FR Public Policy Brief",
+        contract_type="Institutional Brief",
+    )
+
+
+def collect_cnil_fr(session: requests.Session) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    return _parse_rss_feed(
+        session,
+        CNIL_RSS_ENDPOINT,
+        "CNIL_FR",
+        "CNIL FR",
+        "CNIL (FR Data & AI Regulator)",
+        "CNIL — Commission Nationale de l'Informatique et des Libertés",
+        "FRA",
+        "AI, Cyber & Digital Policy",
+        limit=10,
+        id_prefix="CNIL",
+        proc_label="Data & AI Governance",
+        contract_type="Guidance / Decision",
+    )
+
+
+def collect_ema_eu(session: requests.Session) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    return _parse_rss_feed(
+        session,
+        EMA_RSS_ENDPOINT,
+        "EMA_EU",
+        "EMA HEALTH",
+        "European Medicines Agency (EMA)",
+        "European Medicines Agency (EMA)",
+        "EUR",
+        "Health, Agri & Public Affairs",
+        limit=12,
+        id_prefix="EMA",
+        proc_label="EU Health / Pharma Release",
+        contract_type="Regulatory News",
+    )
+
+
+def collect_iaea_nuc(session: requests.Session) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    return _parse_rss_feed(
+        session,
+        IAEA_RSS_ENDPOINT,
+        "IAEA_NUC",
+        "IAEA NUCLEAR",
+        "IAEA Nuclear Policy & Safety",
+        "International Atomic Energy Agency (IAEA)",
+        "EUR",
+        "Energy, Nuclear & Industry",
+        limit=12,
+        id_prefix="IAEA",
+        upgrade_https=True,
+        proc_label="Nuclear Safety / Policy",
+        contract_type="International Update",
+    )
+
+
+def collect_wto_trade(session: requests.Session) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    return _parse_rss_feed(
+        session,
+        WTO_RSS_ENDPOINT,
+        "WTO_TRADE",
+        "WTO TRADE",
+        "WTO Global Trade & Tariffs",
+        "World Trade Organization (WTO)",
+        "CHE",
+        "Trade, Sanctions & Geopolitics",
+        limit=12,
+        id_prefix="WTO",
+        proc_label="Global Trade / Tariff Update",
+        contract_type="Trade Policy",
+    )
+
+
+def collect_ecb_eu(session: requests.Session) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    return _parse_rss_feed(
+        session,
+        ECB_RSS_ENDPOINT,
+        "ECB_EU",
+        "ECB MACRO",
+        "European Central Bank (ECB)",
+        "European Central Bank (ECB)",
+        "EUR",
+        "Trade, Sanctions & Geopolitics",
+        limit=12,
+        id_prefix="ECB",
+        fix_double_slash=True,
+        proc_label="EU Macro / Monetary Release",
+        contract_type="Central Bank Press",
+    )
+
+
 def collect_all() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Run all 13 official live collectors independently so one hiccup never breaks the pipeline."""
+    """Run all 25 official live collectors independently so one hiccup never breaks the pipeline."""
     session = _make_session()
     collectors = [
         ("BOAMP", "BOAMP FR", collect_boamp),
@@ -1474,10 +1974,21 @@ def collect_all() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
         ("EU_FUNDING", "EU Funding (EDF/Digital/Horizon)", collect_eu_funding),
         ("US_BIS", "US BIS Export Controls", collect_us_bis),
         ("US_ITAR_DOD", "US ITAR / DDTC & DoD DFARS", collect_us_itar_dfars),
+        ("US_OFAC_USTR", "US OFAC Sanctions & USTR Trade", collect_us_ofac_ustr),
+        ("CISA_KEV", "CISA KEV Cyber Advisories", collect_cisa_kev),
+        ("GOV_UK", "GOV.UK Policy & Regulators", collect_gov_uk),
+        ("SWISS_FED", "Swiss Federal Council (admin.ch)", collect_swiss_fed),
         ("EURLEX", "EUR-Lex Official Journal", collect_eurlex),
-        ("EC_PRESS", "EC Presscorner (DG DEFIS/EU)", collect_ec_press),
+        ("EC_PRESS", "EC Presscorner (EU)", collect_ec_press),
         ("EUROPARL", "European Parliament API v2", collect_europarl),
+        ("SENAT_FR", "Sénat FR Legislative Feed", collect_senat_fr),
+        ("VIE_PUBLIQUE", "Vie-Publique.fr (DILA FR)", collect_vie_publique),
+        ("CNIL_FR", "CNIL (FR Data & AI Regulator)", collect_cnil_fr),
         ("CERT_FR", "ANSSI / CERT-FR Alerts", collect_cert_fr),
+        ("EMA_EU", "European Medicines Agency (EMA)", collect_ema_eu),
+        ("IAEA_NUC", "IAEA Nuclear Policy & Safety", collect_iaea_nuc),
+        ("WTO_TRADE", "WTO Global Trade & Tariffs", collect_wto_trade),
+        ("ECB_EU", "European Central Bank (ECB)", collect_ecb_eu),
         ("INSTITUTIONAL", "data.gouv.fr (FR)", collect_datagouv),
     ]
     all_records: list[dict[str, Any]] = []
