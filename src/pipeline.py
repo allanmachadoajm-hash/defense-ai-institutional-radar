@@ -271,7 +271,10 @@ SOVEREIGN_BUYER_PATTERNS: tuple[str, ...] = (
     r"\bbpifrance\b", r"\bademe\b", r"meteo-france", r"\bshom\b", r"\bign\b",
     r"european commission", r"european union", r"\boccar\b", r"\bnspa\b",
     r"\bnato\b", r"\botan\b", r"european defence", r"european space agency",
-    r"u\.s\. bureau of industry and security", r"ministry of defen",
+    r"u\.s\. bureau of industry and security", r"u\.s\. department of state",
+    r"defense acquisition regulations", r"\bdfars\b", r"\bddtc\b",
+    r"ministry of defen", r"\bdstl\b", r"uk space agency",
+    r"european parliament", r"cert-fr",
     r"armed forces", r"forsvarets", r"forsvarsmateriell", r"bundeswehr",
     r"ministero della difesa", r"ministerio de defensa", r"\bdreal\b", r"\bsgar\b",
     r"ministere de la", r"ministere du ", r"etat francais",
@@ -310,6 +313,11 @@ ENTITY_PATTERNS: list[tuple[str, str]] = [
     (r"chips act|chips joint", "EU Chips Act"),
     (r"ai act|artificial intelligence act", "AI Act"),
     (r"bureau of industry and security|\bbis\b", "US BIS"),
+    (r"\bitar\b|\bddtc\b", "ITAR / DDTC"),
+    (r"\bdfars\b", "DFARS"),
+    (r"cert-fr|\banssi\b", "ANSSI / CERT-FR"),
+    (r"european parliament", "European Parliament"),
+    (r"ministry of defence|\bdstl\b", "UK MoD"),
     (r"entity list", "Entity List"),
     (r"critical raw|critical minerals", "Critical Raw Materials"),
     (r"\bairbus\b", "Airbus"),
@@ -617,8 +625,10 @@ def _clean_title(title: str, source: str = "") -> str:
 
 def _is_noise(title: str, buyer: str = "", source: str = "", raw_id: str = "") -> bool:
     hay = _normalize_text(f"{title} {buyer}")
-    if source in ("BOAMP", "BOAMP_AWARD"):
+    if source in ("BOAMP", "BOAMP_AWARD", "DECP_FR"):
         if any(pat in hay for pat in NOISE_EXCLUSION_PATTERNS):
+            return True
+        if "defense incendie" in hay or "contre l'incendie" in hay:
             return True
         t_low = _normalize_text(title)
         if not any(term in t_low for term in STRATEGIC_BOAMP_TERMS):
@@ -633,8 +643,8 @@ def _is_noise(title: str, buyer: str = "", source: str = "", raw_id: str = "") -
     elif source in ("TED", "TED_AWARD"):
         if any(pat in hay for pat in ("fire engine", "loschgruppenfahrzeug", "feuerwehr", "cantine", "nettoyage", "municipal police", "lesy ceske", "brokovych", "television aerials", "hunting")):
             return True
-    elif source == "US_BIS":
-        if any(pat in hay for pat in ("agency information collection activities", "paperwork reduction act", "proposed information collection")):
+    elif source in ("US_BIS", "US_ITAR_DOD"):
+        if any(pat in hay for pat in ("agency information collection activities", "paperwork reduction act", "proposed information collection", "information collection requirement")):
             return True
     elif source == "INSTITUTIONAL":
         if any(pat in hay for pat in ("classes defense", "effectifs de la defense", "abonnement a une base de donnees")):
@@ -791,14 +801,19 @@ def run_pipeline() -> None:
     final_signals = _select_balanced(
         normalized,
         max_per_source={
-            "BOAMP": 28,
-            "BOAMP_AWARD": 12,
-            "TED": 28,
-            "TED_AWARD": 12,
+            "BOAMP": 24,
+            "BOAMP_AWARD": 10,
+            "DECP_FR": 12,
+            "TED": 24,
+            "TED_AWARD": 10,
+            "UK_FTS": 10,
             "EU_FUNDING": 20,
-            "US_BIS": 12,
-            "EURLEX": 10,
-            "INSTITUTIONAL": 15,
+            "US_BIS": 10,
+            "US_ITAR_DOD": 10,
+            "EURLEX": 8,
+            "EUROPARL": 10,
+            "CERT_FR": 8,
+            "INSTITUTIONAL": 10,
         },
     )
 

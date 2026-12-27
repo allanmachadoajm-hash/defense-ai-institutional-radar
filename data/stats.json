@@ -1,76 +1,86 @@
 {
-  "generated_at_utc": "2026-12-27T15:39:19+00:00",
+  "generated_at_utc": "2026-12-27T15:48:39+00:00",
   "reference_date": "2026-12-27",
-  "total_signals": 137,
-  "sovereign_count": 64,
-  "raw_collected": 367,
-  "deduplicated_out": 146,
+  "total_signals": 151,
+  "sovereign_count": 84,
+  "raw_collected": 436,
+  "deduplicated_out": 175,
   "opsec_filtered_out": 0,
-  "open_or_active": 27,
-  "p1_count": 20,
-  "high_priority_70plus": 34,
-  "awards_count": 24,
+  "open_or_active": 28,
+  "p1_count": 21,
+  "high_priority_70plus": 33,
+  "awards_count": 32,
   "funding_count": 20,
-  "regulatory_count": 22,
-  "disclosed_value_eur_total": 1404634228.41,
-  "disclosed_value_count": 40,
+  "regulatory_count": 38,
+  "disclosed_value_eur_total": 1422949609.95,
+  "disclosed_value_count": 48,
   "countries_count": 18,
-  "sources_count": 8,
-  "avg_score": 62.1,
+  "sources_count": 12,
+  "avg_score": 60.6,
   "by_source": {
-    "BOAMP FR": 28,
-    "TED EU": 28,
+    "BOAMP FR": 24,
+    "TED EU": 24,
     "EU FUNDING": 20,
-    "INSTITUTIONAL": 15,
-    "US BIS": 12,
-    "BOAMP AWARD": 12,
-    "TED AWARD": 12,
-    "EUR-LEX": 10
+    "DECP FR": 12,
+    "US BIS": 10,
+    "BOAMP AWARD": 10,
+    "US ITAR/DoD": 10,
+    "EUROPARL": 10,
+    "TED AWARD": 10,
+    "INSTITUTIONAL": 10,
+    "CERT-FR": 8,
+    "UK GOV": 3
   },
   "by_kind": {
-    "TENDER": 56,
-    "AWARD": 24,
+    "TENDER": 51,
+    "AWARD": 32,
     "FUNDING": 20,
-    "INSTITUTIONAL": 15,
-    "EXPORT_CONTROL": 12,
-    "REGULATORY": 10
+    "EXPORT_CONTROL": 20,
+    "REGULATORY": 18,
+    "INSTITUTIONAL": 10
   },
   "by_sector": {
-    "Defense & Dual-Use": 58,
-    "AI & Cyber": 37,
-    "Semiconductors & Critical Tech": 35,
+    "Defense & Dual-Use": 74,
+    "AI & Cyber": 43,
+    "Semiconductors & Critical Tech": 27,
     "Energy & Sovereignty": 7
   },
   "by_country": {
-    "FRA": 55,
+    "FRA": 64,
     "EUR": 30,
-    "USA": 12,
+    "USA": 20,
     "DEU": 8,
     "POL": 7,
-    "SWE": 5,
-    "ESP": 4,
+    "SWE": 4,
+    "GBR": 3,
+    "ESP": 3,
     "DNK": 2,
-    "CZE": 2,
     "NOR": 2,
-    "LVA": 2,
-    "NLD": 2,
     "MLT": 1,
     "ITA": 1,
     "IRL": 1,
+    "LVA": 1,
     "HRV": 1,
-    "ROU": 1,
-    "SVK": 1
+    "CZE": 1,
+    "NLD": 1,
+    "ROU": 1
   },
   "by_entity": {
-    "Space / Spatial": 14,
-    "US BIS": 12,
     "Horizon Europe": 11,
+    "Space / Spatial": 11,
+    "US BIS": 10,
+    "European Parliament": 10,
     "EDF / EDIP": 8,
-    "France 2030": 4,
-    "Critical Raw Materials": 3,
+    "ANSSI": 8,
+    "ANSSI / CERT-FR": 8,
+    "DFARS": 6,
+    "ITAR / DDTC": 4,
     "Digital Europe": 2,
+    "Thales": 2,
+    "France 2030": 2,
+    "Critical Raw Materials": 1,
     "Entity List": 1,
-    "Thales": 1
+    "UK MoD": 1
   },
   "source_health": [
     {
@@ -78,98 +88,149 @@
       "label": "BOAMP FR",
       "status": "OK",
       "raw_count": 100,
-      "latency_ms": 2179,
+      "latency_ms": 3195,
       "errors": [],
-      "checked_at_utc": "2026-12-27T15:38:48+00:00"
+      "checked_at_utc": "2026-12-27T15:47:32+00:00"
     },
     {
       "source": "BOAMP_AWARD",
       "label": "BOAMP Awards (FR)",
       "status": "OK",
       "raw_count": 80,
-      "latency_ms": 1796,
+      "latency_ms": 2254,
       "errors": [],
-      "checked_at_utc": "2026-12-27T15:38:50+00:00"
+      "checked_at_utc": "2026-12-27T15:47:34+00:00"
+    },
+    {
+      "source": "DECP_FR",
+      "label": "DECP Bercy (FR Contracts)",
+      "status": "OK",
+      "raw_count": 40,
+      "latency_ms": 626,
+      "errors": [],
+      "checked_at_utc": "2026-12-27T15:47:35+00:00"
     },
     {
       "source": "TED",
       "label": "TED EU",
       "status": "OK",
       "raw_count": 60,
-      "latency_ms": 1218,
+      "latency_ms": 1433,
       "errors": [],
-      "checked_at_utc": "2026-12-27T15:38:51+00:00"
+      "checked_at_utc": "2026-12-27T15:47:36+00:00"
     },
     {
       "source": "TED_AWARD",
       "label": "TED Awards (EU)",
       "status": "OK",
       "raw_count": 40,
-      "latency_ms": 816,
+      "latency_ms": 818,
       "errors": [],
-      "checked_at_utc": "2026-12-27T15:38:52+00:00"
+      "checked_at_utc": "2026-12-27T15:47:37+00:00"
+    },
+    {
+      "source": "UK_FTS",
+      "label": "UK Find a Tender (OCDS)",
+      "status": "OK",
+      "raw_count": 3,
+      "latency_ms": 14077,
+      "errors": [],
+      "checked_at_utc": "2026-12-27T15:47:51+00:00"
     },
     {
       "source": "EU_FUNDING",
       "label": "EU Funding (EDF/Digital/Horizon)",
       "status": "OK",
       "raw_count": 38,
-      "latency_ms": 1024,
+      "latency_ms": 1033,
       "errors": [],
-      "checked_at_utc": "2026-12-27T15:38:53+00:00"
+      "checked_at_utc": "2026-12-27T15:47:52+00:00"
     },
     {
       "source": "US_BIS",
       "label": "US BIS Export Controls",
       "status": "OK",
       "raw_count": 15,
-      "latency_ms": 577,
+      "latency_ms": 525,
       "errors": [],
-      "checked_at_utc": "2026-12-27T15:38:54+00:00"
+      "checked_at_utc": "2026-12-27T15:47:53+00:00"
+    },
+    {
+      "source": "US_ITAR_DOD",
+      "label": "US ITAR / DDTC & DoD DFARS",
+      "status": "OK",
+      "raw_count": 16,
+      "latency_ms": 270,
+      "errors": [],
+      "checked_at_utc": "2026-12-27T15:47:53+00:00"
     },
     {
       "source": "EURLEX",
       "label": "EUR-Lex Official Journal",
+      "status": "ERROR",
+      "raw_count": 0,
+      "latency_ms": 35413,
+      "errors": [
+        "HTTPSConnectionPool(host='publications.europa.eu', port=443): Read timed out. (read timeout=35)"
+      ],
+      "checked_at_utc": "2026-12-27T15:48:28+00:00"
+    },
+    {
+      "source": "EUROPARL",
+      "label": "European Parliament API v2",
       "status": "OK",
       "raw_count": 15,
-      "latency_ms": 22475,
+      "latency_ms": 7753,
       "errors": [],
-      "checked_at_utc": "2026-12-27T15:39:16+00:00"
+      "checked_at_utc": "2026-12-27T15:48:36+00:00"
+    },
+    {
+      "source": "CERT_FR",
+      "label": "ANSSI / CERT-FR Alerts",
+      "status": "OK",
+      "raw_count": 10,
+      "latency_ms": 1163,
+      "errors": [],
+      "checked_at_utc": "2026-12-27T15:48:37+00:00"
     },
     {
       "source": "INSTITUTIONAL",
       "label": "data.gouv.fr (FR)",
       "status": "OK",
       "raw_count": 19,
-      "latency_ms": 926,
+      "latency_ms": 874,
       "errors": [],
-      "checked_at_utc": "2026-12-27T15:39:17+00:00"
+      "checked_at_utc": "2026-12-27T15:48:38+00:00"
     }
   ],
   "history": [
     {
       "date": "2026-12-27",
-      "total": 137,
-      "open_tenders": 27,
-      "p1_count": 20,
-      "awards": 24,
+      "total": 151,
+      "open_tenders": 28,
+      "p1_count": 21,
+      "awards": 32,
       "funding": 20,
-      "regulatory": 22,
-      "disclosed_value_eur": 1404634228,
+      "regulatory": 38,
+      "disclosed_value_eur": 1422949610,
       "by_source": {
         "EU FUNDING": 20,
-        "US BIS": 12,
-        "BOAMP AWARD": 12,
-        "EUR-LEX": 10,
-        "BOAMP FR": 28,
-        "TED AWARD": 12,
-        "INSTITUTIONAL": 15,
-        "TED EU": 28
+        "US BIS": 10,
+        "BOAMP AWARD": 10,
+        "US ITAR/DoD": 10,
+        "CERT-FR": 8,
+        "BOAMP FR": 24,
+        "EUROPARL": 10,
+        "TED AWARD": 10,
+        "DECP FR": 12,
+        "INSTITUTIONAL": 10,
+        "TED EU": 24,
+        "UK GOV": 3
       },
       "by_sector": {
-        "Semiconductors & Critical Tech": 35,
-        "Defense & Dual-Use": 58,
-        "AI & Cyber": 37,
+        "Semiconductors & Critical Tech": 27,
+        "Defense & Dual-Use": 74,
+        "AI & Cyber": 43,
         "Energy & Sovereignty": 7
       }
     }

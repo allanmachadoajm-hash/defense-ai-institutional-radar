@@ -19,6 +19,8 @@ import datetime as dt
 import json
 import re
 import time
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
 from typing import Any
 
 import requests
@@ -34,6 +36,10 @@ SEDIA_ENDPOINT = "https://api.tech.ec.europa.eu/search-api/prod/rest/search"
 FEDREG_BIS_ENDPOINT = "https://www.federalregister.gov/api/v1/documents.json"
 EURLEX_SPARQL_ENDPOINT = "https://publications.europa.eu/webapi/rdf/sparql"
 DATAGOUV_ENDPOINT = "https://www.data.gouv.fr/api/1/datasets/"
+UK_FTS_ENDPOINT = "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages"
+DECP_ENDPOINT = "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/decp_augmente/records"
+EUROPARL_ENDPOINT = "https://data.europarl.europa.eu/api/v2/adopted-texts"
+CERT_FR_ENDPOINT = "https://www.cert.ssi.gouv.fr/alerte/feed/"
 
 BOAMP_BUCKETS: list[dict[str, Any]] = [
     {
@@ -994,17 +1000,399 @@ def collect_datagouv(session: requests.Session) -> tuple[list[dict[str, Any]], d
     return records, _health("INSTITUTIONAL", "data.gouv.fr (FR)", records, errors, t0)
 
 
+def collect_uk_fts(session: requests.Session) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """UK Find a Tender (OCDS) — post-Brexit defense, cyber, space & critical tech."""
+    t0 = time.perf_counter()
+    records: list[dict[str, Any]] = []
+    errors: list[str] = []
+    strat_kws = (
+        "ministry of defence", "dstl", "defence", "defense", "military", "cyber",
+        "radar", "drone", "uav", "satellite", "space", "semiconductor", "quantum",
+        "artificial intelligence", "nuclear", "c-uas", "electronic warfare", "sovereign",
+    )
+    excl_kws = ("furniture", "tent", "boiler", "plant room", "catering", "cleaning", "asbestos", "roofing", "plumbing", "painting")
+    url: str | None = f"{UK_FTS_ENDPOINT}?limit=100&stages=tender"
+
+    try:
+        for _ in range(4):
+            if not url:
+                break
+            resp = session.get(url, timeout=REQUEST_TIMEOUT)
+            resp.raise_for_status()
+            data = resp.json()
+            for rel in data.get("releases", []):
+                tnd = rel.get("tender") or {}
+                byr = rel.get("buyer") or {}
+                title = " ".join(str(tnd.get("title") or "").split())
+                buyer = " ".join(str(byr.get("name") or "UK Contracting Authority").split())
+                if not title:
+                    continue
+                blob = f"{title} {buyer}".lower()
+                if not any(k in blob for k in strat_kws) or any(e in blob for e in excl_kws):
+                    continue
+                rel_id = str(rel.get("id") or rel.get("ocid") or "").strip()
+                pub_date = _clean_date(rel.get("date"))
+                deadline = _clean_date((tnd.get("tenderPeriod") or {}).get("endDate"))
+                val_obj = tnd.get("value") or {}
+                val_amount = _parse_float(val_obj.get("amount"))
+                val_cur = str(val_obj.get("currency") or "GBP").upper() if val_amount is not None else ""
+                proc = str(tnd.get("procurementMethodDetails") or "").strip()
+                cpv = str((tnd.get("classification") or {}).get("id") or "").strip()
+                notice_url = f"https://www.find-tender.service.gov.uk/Notice/{rel_id}" if rel_id else "https://www.find-tender.service.gov.uk/"
+
+                sector = "Defense & Dual-Use"
+                if any(k in blob for k in ("cyber", "artificial intelligence")):
+                    sector = "AI & Cyber"
+                elif any(k in blob for k in ("semiconductor", "quantum", "space", "satellite")):
+                    sector = "Semiconductors & Critical Tech"
+                elif "nuclear" in blob:
+                    sector = "Energy & Sovereignty"
+
+                records.append(
+                    {
+                        "id": f"UKFTS-{rel_id[:20]}",
+                        "source": "UK_FTS",
+                        "source_label": "UK GOV",
+                        "notice_kind": "TENDER",
+                        "title": title,
+                        "buyer": buyer,
+                        "country": "GBR",
+                        "sector_hint": sector,
+                        "published_date": pub_date,
+                        "deadline": deadline,
+                        "summary": f"UK Find a Tender (OCDS){' · CPV: ' + cpv if cpv else ''}{' · Procedure: ' + proc if proc else ''}{' · Deadline: ' + deadline if deadline else ''}.",
+                        "url": notice_url,
+                        "value_amount": val_amount,
+                        "value_currency": val_cur,
+                        "procedure_type": proc,
+                        "contract_type": str(tnd.get("mainProcurementCategory") or "").capitalize(),
+                        "duration_display": "",
+                        "lots_count": None,
+                        "cpv_code": cpv,
+                        "winner": "",
+                        "extra": {"ocid": rel.get("ocid") or ""},
+                    }
+                )
+            url = (data.get("links") or {}).get("next")
+    except Exception as exc:
+        errors.append(str(exc))
+
+    return records, _health("UK_FTS", "UK Find a Tender (OCDS)", records, errors, t0)
+
+
+def collect_decp_fr(session: requests.Session) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """DECP Bercy (decp_augmente) — notified French contracts with exact amount & winner."""
+    t0 = time.perf_counter()
+    records: list[dict[str, Any]] = []
+    errors: list[str] = []
+
+    params = {
+        "where": (
+            'montant >= 100000 AND ('
+            'search(objetmarche, "cybersecurite") OR search(objetmarche, "drone") '
+            'OR search(objetmarche, "radar") OR search(objetmarche, "intelligence artificielle") '
+            'OR search(objetmarche, "satellite") OR search(objetmarche, "quantique") '
+            'OR search(objetmarche, "optronique") OR search(objetmarche, "semi-conducteur") '
+            'OR search(objetmarche, "militaire"))'
+        ),
+        "order_by": "datenotification desc",
+        "limit": 40,
+    }
+    try:
+        resp = session.get(DECP_ENDPOINT, params=params, timeout=REQUEST_TIMEOUT)
+        resp.raise_for_status()
+        for item in resp.json().get("results", []):
+            rid = str(item.get("id") or "").strip()
+            title = " ".join(str(item.get("objetmarche") or "").split())
+            if not rid or not title:
+                continue
+            buyer = " ".join(str(item.get("nomacheteur") or "French Contracting Authority").split())
+            winner = " ".join(str(item.get("denominationunitelegale") or item.get("denominationsocialeetablissement") or "").split())
+            val_amount = _parse_float(item.get("montant"))
+            pub_date = _clean_date(item.get("datenotification") or item.get("datepublicationdonnees"))
+            duree = item.get("dureemois")
+            dur_disp = f"{int(duree)} mo" if isinstance(duree, (int, float)) and duree > 0 else ""
+            proc = str(item.get("procedure") or "").strip()
+            cpv = str(item.get("codecpv") or "").strip()
+            canonical_url = f"https://data.economie.gouv.fr/explore/dataset/decp_augmente/table/?q={rid}"
+
+            summary_parts = ["DECP Notified Contract (Bercy)"]
+            if winner:
+                summary_parts.append(f"Awarded to: {winner}")
+            if proc:
+                summary_parts.append(f"Procedure: {proc}")
+            if dur_disp:
+                summary_parts.append(f"Duration: {dur_disp}")
+            if cpv:
+                summary_parts.append(f"CPV: {cpv}")
+
+            records.append(
+                {
+                    "id": f"DECP-{rid[:18]}",
+                    "source": "DECP_FR",
+                    "source_label": "DECP FR",
+                    "notice_kind": "AWARD",
+                    "title": title,
+                    "buyer": buyer,
+                    "country": "FRA",
+                    "sector_hint": "Defense & Dual-Use",
+                    "published_date": pub_date,
+                    "deadline": "",
+                    "summary": " · ".join(summary_parts) + ".",
+                    "url": canonical_url,
+                    "value_amount": val_amount,
+                    "value_currency": "EUR" if val_amount is not None else "",
+                    "procedure_type": proc,
+                    "contract_type": str(item.get("natureobjetmarche") or "").strip(),
+                    "duration_display": dur_disp,
+                    "lots_count": None,
+                    "cpv_code": cpv,
+                    "winner": winner,
+                    "extra": {"siret": str(item.get("siretetablissement") or "")},
+                }
+            )
+    except Exception as exc:
+        errors.append(str(exc))
+
+    return records, _health("DECP_FR", "DECP Bercy (FR Contracts)", records, errors, t0)
+
+
+def collect_us_itar_dfars(session: requests.Session) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """U.S. State Dept (DDTC / ITAR) & DoD (DFARS Rules) via Federal Register API."""
+    t0 = time.perf_counter()
+    records: list[dict[str, Any]] = []
+    errors: list[str] = []
+
+    queries = [
+        (
+            "ITAR",
+            {
+                "conditions[agencies][]": "state-department",
+                "conditions[term]": 'ITAR OR "defense articles" OR munitions',
+                "per_page": 8,
+                "order": "newest",
+            },
+            "U.S. Department of State (DDTC / ITAR)",
+            "ITAR / DDTC",
+        ),
+        (
+            "DFARS",
+            {
+                "conditions[agencies][]": "defense-acquisition-regulations-system",
+                "conditions[type][]": ["RULE", "PRORULE"],
+                "per_page": 8,
+                "order": "newest",
+            },
+            "U.S. DoD — Defense Acquisition Regulations (DFARS)",
+            "DoD DFARS",
+        ),
+    ]
+    for prefix, params, buyer, label_type in queries:
+        try:
+            resp = session.get(FEDREG_BIS_ENDPOINT, params=params, timeout=REQUEST_TIMEOUT)
+            resp.raise_for_status()
+            for doc in resp.json().get("results", []):
+                doc_num = str(doc.get("document_number") or "").strip()
+                title = " ".join(str(doc.get("title") or "").split())
+                url = str(doc.get("html_url") or "").strip()
+                if not doc_num or not title or not url:
+                    continue
+                pub_date = _clean_date(doc.get("publication_date"))
+                doc_type = str(doc.get("type") or label_type).strip()
+                abstract = " ".join(str(doc.get("abstract") or "").split())
+                if len(abstract) > 220:
+                    abstract = abstract[:217].rstrip() + "..."
+                summary = f"{label_type} · {doc_type}{' · ' + abstract if abstract else ''} · U.S. Federal Register."
+
+                records.append(
+                    {
+                        "id": f"{prefix}-{doc_num}",
+                        "source": "US_ITAR_DOD",
+                        "source_label": "US ITAR/DoD",
+                        "notice_kind": "EXPORT_CONTROL",
+                        "title": title,
+                        "buyer": buyer,
+                        "country": "USA",
+                        "sector_hint": "Defense & Dual-Use",
+                        "published_date": pub_date,
+                        "deadline": "",
+                        "summary": summary,
+                        "url": url,
+                        "value_amount": None,
+                        "value_currency": "",
+                        "procedure_type": f"{label_type} · {doc_type}",
+                        "contract_type": "Export / Defense Rule",
+                        "duration_display": "",
+                        "lots_count": None,
+                        "cpv_code": "",
+                        "winner": "",
+                        "extra": {"document_number": doc_num},
+                    }
+                )
+        except Exception as exc:
+            errors.append(f"{prefix}: {exc}")
+
+    return records, _health("US_ITAR_DOD", "US ITAR / DDTC & DoD DFARS", records, errors, t0)
+
+
+def collect_europarl(session: requests.Session) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """European Parliament Open Data API v2 — adopted plenary texts."""
+    t0 = time.perf_counter()
+    records: list[dict[str, Any]] = []
+    errors: list[str] = []
+    strat_kws = (
+        "defence", "defense", "security", "ukraine", "artificial intelligence",
+        "cyber", "semiconductor", "chips", "raw materials", "space", "dual-use",
+        "export", "sanctions", "strategic", "industrial", "energy", "nuclear",
+        "china", "trade", "quantum",
+    )
+
+    try:
+        cur_year = dt.date.today().year
+        resp = session.get(
+            EUROPARL_ENDPOINT,
+            params={"format": "application/ld+json", "limit": 100, "year": cur_year},
+            headers={"Accept": "application/ld+json, application/json"},
+            timeout=REQUEST_TIMEOUT,
+        )
+        resp.raise_for_status()
+        items = resp.json().get("data", [])
+        if len(items) < 5:
+            resp2 = session.get(
+                EUROPARL_ENDPOINT,
+                params={"format": "application/ld+json", "limit": 100},
+                headers={"Accept": "application/ld+json, application/json"},
+                timeout=REQUEST_TIMEOUT,
+            )
+            resp2.raise_for_status()
+            items = resp2.json().get("data", [])
+
+        for doc in items:
+            ident = str(doc.get("identifier") or "").strip()
+            td = doc.get("title_dcterms") or {}
+            title = ""
+            if isinstance(td, dict):
+                title = str(td.get("en") or td.get("fr") or next(iter(td.values()), "")).strip()
+            if not ident or not title:
+                continue
+            if not any(k in title.lower() for k in strat_kws):
+                continue
+            pub_date = _clean_date(doc.get("document_date"))
+            url = f"https://www.europarl.europa.eu/doceo/document/{ident}_EN.html"
+            records.append(
+                {
+                    "id": f"EP-{ident}",
+                    "source": "EUROPARL",
+                    "source_label": "EUROPARL",
+                    "notice_kind": "REGULATORY",
+                    "title": title,
+                    "buyer": "European Parliament — Plenary",
+                    "country": "EUR",
+                    "sector_hint": "Defense & Dual-Use",
+                    "published_date": pub_date,
+                    "deadline": "",
+                    "summary": f"Adopted text {ident} · European Parliament Open Data API v2.",
+                    "url": url,
+                    "value_amount": None,
+                    "value_currency": "",
+                    "procedure_type": "EP Adopted Text",
+                    "contract_type": "Resolution / Act",
+                    "duration_display": "",
+                    "lots_count": None,
+                    "cpv_code": "",
+                    "winner": "",
+                    "extra": {"identifier": ident},
+                }
+            )
+    except Exception as exc:
+        errors.append(str(exc))
+
+    records.sort(key=lambda x: x["published_date"], reverse=True)
+    return records[:20], _health("EUROPARL", "European Parliament API v2", records[:20], errors, t0)
+
+
+def collect_cert_fr(session: requests.Session) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """ANSSI / CERT-FR official critical cyber alerts RSS (sorted newest-first)."""
+    t0 = time.perf_counter()
+    records: list[dict[str, Any]] = []
+    errors: list[str] = []
+
+    try:
+        resp = session.get(
+            CERT_FR_ENDPOINT,
+            headers={"Accept": "application/rss+xml, application/xml, text/xml, */*"},
+            timeout=REQUEST_TIMEOUT,
+        )
+        resp.raise_for_status()
+        root = ET.fromstring(resp.content)
+        parsed = []
+        for it in root.findall(".//item"):
+            pub_raw = it.findtext("pubDate") or ""
+            title = " ".join((it.findtext("title") or "").split())
+            link = (it.findtext("link") or "").strip()
+            desc = " ".join((it.findtext("description") or "").split())
+            if not title or not link:
+                continue
+            try:
+                dt_obj = parsedate_to_datetime(pub_raw)
+                pub_iso = dt_obj.strftime("%Y-%m-%d")
+            except Exception:
+                pub_iso = ""
+            parsed.append((pub_iso, title, link, desc))
+        parsed.sort(key=lambda x: x[0], reverse=True)
+
+        for idx, (pub_iso, title, link, desc) in enumerate(parsed[:10], start=1):
+            code_m = re.search(r"(CERTFR-\d{4}-ALE-\d+)", link)
+            rid = code_m.group(1) if code_m else f"CERTFR-{idx}"
+            if len(desc) > 220:
+                desc = desc[:217].rstrip() + "..."
+            records.append(
+                {
+                    "id": rid,
+                    "source": "CERT_FR",
+                    "source_label": "CERT-FR",
+                    "notice_kind": "REGULATORY",
+                    "title": title,
+                    "buyer": "ANSSI — CERT-FR",
+                    "country": "FRA",
+                    "sector_hint": "AI & Cyber",
+                    "published_date": pub_iso,
+                    "deadline": "",
+                    "summary": f"Critical cyber alert ({rid}){' · ' + desc if desc else ''} · Official ANSSI CERT-FR feed.",
+                    "url": link,
+                    "value_amount": None,
+                    "value_currency": "",
+                    "procedure_type": "Critical Cyber Alert",
+                    "contract_type": "Security Alert",
+                    "duration_display": "",
+                    "lots_count": None,
+                    "cpv_code": "",
+                    "winner": "",
+                    "extra": {"alert_id": rid},
+                }
+            )
+    except Exception as exc:
+        errors.append(str(exc))
+
+    return records, _health("CERT_FR", "ANSSI / CERT-FR Alerts", records, errors, t0)
+
+
 def collect_all() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Run all official live collectors independently so one hiccup never breaks the pipeline."""
+    """Run all 13 official live collectors independently so one hiccup never breaks the pipeline."""
     session = _make_session()
     collectors = [
         ("BOAMP", "BOAMP FR", collect_boamp),
         ("BOAMP_AWARD", "BOAMP Awards (FR)", collect_boamp_awards),
+        ("DECP_FR", "DECP Bercy (FR Contracts)", collect_decp_fr),
         ("TED", "TED EU", collect_ted),
         ("TED_AWARD", "TED Awards (EU)", collect_ted_awards),
+        ("UK_FTS", "UK Find a Tender (OCDS)", collect_uk_fts),
         ("EU_FUNDING", "EU Funding (EDF/Digital/Horizon)", collect_eu_funding),
         ("US_BIS", "US BIS Export Controls", collect_us_bis),
+        ("US_ITAR_DOD", "US ITAR / DDTC & DoD DFARS", collect_us_itar_dfars),
         ("EURLEX", "EUR-Lex Official Journal", collect_eurlex),
+        ("EUROPARL", "European Parliament API v2", collect_europarl),
+        ("CERT_FR", "ANSSI / CERT-FR Alerts", collect_cert_fr),
         ("INSTITUTIONAL", "data.gouv.fr (FR)", collect_datagouv),
     ]
     all_records: list[dict[str, Any]] = []

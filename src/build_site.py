@@ -1086,7 +1086,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       </div>
       <div class="rows-scroll" id="list-rows"></div>
       <footer class="list-footer">
-        <span>EU–FR Defense &amp; Tech Monitor · 8 official public APIs · Weekly refresh (Mon 07:00 CET)</span>
+        <span id="list-footer-meta">EU–FR Defense &amp; Tech Monitor · Official public APIs · Daily refresh (07:00 CET)</span>
         <span>Allan Machado · <a href="portfolio.html" data-i18n="nav_portfolio">Portfolio</a> · <a href="https://www.linkedin.com/in/allan-m-09b7912b4" target="_blank" rel="noopener">LinkedIn ↗</a></span>
       </footer>
     </section>
@@ -1209,7 +1209,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       tel_open: "open calls",
       tel_disclosed: "disclosed",
       tel_awards: "awards",
-      tel_reg: "BIS & EUR-Lex",
+      tel_reg: "regulatory & export",
       search_ph: "Filter by title, authority, winner, entity (DGA, BIS, EDF…), CPV or ID…",
       cmd_ph: "Jump to tab, shortlist, sources, export, or search any notice…",
       jur_all: "Jurisdiction: All",
@@ -1286,10 +1286,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       src_th_lat: "Latency",
       src_th_ver: "Verified (UTC)",
       src_meth_title: "Data Integrity & Refresh Policy",
-      src_m1: "Primary-source only: every record links directly to its canonical official URL (BOAMP, TED v3, EC SEDIA, U.S. Federal Register, EUR-Lex, data.gouv.fr).",
+      src_m1: "Primary-source only: every record links directly to its canonical official URL (BOAMP, DECP, TED v3, UK FTS, EC SEDIA, U.S. Federal Register BIS/ITAR/DFARS, EUR-Lex, European Parliament, ANSSI CERT-FR, data.gouv.fr).",
       src_m2: "No synthetic figures: monetary values are displayed strictly when officially published; undisclosed contracts are labelled explicitly.",
       src_m3: "Automated filtering: excludes non-strategic municipal contracts (catering, apparel, waste, insurance, trade-show booths) and off-scope Horizon calls.",
-      src_m4: "Weekly refresh: GitHub Actions runs every Monday at 07:00 CET and logs snapshots in data/history.json.",
+      src_m4: "Daily refresh: GitHub Actions runs every morning at 07:00 CET and logs snapshots in data/history.json.",
       src_contact: 'Maintained by Allan Machado — Public Affairs & Strategic Intelligence · Paris, France · <a href="https://www.linkedin.com/in/allan-m-09b7912b4" target="_blank" rel="noopener" style="color:#60A5FA;">LinkedIn ↗</a> · allan.machado.ajm@gmail.com',
       br_kicker: "EU–FR DEFENSE & TECH MONITOR // EXECUTIVE BRIEF",
       br_title: "Procurement, Awards & Regulatory Snapshot",
@@ -1338,7 +1338,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       tel_open: "appels ouverts",
       tel_disclosed: "publiés",
       tel_awards: "attributions",
-      tel_reg: "actes BIS & EUR-Lex",
+      tel_reg: "réglem. & export",
       search_ph: "Filtrer par titre, acheteur, lauréat, entité (DGA, BIS, EDF…), CPV ou ID…",
       cmd_ph: "Aller vers un onglet, suivi, sources, export ou chercher un avis…",
       jur_all: "Juridiction : Toutes",
@@ -1415,10 +1415,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       src_th_lat: "Latence",
       src_th_ver: "Vérifié (UTC)",
       src_meth_title: "Intégrité des données & actualisation",
-      src_m1: "Sources primaires uniquement : chaque ligne renvoie vers son URL officielle canonique (BOAMP, TED v3, EC SEDIA, U.S. Federal Register, EUR-Lex, data.gouv.fr).",
+      src_m1: "Sources primaires uniquement : chaque ligne renvoie vers son URL officielle canonique (BOAMP, DECP, TED v3, UK FTS, EC SEDIA, U.S. Federal Register BIS/ITAR/DFARS, EUR-Lex, Parlement européen, ANSSI CERT-FR, data.gouv.fr).",
       src_m2: "Zéro montant inventé : les montants ne sont affichés que lorsqu’ils sont publiés officiellement ; sinon la mention « Non communiqué » apparaît.",
       src_m3: "Filtrage automatisé : exclusion des marchés municipaux hors périmètre (restauration, vêtements, déchets, assurances, stands) et appels Horizon hors tech/défense.",
-      src_m4: "Mise à jour hebdomadaire : GitHub Actions s’exécute chaque lundi à 07h00 CET et conserve l’historique dans data/history.json.",
+      src_m4: "Mise à jour quotidienne : GitHub Actions s’exécute chaque matin à 07h00 CET et conserve l’historique dans data/history.json.",
       src_contact: 'Maintenu par Allan Machado — Affaires publiques & Intelligence stratégique · Paris · <a href="https://www.linkedin.com/in/allan-m-09b7912b4" target="_blank" rel="noopener" style="color:#60A5FA;">LinkedIn ↗</a> · allan.machado.ajm@gmail.com',
       br_kicker: "EU–FR DEFENSE & TECH MONITOR // NOTE CODIR",
       br_title: "Synthèse Marchés, Attributions & Réglementaire",
@@ -1502,9 +1502,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
   function srcPillCls(src) {
     if (src === "EU_FUNDING") return "p-grant";
-    if (src === "BOAMP_AWARD" || src === "TED_AWARD") return "p-award";
-    if (src === "US_BIS") return "p-bis";
-    if (src === "EURLEX") return "p-reg";
+    if (src === "BOAMP_AWARD" || src === "TED_AWARD" || src === "DECP_FR") return "p-award";
+    if (src === "US_BIS" || src === "US_ITAR_DOD") return "p-bis";
+    if (src === "EURLEX" || src === "EUROPARL") return "p-reg";
+    if (src === "CERT_FR") return "p-warn";
     return "p-src";
   }
 
@@ -1605,13 +1606,15 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <span class="tel-sep">·</span>
       <span class="tel-item"><strong>${regCount}</strong> ${t("tel_reg")}</span>
     `;
-    document.getElementById("tel-updated").textContent = `${t("updated")} ${REF_DATE} · Mon 07:00 CET`;
+    document.getElementById("tel-updated").textContent = `${t("updated")} ${REF_DATE} · Daily 07:00 CET`;
 
     const health = STATS.source_health || [];
     const okCount = health.filter((h) => h.status === "OK").length;
     const sp = document.getElementById("open-sources");
     sp.classList.toggle("degraded", okCount < health.length);
-    document.getElementById("api-status-lbl").textContent = `${okCount}/${health.length || 8} APIs`;
+    document.getElementById("api-status-lbl").textContent = `${okCount}/${health.length || 13} APIs`;
+    const fm = document.getElementById("list-footer-meta");
+    if (fm) fm.textContent = `EU–FR Defense & Tech Monitor · ${health.length || 13} official public APIs · Daily refresh (07:00 CET)`;
 
     document.getElementById("cnt-procurement").textContent = tabSignals("procurement").length;
     document.getElementById("cnt-awards").textContent = tabSignals("awards").length;
@@ -2877,7 +2880,7 @@ PORTFOLIO_TEMPLATE = r"""<!DOCTYPE html>
       cta_monitor: "Open Live Monitor →",
       cta_brief: "Gallium / SiC Brief (PDF)",
       s1_title: "01 · Live Flagship Platform",
-      s1_desc: "Self-updating weekly procurement, awards, EU grants (EDF/EDIP, Digital, Horizon), U.S. BIS export-control & EUR-Lex monitor — zero synthetic data, 100% canonical public sources.",
+      s1_desc: "Self-updating daily procurement, awards (BOAMP, DECP, TED, UK FTS), EU grants (EDF/EDIP, Digital, Horizon), U.S. BIS / ITAR / DFARS, EUR-Lex, European Parliament & ANSSI CERT-FR monitor.",
       k_total: "Verified Signals",
       k_open: "Open Calls & Grants",
       k_val: "Disclosed EUR",
@@ -2914,7 +2917,7 @@ PORTFOLIO_TEMPLATE = r"""<!DOCTYPE html>
       cta_monitor: "Ouvrir le Monitor live →",
       cta_brief: "Brief Gallium / SiC (PDF)",
       s1_title: "01 · Plateforme live principale",
-      s1_desc: "Veille hebdomadaire automatisée sur les marchés publics, attributions, subventions UE (EDF/EDIP, Digital, Horizon), contrôles export U.S. BIS & EUR-Lex — zéro donnée inventée, 100 % sources officielles.",
+      s1_desc: "Veille quotidienne automatisée : marchés & attributions (BOAMP, DECP, TED, UK FTS), subventions UE (EDF/EDIP, Digital, Horizon), U.S. BIS / ITAR / DFARS, EUR-Lex, Parlement européen & ANSSI CERT-FR.",
       k_total: "Signaux vérifiés",
       k_open: "Appels & Subv. ouverts",
       k_val: "Total EUR publié",
