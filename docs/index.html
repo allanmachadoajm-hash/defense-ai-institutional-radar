@@ -289,6 +289,33 @@
     color: var(--dim);
   }
 
+  /* ANALYST TAKE STRIP */
+  .analyst-strip {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 9px 20px;
+    background: linear-gradient(90deg, rgba(59, 130, 246, 0.08), var(--bg) 55%);
+    border-bottom: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .analyst-strip.hidden { display: none; }
+  .analyst-k {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--accent-hi);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    margin-bottom: 2px;
+  }
+  .analyst-txt { color: var(--text); max-width: 1180px; }
+  .p-sov { background: rgba(59, 130, 246, 0.14); color: #93C5FD; border: 1px solid rgba(59, 130, 246, 0.35); font-size: 9.5px; }
+
   /* CONTEXTUAL INSIGHTS STRIP */
   .insights-wrap {
     background: #0C0F16;
@@ -841,6 +868,7 @@
     </nav>
 
     <div class="top-right">
+      <a class="btn btn-subtle" href="portfolio.html" data-i18n="nav_portfolio">Portfolio</a>
       <button class="btn" id="open-shortlist"><span data-i18n="btn_shortlist">Shortlist</span> <span class="badge-count" id="sl-badge">0</span></button>
       <div class="lang-seg" role="group" aria-label="Language">
         <button class="lang-btn active" data-lang="en">EN</button>
@@ -868,6 +896,15 @@
     </div>
   </div>
 
+  <!-- WEEKLY ANALYST TAKE (EDITABLE VIA data/editorial_note.json) -->
+  <div class="analyst-strip hidden" id="analyst-strip">
+    <div>
+      <div class="analyst-k" id="analyst-meta"></div>
+      <div class="analyst-txt" id="analyst-txt"></div>
+    </div>
+    <button class="btn btn-subtle btn-sm" id="analyst-dismiss" title="Hide">✕</button>
+  </div>
+
   <!-- CONTEXTUAL INSIGHTS (PER TAB) -->
   <section class="insights-wrap" id="insights-wrap"></section>
 
@@ -884,10 +921,12 @@
         <div class="f-row" style="justify-content:space-between;">
           <div id="sector-chips" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <button class="chip" id="f-sov-only" data-i18n="chip_sov">Sovereign</button>
             <button class="chip" id="f-val-only" data-i18n="chip_val">€ Disclosed</button>
             <button class="chip" id="f-open-only" data-i18n="chip_open">Open Only</button>
             <button class="chip" id="f-sl-only" data-i18n="chip_sl">Shortlisted</button>
             <span class="num" style="font-size:11.5px;color:var(--muted);"><strong id="list-count" style="color:var(--text-hi);">0</strong> <span data-i18n="lbl_results">results</span></span>
+            <button class="btn btn-subtle btn-sm" id="f-copy-link" data-i18n="btn_copy_link">Copy link</button>
             <button class="btn btn-subtle btn-sm" id="f-reset" data-i18n="btn_clear">Clear</button>
           </div>
         </div>
@@ -945,9 +984,10 @@
 (() => {
   const SIGNALS = (window.SIGNAL_RADAR_DATA && window.SIGNAL_RADAR_DATA.signals) || [];
   const STATS = (window.SIGNAL_RADAR_DATA && window.SIGNAL_RADAR_DATA.stats) || {};
-  const REF_DATE = STATS.reference_date || new Date().toISOString().slice(0, 10);
+  const EDITORIAL = (window.SIGNAL_RADAR_DATA && window.SIGNAL_RADAR_DATA.editorial) || null;
   const SL_KEY = "defmonitor_v4_shortlist";
   const LANG_KEY = "defmonitor_v4_lang";
+  let analystDismissed = false;
 
   let lang = localStorage.getItem(LANG_KEY) || "en";
   if (lang !== "en" && lang !== "fr") lang = "en";
@@ -963,6 +1003,7 @@
     country: "ALL",
     source: "ALL",
     horizon: "ALL",
+    sovOnly: false,
     valOnly: false,
     openOnly: false,
     slOnly: false,
@@ -997,6 +1038,12 @@
       sort_value: "Sort: Highest value (€)",
       sort_recent: "Sort: Most recent",
       sort_source: "Sort: Source",
+      nav_portfolio: "Portfolio",
+      chip_sov: "Sovereign Buyers",
+      btn_copy_link: "Copy link",
+      t_link_copied: "Filtered link copied",
+      analyst_lbl: "Analyst Take",
+      sov_badge: "Sovereign",
       chip_val: "€ Disclosed",
       chip_open: "Open Only",
       chip_sl: "Shortlisted",
@@ -1061,7 +1108,7 @@
       src_m2: "No synthetic figures: monetary values are displayed strictly when officially published; undisclosed contracts are labelled explicitly.",
       src_m3: "Automated filtering: excludes non-strategic municipal contracts (catering, apparel, waste, insurance, trade-show booths) and off-scope Horizon calls.",
       src_m4: "Weekly refresh: GitHub Actions runs every Monday at 07:00 CET and logs snapshots in data/history.json.",
-      src_contact: "Maintained by Allan Machado — Public Affairs, Strategy & Geopolitical Intelligence · Paris, France · allan.machado.ajm@gmail.com",
+      src_contact: 'Maintained by Allan Machado — Public Affairs & Strategic Intelligence · Paris, France · <a href="https://www.linkedin.com/in/allan-m-09b7912b4" target="_blank" rel="noopener" style="color:#60A5FA;">LinkedIn ↗</a> · allan.machado.ajm@gmail.com',
       br_kicker: "EU–FR DEFENSE & TECH MONITOR // EXECUTIVE BRIEF",
       br_title: "Procurement, Awards & Regulatory Snapshot",
       br_ref: "Reference date",
@@ -1119,6 +1166,12 @@
       sort_value: "Tri : Montant (€)",
       sort_recent: "Tri : Plus récent",
       sort_source: "Tri : Source",
+      nav_portfolio: "Portfolio",
+      chip_sov: "Acheteurs souverains",
+      btn_copy_link: "Copier lien",
+      t_link_copied: "Lien pré-filtré copié",
+      analyst_lbl: "Lecture de la semaine",
+      sov_badge: "Souverain",
       chip_val: "€ Publié",
       chip_open: "Ouverts",
       chip_sl: "Suivis",
@@ -1183,7 +1236,7 @@
       src_m2: "Zéro montant inventé : les montants ne sont affichés que lorsqu’ils sont publiés officiellement ; sinon la mention « Non communiqué » apparaît.",
       src_m3: "Filtrage automatisé : exclusion des marchés municipaux hors périmètre (restauration, vêtements, déchets, assurances, stands) et appels Horizon hors tech/défense.",
       src_m4: "Mise à jour hebdomadaire : GitHub Actions s’exécute chaque lundi à 07h00 CET et conserve l’historique dans data/history.json.",
-      src_contact: "Maintenu par Allan Machado — Affaires publiques, stratégie & renseignement géopolitique · Paris · allan.machado.ajm@gmail.com",
+      src_contact: 'Maintenu par Allan Machado — Affaires publiques & Intelligence stratégique · Paris · <a href="https://www.linkedin.com/in/allan-m-09b7912b4" target="_blank" rel="noopener" style="color:#60A5FA;">LinkedIn ↗</a> · allan.machado.ajm@gmail.com',
       br_kicker: "EU–FR DEFENSE & TECH MONITOR // NOTE CODIR",
       br_title: "Synthèse Marchés, Attributions & Réglementaire",
       br_ref: "Date de référence",
@@ -1216,6 +1269,7 @@
     },
   };
 
+  const REF_DATE = STATS.reference_date || new Date().toISOString().slice(0, 10);
   const t = (k) => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
   const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const daysTo = (d) => d ? Math.round((new Date(d + "T00:00:00Z") - new Date(REF_DATE + "T00:00:00Z")) / 86400000) : null;
@@ -1277,6 +1331,7 @@
       if (filters.sector !== "ALL" && s.sector !== filters.sector) return false;
       if (filters.country !== "ALL" && s.country !== filters.country) return false;
       if (filters.source !== "ALL" && s.source !== filters.source) return false;
+      if (filters.sovOnly && !s.is_sovereign_buyer) return false;
       if (filters.valOnly && !s.value_display) return false;
       if (filters.openOnly && !isOpen(s)) return false;
       if (filters.slOnly && !inSL(s.id)) return false;
@@ -1313,6 +1368,22 @@
       return (b.published_date || "").localeCompare(a.published_date || "");
     });
     return list;
+  }
+
+  function renderAnalystNote() {
+    const strip = document.getElementById("analyst-strip");
+    if (!EDITORIAL || analystDismissed) {
+      strip.classList.add("hidden");
+      return;
+    }
+    const text = EDITORIAL[lang] || EDITORIAL.en || EDITORIAL.fr || "";
+    if (!text) {
+      strip.classList.add("hidden");
+      return;
+    }
+    strip.classList.remove("hidden");
+    document.getElementById("analyst-meta").textContent = `${t("analyst_lbl")} · ${EDITORIAL.author || "Allan Machado"} · ${EDITORIAL.date || REF_DATE}`;
+    document.getElementById("analyst-txt").textContent = text;
   }
 
   function applyStaticI18n() {
@@ -1520,6 +1591,7 @@
 
     document.getElementById("f-open-only").style.display = activeTab === "procurement" ? "inline-flex" : "none";
     document.getElementById("f-val-only").style.display = activeTab === "regulatory" ? "none" : "inline-flex";
+    document.getElementById("f-sov-only").classList.toggle("active", filters.sovOnly);
     document.getElementById("f-val-only").classList.toggle("active", filters.valOnly);
     document.getElementById("f-open-only").classList.toggle("active", filters.openOnly);
     document.getElementById("f-sl-only").classList.toggle("active", filters.slOnly);
@@ -1555,6 +1627,7 @@
             <span>${esc(s.buyer)}</span>
             <span>·</span>
             <span class="num">${esc(s.country)}</span>
+            ${s.is_sovereign_buyer ? `<span class="pill p-sov">${t("sov_badge")}</span>` : ""}
             ${s.procedure_type ? `<span>·</span><span>${esc(s.procedure_type)}</span>` : ""}
             ${ents}
           </div>
@@ -1676,9 +1749,11 @@
     });
   }
 
-  function switchTab(tab) {
+  function switchTab(tab, keepFilters = false) {
     activeTab = tab;
-    Object.assign(filters, { q: "", sector: "ALL", country: "ALL", source: "ALL", horizon: "ALL", valOnly: false, openOnly: false, slOnly: false });
+    if (!keepFilters) {
+      Object.assign(filters, { q: "", sector: "ALL", country: "ALL", source: "ALL", horizon: "ALL", sovOnly: false, valOnly: false, openOnly: false, slOnly: false });
+    }
     filters.sort = tab === "procurement" ? "deadline_asc" : tab === "awards" ? "value_desc" : "date_desc";
     document.querySelectorAll(".nav-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
     selectedId = null;
@@ -1686,6 +1761,45 @@
     renderControls();
     renderList();
     renderDossier();
+  }
+
+  function applyUrlParams() {
+    const p = new URLSearchParams(window.location.search);
+    const l = p.get("lang");
+    if (l === "en" || l === "fr") {
+      lang = l;
+      localStorage.setItem(LANG_KEY, lang);
+    }
+    const tab = p.get("tab");
+    if (tab === "procurement" || tab === "awards" || tab === "regulatory") {
+      activeTab = tab;
+    }
+    if (p.get("q")) filters.q = p.get("q");
+    if (p.get("country")) filters.country = p.get("country").toUpperCase();
+    if (p.get("source")) filters.source = p.get("source").toUpperCase();
+    if (p.get("sovereign") === "1") filters.sovOnly = true;
+    if (p.get("open") === "1") filters.openOnly = true;
+    if (p.get("val") === "1") filters.valOnly = true;
+    const secParam = p.get("sector");
+    if (secParam) {
+      const avail = [...new Set(tabSignals(activeTab).map((s) => s.sector))];
+      const match = avail.find((s) => s.toLowerCase().includes(secParam.toLowerCase()));
+      if (match) filters.sector = match;
+    }
+  }
+
+  function buildShareUrl() {
+    const u = new URL(window.location.href.split("?")[0]);
+    u.searchParams.set("tab", activeTab);
+    u.searchParams.set("lang", lang);
+    if (filters.q) u.searchParams.set("q", filters.q);
+    if (filters.sector !== "ALL") u.searchParams.set("sector", filters.sector.split(" ")[0]);
+    if (filters.country !== "ALL") u.searchParams.set("country", filters.country);
+    if (filters.source !== "ALL") u.searchParams.set("source", filters.source);
+    if (filters.sovOnly) u.searchParams.set("sovereign", "1");
+    if (filters.openOnly) u.searchParams.set("open", "1");
+    if (filters.valOnly) u.searchParams.set("val", "1");
+    return u.toString();
   }
 
   function jumpToSignal(id) {
@@ -1806,6 +1920,7 @@
         <div class="br-kpi"><div class="bk">${t("br_kpi_awd")}</div><div class="bv">${SIGNALS.filter((s) => s.notice_kind === "AWARD").length}</div></div>
         <div class="br-kpi"><div class="bk">${t("br_kpi_reg")}</div><div class="bv">${SIGNALS.filter((s) => s.notice_kind === "EXPORT_CONTROL" || s.notice_kind === "REGULATORY").length}</div></div>
       </div>
+      ${EDITORIAL && (EDITORIAL[lang] || EDITORIAL.en) ? `<div style="background:#F8FAFC;border-left:3px solid #2563EB;padding:9px 12px;margin-bottom:14px;font-size:11px;color:#1E293B;"><strong>${t("analyst_lbl")} (${esc(EDITORIAL.date || REF_DATE)}) :</strong> ${esc(EDITORIAL[lang] || EDITORIAL.en)}</div>` : ""}
 
       <div class="br-sec-title">${t("br_s1")}</div>
       <table class="br-tbl">
@@ -1885,12 +2000,21 @@
     lang = b.dataset.lang;
     localStorage.setItem(LANG_KEY, lang);
     applyStaticI18n();
+    renderAnalystNote();
     renderTelemetry();
     renderInsights();
     renderControls();
     renderList();
     renderDossier();
   }));
+  document.getElementById("analyst-dismiss").addEventListener("click", () => {
+    analystDismissed = true;
+    renderAnalystNote();
+  });
+  document.getElementById("f-sov-only").addEventListener("click", () => { filters.sovOnly = !filters.sovOnly; renderControls(); renderList(); renderDossier(); });
+  document.getElementById("f-copy-link").addEventListener("click", () => {
+    navigator.clipboard.writeText(buildShareUrl()).then(() => toast(t("t_link_copied")));
+  });
   document.getElementById("toggle-insights").addEventListener("click", () => {
     showInsights = !showInsights;
     applyStaticI18n();
@@ -1905,7 +2029,7 @@
   document.getElementById("f-open-only").addEventListener("click", () => { filters.openOnly = !filters.openOnly; renderControls(); renderList(); renderDossier(); });
   document.getElementById("f-sl-only").addEventListener("click", () => { filters.slOnly = !filters.slOnly; renderControls(); renderList(); renderDossier(); });
   document.getElementById("f-reset").addEventListener("click", () => {
-    Object.assign(filters, { q: "", sector: "ALL", country: "ALL", source: "ALL", horizon: "ALL", valOnly: false, openOnly: false, slOnly: false });
+    Object.assign(filters, { q: "", sector: "ALL", country: "ALL", source: "ALL", horizon: "ALL", sovOnly: false, valOnly: false, openOnly: false, slOnly: false });
     renderControls(); renderList(); renderDossier();
   });
 
@@ -1953,10 +2077,12 @@
   });
 
   // Boot
+  applyUrlParams();
   saveSL();
   applyStaticI18n();
+  renderAnalystNote();
   renderTelemetry();
-  switchTab("procurement");
+  switchTab(activeTab, true);
 })();
 </script>
 </body>

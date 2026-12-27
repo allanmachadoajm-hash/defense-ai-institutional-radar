@@ -315,6 +315,33 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     color: var(--dim);
   }
 
+  /* ANALYST TAKE STRIP */
+  .analyst-strip {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 9px 20px;
+    background: linear-gradient(90deg, rgba(59, 130, 246, 0.08), var(--bg) 55%);
+    border-bottom: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .analyst-strip.hidden { display: none; }
+  .analyst-k {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--accent-hi);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    margin-bottom: 2px;
+  }
+  .analyst-txt { color: var(--text); max-width: 1180px; }
+  .p-sov { background: rgba(59, 130, 246, 0.14); color: #93C5FD; border: 1px solid rgba(59, 130, 246, 0.35); font-size: 9.5px; }
+
   /* CONTEXTUAL INSIGHTS STRIP */
   .insights-wrap {
     background: #0C0F16;
@@ -867,6 +894,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </nav>
 
     <div class="top-right">
+      <a class="btn btn-subtle" href="portfolio.html" data-i18n="nav_portfolio">Portfolio</a>
       <button class="btn" id="open-shortlist"><span data-i18n="btn_shortlist">Shortlist</span> <span class="badge-count" id="sl-badge">0</span></button>
       <div class="lang-seg" role="group" aria-label="Language">
         <button class="lang-btn active" data-lang="en">EN</button>
@@ -894,6 +922,15 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </div>
   </div>
 
+  <!-- WEEKLY ANALYST TAKE (EDITABLE VIA data/editorial_note.json) -->
+  <div class="analyst-strip hidden" id="analyst-strip">
+    <div>
+      <div class="analyst-k" id="analyst-meta"></div>
+      <div class="analyst-txt" id="analyst-txt"></div>
+    </div>
+    <button class="btn btn-subtle btn-sm" id="analyst-dismiss" title="Hide">✕</button>
+  </div>
+
   <!-- CONTEXTUAL INSIGHTS (PER TAB) -->
   <section class="insights-wrap" id="insights-wrap"></section>
 
@@ -910,10 +947,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <div class="f-row" style="justify-content:space-between;">
           <div id="sector-chips" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <button class="chip" id="f-sov-only" data-i18n="chip_sov">Sovereign</button>
             <button class="chip" id="f-val-only" data-i18n="chip_val">€ Disclosed</button>
             <button class="chip" id="f-open-only" data-i18n="chip_open">Open Only</button>
             <button class="chip" id="f-sl-only" data-i18n="chip_sl">Shortlisted</button>
             <span class="num" style="font-size:11.5px;color:var(--muted);"><strong id="list-count" style="color:var(--text-hi);">0</strong> <span data-i18n="lbl_results">results</span></span>
+            <button class="btn btn-subtle btn-sm" id="f-copy-link" data-i18n="btn_copy_link">Copy link</button>
             <button class="btn btn-subtle btn-sm" id="f-reset" data-i18n="btn_clear">Clear</button>
           </div>
         </div>
@@ -971,9 +1010,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 (() => {
   const SIGNALS = (window.SIGNAL_RADAR_DATA && window.SIGNAL_RADAR_DATA.signals) || [];
   const STATS = (window.SIGNAL_RADAR_DATA && window.SIGNAL_RADAR_DATA.stats) || {};
-  const REF_DATE = STATS.reference_date || new Date().toISOString().slice(0, 10);
+  const EDITORIAL = (window.SIGNAL_RADAR_DATA && window.SIGNAL_RADAR_DATA.editorial) || null;
   const SL_KEY = "defmonitor_v4_shortlist";
   const LANG_KEY = "defmonitor_v4_lang";
+  let analystDismissed = false;
 
   let lang = localStorage.getItem(LANG_KEY) || "en";
   if (lang !== "en" && lang !== "fr") lang = "en";
@@ -989,6 +1029,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     country: "ALL",
     source: "ALL",
     horizon: "ALL",
+    sovOnly: false,
     valOnly: false,
     openOnly: false,
     slOnly: false,
@@ -1023,6 +1064,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       sort_value: "Sort: Highest value (€)",
       sort_recent: "Sort: Most recent",
       sort_source: "Sort: Source",
+      nav_portfolio: "Portfolio",
+      chip_sov: "Sovereign Buyers",
+      btn_copy_link: "Copy link",
+      t_link_copied: "Filtered link copied",
+      analyst_lbl: "Analyst Take",
+      sov_badge: "Sovereign",
       chip_val: "€ Disclosed",
       chip_open: "Open Only",
       chip_sl: "Shortlisted",
@@ -1087,7 +1134,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       src_m2: "No synthetic figures: monetary values are displayed strictly when officially published; undisclosed contracts are labelled explicitly.",
       src_m3: "Automated filtering: excludes non-strategic municipal contracts (catering, apparel, waste, insurance, trade-show booths) and off-scope Horizon calls.",
       src_m4: "Weekly refresh: GitHub Actions runs every Monday at 07:00 CET and logs snapshots in data/history.json.",
-      src_contact: "Maintained by Allan Machado — Public Affairs, Strategy & Geopolitical Intelligence · Paris, France · allan.machado.ajm@gmail.com",
+      src_contact: 'Maintained by Allan Machado — Public Affairs & Strategic Intelligence · Paris, France · <a href="https://www.linkedin.com/in/allan-m-09b7912b4" target="_blank" rel="noopener" style="color:#60A5FA;">LinkedIn ↗</a> · allan.machado.ajm@gmail.com',
       br_kicker: "EU–FR DEFENSE & TECH MONITOR // EXECUTIVE BRIEF",
       br_title: "Procurement, Awards & Regulatory Snapshot",
       br_ref: "Reference date",
@@ -1145,6 +1192,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       sort_value: "Tri : Montant (€)",
       sort_recent: "Tri : Plus récent",
       sort_source: "Tri : Source",
+      nav_portfolio: "Portfolio",
+      chip_sov: "Acheteurs souverains",
+      btn_copy_link: "Copier lien",
+      t_link_copied: "Lien pré-filtré copié",
+      analyst_lbl: "Lecture de la semaine",
+      sov_badge: "Souverain",
       chip_val: "€ Publié",
       chip_open: "Ouverts",
       chip_sl: "Suivis",
@@ -1209,7 +1262,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       src_m2: "Zéro montant inventé : les montants ne sont affichés que lorsqu’ils sont publiés officiellement ; sinon la mention « Non communiqué » apparaît.",
       src_m3: "Filtrage automatisé : exclusion des marchés municipaux hors périmètre (restauration, vêtements, déchets, assurances, stands) et appels Horizon hors tech/défense.",
       src_m4: "Mise à jour hebdomadaire : GitHub Actions s’exécute chaque lundi à 07h00 CET et conserve l’historique dans data/history.json.",
-      src_contact: "Maintenu par Allan Machado — Affaires publiques, stratégie & renseignement géopolitique · Paris · allan.machado.ajm@gmail.com",
+      src_contact: 'Maintenu par Allan Machado — Affaires publiques & Intelligence stratégique · Paris · <a href="https://www.linkedin.com/in/allan-m-09b7912b4" target="_blank" rel="noopener" style="color:#60A5FA;">LinkedIn ↗</a> · allan.machado.ajm@gmail.com',
       br_kicker: "EU–FR DEFENSE & TECH MONITOR // NOTE CODIR",
       br_title: "Synthèse Marchés, Attributions & Réglementaire",
       br_ref: "Date de référence",
@@ -1242,6 +1295,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     },
   };
 
+  const REF_DATE = STATS.reference_date || new Date().toISOString().slice(0, 10);
   const t = (k) => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
   const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const daysTo = (d) => d ? Math.round((new Date(d + "T00:00:00Z") - new Date(REF_DATE + "T00:00:00Z")) / 86400000) : null;
@@ -1303,6 +1357,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       if (filters.sector !== "ALL" && s.sector !== filters.sector) return false;
       if (filters.country !== "ALL" && s.country !== filters.country) return false;
       if (filters.source !== "ALL" && s.source !== filters.source) return false;
+      if (filters.sovOnly && !s.is_sovereign_buyer) return false;
       if (filters.valOnly && !s.value_display) return false;
       if (filters.openOnly && !isOpen(s)) return false;
       if (filters.slOnly && !inSL(s.id)) return false;
@@ -1339,6 +1394,22 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       return (b.published_date || "").localeCompare(a.published_date || "");
     });
     return list;
+  }
+
+  function renderAnalystNote() {
+    const strip = document.getElementById("analyst-strip");
+    if (!EDITORIAL || analystDismissed) {
+      strip.classList.add("hidden");
+      return;
+    }
+    const text = EDITORIAL[lang] || EDITORIAL.en || EDITORIAL.fr || "";
+    if (!text) {
+      strip.classList.add("hidden");
+      return;
+    }
+    strip.classList.remove("hidden");
+    document.getElementById("analyst-meta").textContent = `${t("analyst_lbl")} · ${EDITORIAL.author || "Allan Machado"} · ${EDITORIAL.date || REF_DATE}`;
+    document.getElementById("analyst-txt").textContent = text;
   }
 
   function applyStaticI18n() {
@@ -1546,6 +1617,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     document.getElementById("f-open-only").style.display = activeTab === "procurement" ? "inline-flex" : "none";
     document.getElementById("f-val-only").style.display = activeTab === "regulatory" ? "none" : "inline-flex";
+    document.getElementById("f-sov-only").classList.toggle("active", filters.sovOnly);
     document.getElementById("f-val-only").classList.toggle("active", filters.valOnly);
     document.getElementById("f-open-only").classList.toggle("active", filters.openOnly);
     document.getElementById("f-sl-only").classList.toggle("active", filters.slOnly);
@@ -1581,6 +1653,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             <span>${esc(s.buyer)}</span>
             <span>·</span>
             <span class="num">${esc(s.country)}</span>
+            ${s.is_sovereign_buyer ? `<span class="pill p-sov">${t("sov_badge")}</span>` : ""}
             ${s.procedure_type ? `<span>·</span><span>${esc(s.procedure_type)}</span>` : ""}
             ${ents}
           </div>
@@ -1702,9 +1775,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     });
   }
 
-  function switchTab(tab) {
+  function switchTab(tab, keepFilters = false) {
     activeTab = tab;
-    Object.assign(filters, { q: "", sector: "ALL", country: "ALL", source: "ALL", horizon: "ALL", valOnly: false, openOnly: false, slOnly: false });
+    if (!keepFilters) {
+      Object.assign(filters, { q: "", sector: "ALL", country: "ALL", source: "ALL", horizon: "ALL", sovOnly: false, valOnly: false, openOnly: false, slOnly: false });
+    }
     filters.sort = tab === "procurement" ? "deadline_asc" : tab === "awards" ? "value_desc" : "date_desc";
     document.querySelectorAll(".nav-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
     selectedId = null;
@@ -1712,6 +1787,45 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     renderControls();
     renderList();
     renderDossier();
+  }
+
+  function applyUrlParams() {
+    const p = new URLSearchParams(window.location.search);
+    const l = p.get("lang");
+    if (l === "en" || l === "fr") {
+      lang = l;
+      localStorage.setItem(LANG_KEY, lang);
+    }
+    const tab = p.get("tab");
+    if (tab === "procurement" || tab === "awards" || tab === "regulatory") {
+      activeTab = tab;
+    }
+    if (p.get("q")) filters.q = p.get("q");
+    if (p.get("country")) filters.country = p.get("country").toUpperCase();
+    if (p.get("source")) filters.source = p.get("source").toUpperCase();
+    if (p.get("sovereign") === "1") filters.sovOnly = true;
+    if (p.get("open") === "1") filters.openOnly = true;
+    if (p.get("val") === "1") filters.valOnly = true;
+    const secParam = p.get("sector");
+    if (secParam) {
+      const avail = [...new Set(tabSignals(activeTab).map((s) => s.sector))];
+      const match = avail.find((s) => s.toLowerCase().includes(secParam.toLowerCase()));
+      if (match) filters.sector = match;
+    }
+  }
+
+  function buildShareUrl() {
+    const u = new URL(window.location.href.split("?")[0]);
+    u.searchParams.set("tab", activeTab);
+    u.searchParams.set("lang", lang);
+    if (filters.q) u.searchParams.set("q", filters.q);
+    if (filters.sector !== "ALL") u.searchParams.set("sector", filters.sector.split(" ")[0]);
+    if (filters.country !== "ALL") u.searchParams.set("country", filters.country);
+    if (filters.source !== "ALL") u.searchParams.set("source", filters.source);
+    if (filters.sovOnly) u.searchParams.set("sovereign", "1");
+    if (filters.openOnly) u.searchParams.set("open", "1");
+    if (filters.valOnly) u.searchParams.set("val", "1");
+    return u.toString();
   }
 
   function jumpToSignal(id) {
@@ -1832,6 +1946,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <div class="br-kpi"><div class="bk">${t("br_kpi_awd")}</div><div class="bv">${SIGNALS.filter((s) => s.notice_kind === "AWARD").length}</div></div>
         <div class="br-kpi"><div class="bk">${t("br_kpi_reg")}</div><div class="bv">${SIGNALS.filter((s) => s.notice_kind === "EXPORT_CONTROL" || s.notice_kind === "REGULATORY").length}</div></div>
       </div>
+      ${EDITORIAL && (EDITORIAL[lang] || EDITORIAL.en) ? `<div style="background:#F8FAFC;border-left:3px solid #2563EB;padding:9px 12px;margin-bottom:14px;font-size:11px;color:#1E293B;"><strong>${t("analyst_lbl")} (${esc(EDITORIAL.date || REF_DATE)}) :</strong> ${esc(EDITORIAL[lang] || EDITORIAL.en)}</div>` : ""}
 
       <div class="br-sec-title">${t("br_s1")}</div>
       <table class="br-tbl">
@@ -1911,12 +2026,21 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     lang = b.dataset.lang;
     localStorage.setItem(LANG_KEY, lang);
     applyStaticI18n();
+    renderAnalystNote();
     renderTelemetry();
     renderInsights();
     renderControls();
     renderList();
     renderDossier();
   }));
+  document.getElementById("analyst-dismiss").addEventListener("click", () => {
+    analystDismissed = true;
+    renderAnalystNote();
+  });
+  document.getElementById("f-sov-only").addEventListener("click", () => { filters.sovOnly = !filters.sovOnly; renderControls(); renderList(); renderDossier(); });
+  document.getElementById("f-copy-link").addEventListener("click", () => {
+    navigator.clipboard.writeText(buildShareUrl()).then(() => toast(t("t_link_copied")));
+  });
   document.getElementById("toggle-insights").addEventListener("click", () => {
     showInsights = !showInsights;
     applyStaticI18n();
@@ -1931,7 +2055,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   document.getElementById("f-open-only").addEventListener("click", () => { filters.openOnly = !filters.openOnly; renderControls(); renderList(); renderDossier(); });
   document.getElementById("f-sl-only").addEventListener("click", () => { filters.slOnly = !filters.slOnly; renderControls(); renderList(); renderDossier(); });
   document.getElementById("f-reset").addEventListener("click", () => {
-    Object.assign(filters, { q: "", sector: "ALL", country: "ALL", source: "ALL", horizon: "ALL", valOnly: false, openOnly: false, slOnly: false });
+    Object.assign(filters, { q: "", sector: "ALL", country: "ALL", source: "ALL", horizon: "ALL", sovOnly: false, valOnly: false, openOnly: false, slOnly: false });
     renderControls(); renderList(); renderDossier();
   });
 
@@ -1979,10 +2103,360 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   });
 
   // Boot
+  applyUrlParams();
   saveSL();
   applyStaticI18n();
+  renderAnalystNote();
   renderTelemetry();
-  switchTab("procurement");
+  switchTab(activeTab, true);
+})();
+</script>
+</body>
+</html>
+"""
+
+
+PORTFOLIO_TEMPLATE = r"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Allan Machado — Public Affairs &amp; Strategic Intelligence</title>
+<style>
+  :root {
+    --bg: #090B10;
+    --surface: #0F131A;
+    --elevated: #141923;
+    --hover: #19202D;
+    --border: #1F2633;
+    --border-hi: #2D3748;
+    --accent: #3B82F6;
+    --accent-hi: #60A5FA;
+    --accent-soft: rgba(59, 130, 246, 0.13);
+    --ok: #10B981;
+    --ok-soft: rgba(16, 185, 129, 0.13);
+    --text-hi: #F3F5F8;
+    --text: #CBD2DF;
+    --muted: #8490A4;
+    --sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  a { color: inherit; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 20; height: 54px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; background: rgba(9, 11, 16, 0.94); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text-hi); font-weight: 650; font-size: 13.5px; }
+  .top-actions { display: flex; align-items: center; gap: 8px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    height: 32px; padding: 0 13px; border-radius: 6px; font-size: 12.5px; font-weight: 500;
+    border: 1px solid var(--border-hi); background: var(--elevated); color: var(--text-hi);
+    text-decoration: none; cursor: pointer; white-space: nowrap;
+  }
+  .btn:hover { background: var(--hover); border-color: #3E4C63; }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; font-weight: 600; }
+  .btn-primary:hover { background: #2563EB; }
+  .lang-seg { display: inline-flex; border: 1px solid var(--border-hi); border-radius: 6px; overflow: hidden; background: var(--surface); }
+  .lang-btn { height: 28px; padding: 0 8px; border: none; background: transparent; color: var(--muted); font-family: var(--mono); font-size: 10.5px; font-weight: 600; cursor: pointer; }
+  .lang-btn.active { background: var(--elevated); color: var(--text-hi); }
+
+  .container { max-width: 1040px; margin: 0 auto; padding: 48px 24px 72px; }
+  .kicker { font-family: var(--mono); font-size: 11px; color: var(--accent-hi); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+  h1 { font-size: 34px; font-weight: 700; color: var(--text-hi); letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 8px; }
+  .subtitle { font-size: 16.5px; color: var(--muted); font-weight: 500; margin-bottom: 16px; }
+  .lead { font-size: 14.5px; color: var(--text); max-width: 780px; margin-bottom: 24px; line-height: 1.6; }
+  .cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 42px; }
+
+  .sec-title {
+    font-family: var(--mono); font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--muted); margin-bottom: 14px;
+    padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+  .section { margin-bottom: 40px; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 22px;
+  }
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0 20px; }
+  .kpi { background: var(--elevated); border: 1px solid var(--border); border-radius: 7px; padding: 12px 14px; }
+  .kpi-k { font-family: var(--mono); font-size: 10px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
+  .kpi-v { font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--text-hi); margin-top: 3px; }
+  .link-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .deep-link {
+    display: flex; flex-direction: column; gap: 3px; padding: 12px 14px;
+    background: var(--elevated); border: 1px solid var(--border-hi); border-radius: 7px;
+    text-decoration: none; transition: border-color 0.14s, background 0.14s;
+  }
+  .deep-link:hover { border-color: var(--accent); background: var(--hover); }
+  .deep-link strong { font-size: 13px; color: var(--text-hi); }
+  .deep-link span { font-size: 11.5px; color: var(--muted); }
+
+  .samples-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .sample-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 20px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .pill { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 4px; font-family: var(--mono); font-size: 10px; font-weight: 600; background: var(--accent-soft); color: var(--accent-hi); width: fit-content; }
+  .sample-card h3 { font-size: 16px; color: var(--text-hi); font-weight: 650; }
+  .sample-card p { font-size: 13px; color: var(--muted); flex: 1; }
+
+  .track-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .track-item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 15px; }
+  .track-item h4 { font-size: 13px; color: var(--text-hi); margin-bottom: 4px; }
+  .track-item p { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+  .footer {
+    border-top: 1px solid var(--border); padding-top: 18px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    font-size: 12px; color: var(--muted);
+  }
+  @media (max-width: 820px) {
+    .kpi-row, .link-grid, .samples-grid, .track-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 27px; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="portfolio.html">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect width="24" height="24" rx="5" fill="#141923" stroke="#2D3748"/>
+      <path d="M5 12H19M12 5V19" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="12" cy="12" r="3.2" fill="#090B10" stroke="#F3F5F8" stroke-width="1.5"/>
+    </svg>
+    Allan Machado
+  </a>
+  <div class="top-actions">
+    <a class="btn" href="index.html" data-i18n="nav_monitor">Live Monitor →</a>
+    <div class="lang-seg">
+      <button class="lang-btn active" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="fr">FR</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section>
+    <div class="kicker" data-i18n="hero_kicker">Paris, France · EU Citizen · Available Q1 2027</div>
+    <h1>Allan Machado</h1>
+    <div class="subtitle" data-i18n="hero_sub">Public Affairs &amp; Strategic Intelligence — Defense, Dual-Use &amp; Critical Tech</div>
+    <p class="lead" data-i18n="hero_lead">
+      Hybrid policy, strategy, and automated-intelligence operator combining French public-sector experience (National Assembly, Prefecture of Hauts-de-Seine / France 2030) with international corporate environments (L’Oréal France, Puig Group). I pair executive-grade regulatory writing with autonomous Python, API, and OSINT pipelines built for decision-makers.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="index.html" data-i18n="cta_monitor">Open Live Monitor →</a>
+      <a class="btn" href="assets/Gallium_SiC_Chokepoint_Executive_Brief_2027.pdf" target="_blank" rel="noopener" data-i18n="cta_brief">Gallium / SiC Brief (PDF)</a>
+      <a class="btn" href="https://www.linkedin.com/in/allan-m-09b7912b4" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="mailto:allan.machado.ajm@gmail.com">allan.machado.ajm@gmail.com</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-title" data-i18n="s1_title">01 · Live Flagship Platform</div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;">
+        <div>
+          <h2 style="font-size:19px;color:var(--text-hi);font-weight:650;margin-bottom:4px;">EU–FR Defense &amp; Tech Monitor</h2>
+          <p style="font-size:13px;color:var(--muted);" data-i18n="s1_desc">Self-updating weekly procurement, awards, EU grants (EDF/EDIP, Digital, Horizon), U.S. BIS export-control &amp; EUR-Lex monitor — zero synthetic data, 100% canonical public sources.</p>
+        </div>
+        <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:var(--ok-soft);color:#34D399;font-family:var(--mono);font-size:11px;font-weight:600;" id="live-pill">8/8 APIs · Live</span>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi"><div class="kpi-k" data-i18n="k_total">Verified Signals</div><div class="kpi-v" id="k-total">—</div></div>
+        <div class="kpi"><div class="kpi-k" data-i18n="k_open">Open Calls &amp; Grants</div><div class="kpi-v" id="k-open">—</div></div>
+        <div class="kpi"><div class="kpi-k" data-i18n="k_val">Disclosed EUR</div><div class="kpi-v" id="k-val">—</div></div>
+        <div class="kpi"><div class="kpi-k" data-i18n="k_reg">BIS &amp; EUR-Lex</div><div class="kpi-v" id="k-reg">—</div></div>
+      </div>
+
+      <div class="link-grid">
+        <a class="deep-link" id="dl-def" href="index.html?tab=procurement&sector=Defense">
+          <strong data-i18n="dl1_t">Defense &amp; EDF/EDIP Calls →</strong>
+          <span data-i18n="dl1_d">Active sovereign &amp; EU defence procurement</span>
+        </a>
+        <a class="deep-link" id="dl-awd" href="index.html?tab=awards">
+          <strong data-i18n="dl2_t">Contract Awards (Who Won) →</strong>
+          <span data-i18n="dl2_d">BOAMP &amp; TED winners + disclosed amounts</span>
+        </a>
+        <a class="deep-link" id="dl-bis" href="index.html?tab=regulatory&q=BIS">
+          <strong data-i18n="dl3_t">U.S. BIS Export Controls →</strong>
+          <span data-i18n="dl3_d">Critical minerals, quantum, space &amp; Entity List</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-title" data-i18n="s2_title">02 · Selected Work Samples (PDF)</div>
+    <div class="samples-grid">
+      <div class="sample-card">
+        <span class="pill" data-i18n="sc1_pill">2 PAGES · EN · PRIMARY-SOURCE VERIFIED</span>
+        <h3 data-i18n="sc1_t">Gallium &amp; SiC Chokepoints — 2027 Executive Brief</h3>
+        <p data-i18n="sc1_d">Distilled geoeconomic memo on U.S.–China export controls, 10 U.S.C. § 4872 (Dec 2027), and European wide-bandgap semiconductor exposure. Reconciled against SEC, USGS, U.S. Census, and EIB sources.</p>
+        <div><a class="btn btn-primary" href="assets/Gallium_SiC_Chokepoint_Executive_Brief_2027.pdf" target="_blank" rel="noopener" data-i18n="sc1_cta">Open Brief PDF ↗</a></div>
+      </div>
+      <div class="sample-card">
+        <span class="pill" data-i18n="sc2_pill">1 PAGE · EN &amp; FR · SCOPED DELIVERABLES</span>
+        <h3 data-i18n="sc2_t">Automated Monitoring &amp; OSINT Advisory Scopes</h3>
+        <p data-i18n="sc2_d">Fixed-scope productized sheets showing how I deploy automated institutional tender pipelines (5-day delivery) and verified 72h regulatory/stakeholder briefs for advisory firms and industrials.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn" href="assets/B2B_Offer_Sheet_EN.pdf" target="_blank" rel="noopener">EN Sheet (PDF) ↗</a>
+          <a class="btn" href="assets/B2B_Offer_Sheet_FR.pdf" target="_blank" rel="noopener">FR Sheet (PDF) ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-title" data-i18n="s3_title">03 · Track Record &amp; Profile</div>
+    <div class="track-grid">
+      <div class="track-item">
+        <h4 data-i18n="tr1_t">French National Assembly</h4>
+        <p data-i18n="tr1_d">Parliamentary Assistant (2025–2026). Briefs, corporate PA liaison, stakeholder mapping &amp; automated monitoring.</p>
+      </div>
+      <div class="track-item">
+        <h4 data-i18n="tr2_t">Prefecture / France 2030</h4>
+        <p data-i18n="tr2_d">Policy Officer to the Prefect (2025). Green Industry roadmap, energy &amp; industrial infrastructure memos.</p>
+      </div>
+      <div class="track-item">
+        <h4 data-i18n="tr3_t">L’Oréal &amp; Puig Group</h4>
+        <p data-i18n="tr3_d">Corporate comms &amp; regulatory watch across France and 7 international markets (2026).</p>
+      </div>
+      <div class="track-item">
+        <h4 data-i18n="tr4_t">Sorbonne Nouvelle M2</h4>
+        <p data-i18n="tr4_d">MA Political Economy (thesis on US–China wide-bandgap semis). FR / EN / ES bilingual · PT pro.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>Allan Machado · Paris, France · <a href="mailto:allan.machado.ajm@gmail.com">allan.machado.ajm@gmail.com</a></span>
+    <span><a href="https://github.com/allanmachadoajm-hash/defense-ai-institutional-radar" target="_blank" rel="noopener">GitHub Repo ↗</a> · <a href="https://www.linkedin.com/in/allan-m-09b7912b4" target="_blank" rel="noopener">LinkedIn ↗</a></span>
+  </footer>
+</main>
+
+<script src="data.js"></script>
+<script>
+(() => {
+  const STATS = (window.SIGNAL_RADAR_DATA && window.SIGNAL_RADAR_DATA.stats) || {};
+  const LANG_KEY = "defmonitor_v4_lang";
+  let lang = localStorage.getItem(LANG_KEY) || "en";
+  if (lang !== "en" && lang !== "fr") lang = "en";
+
+  const I18N = {
+    en: {
+      nav_monitor: "Live Monitor →",
+      hero_kicker: "Paris, France · EU Citizen · Available Q1 2027",
+      hero_sub: "Public Affairs & Strategic Intelligence — Defense, Dual-Use & Critical Tech",
+      hero_lead: "Hybrid policy, strategy, and automated-intelligence operator combining French public-sector experience (National Assembly, Prefecture of Hauts-de-Seine / France 2030) with international corporate environments (L’Oréal France, Puig Group). I pair executive-grade regulatory writing with autonomous Python, API, and OSINT pipelines built for decision-makers.",
+      cta_monitor: "Open Live Monitor →",
+      cta_brief: "Gallium / SiC Brief (PDF)",
+      s1_title: "01 · Live Flagship Platform",
+      s1_desc: "Self-updating weekly procurement, awards, EU grants (EDF/EDIP, Digital, Horizon), U.S. BIS export-control & EUR-Lex monitor — zero synthetic data, 100% canonical public sources.",
+      k_total: "Verified Signals",
+      k_open: "Open Calls & Grants",
+      k_val: "Disclosed EUR",
+      k_reg: "BIS & EUR-Lex",
+      dl1_t: "Defense & EDF/EDIP Calls →",
+      dl1_d: "Active sovereign & EU defence procurement",
+      dl2_t: "Contract Awards (Who Won) →",
+      dl2_d: "BOAMP & TED winners + disclosed amounts",
+      dl3_t: "U.S. BIS Export Controls →",
+      dl3_d: "Critical minerals, quantum, space & Entity List",
+      s2_title: "02 · Selected Work Samples (PDF)",
+      sc1_pill: "2 PAGES · EN · PRIMARY-SOURCE VERIFIED",
+      sc1_t: "Gallium & SiC Chokepoints — 2027 Executive Brief",
+      sc1_d: "Distilled geoeconomic memo on U.S.–China export controls, 10 U.S.C. § 4872 (Dec 2027), and European wide-bandgap semiconductor exposure. Reconciled against SEC, USGS, U.S. Census, and EIB sources.",
+      sc1_cta: "Open Brief PDF ↗",
+      sc2_pill: "1 PAGE · EN & FR · SCOPED DELIVERABLES",
+      sc2_t: "Automated Monitoring & OSINT Advisory Scopes",
+      sc2_d: "Fixed-scope productized sheets showing how I deploy automated institutional tender pipelines (5-day delivery) and verified 72h regulatory/stakeholder briefs for advisory firms and industrials.",
+      s3_title: "03 · Track Record & Profile",
+      tr1_t: "French National Assembly",
+      tr1_d: "Parliamentary Assistant (2025–2026). Briefs, corporate PA liaison, stakeholder mapping & automated monitoring.",
+      tr2_t: "Prefecture / France 2030",
+      tr2_d: "Policy Officer to the Prefect (2025). Green Industry roadmap, energy & industrial infrastructure memos.",
+      tr3_t: "L’Oréal & Puig Group",
+      tr3_d: "Corporate comms & regulatory watch across France and 7 international markets (2026).",
+      tr4_t: "Sorbonne Nouvelle M2",
+      tr4_d: "MA Political Economy (thesis on US–China wide-bandgap semis). FR / EN / ES bilingual · PT pro.",
+    },
+    fr: {
+      nav_monitor: "Monitor live →",
+      hero_kicker: "Paris, France · Citoyen UE · Disponible T1 2027",
+      hero_sub: "Affaires publiques & Intelligence stratégique — Défense, Dual-Use & Tech critique",
+      hero_lead: "Profil hybride alliant affaires publiques (Assemblée nationale, Préfecture des Hauts-de-Seine / France 2030) et grands groupes internationaux (L’Oréal France, Puig Group). Je combine écriture exécutive et pipelines autonomes Python, API & OSINT dédiés aux décideurs.",
+      cta_monitor: "Ouvrir le Monitor live →",
+      cta_brief: "Brief Gallium / SiC (PDF)",
+      s1_title: "01 · Plateforme live principale",
+      s1_desc: "Veille hebdomadaire automatisée sur les marchés publics, attributions, subventions UE (EDF/EDIP, Digital, Horizon), contrôles export U.S. BIS & EUR-Lex — zéro donnée inventée, 100 % sources officielles.",
+      k_total: "Signaux vérifiés",
+      k_open: "Appels & Subv. ouverts",
+      k_val: "Total EUR publié",
+      k_reg: "BIS & EUR-Lex",
+      dl1_t: "Appels Défense & EDF/EDIP →",
+      dl1_d: "Marchés souverains et européens ouverts",
+      dl2_t: "Attributions (Qui a gagné) →",
+      dl2_d: "Lauréats BOAMP & TED + montants publiés",
+      dl3_t: "Contrôles Export U.S. BIS →",
+      dl3_d: "Minéraux critiques, quantique, spatial & Entity List",
+      s2_title: "02 · Échantillons de travaux (PDF)",
+      sc1_pill: "2 PAGES · EN · SOURCES PRIMAIRES VÉRIFIÉES",
+      sc1_t: "Goulots Gallium & SiC — Brief Exécutif 2027",
+      sc1_d: "Note géoéconomique sur les contrôles export US–Chine, 10 U.S.C. § 4872 (déc. 2027) et l’exposition européenne dans les semi-conducteurs grand gap (sources SEC, USGS, Census, BEI).",
+      sc1_cta: "Ouvrir le Brief PDF ↗",
+      sc2_pill: "1 PAGE · EN & FR · LIVRABLES CADRÉS",
+      sc2_t: "Offres Veille Automatisée & Briefs OSINT",
+      sc2_d: "Fiches de cadrage présentant le déploiement de pipelines institutionnels (5 jours) et de notes réglementaires/cartographies d’acteurs vérifiées (72 h) pour cabinets et industriels.",
+      s3_title: "03 · Parcours & Formation",
+      tr1_t: "Assemblée nationale",
+      tr1_d: "Collaborateur parlementaire (2025–2026). Notes, liaison corporate PA, cartographie & veille automatisée.",
+      tr2_t: "Préfecture / France 2030",
+      tr2_d: "Chargé de mission auprès du Préfet (2025). Feuille de route Industrie verte, énergie & infrastructures.",
+      tr3_t: "L’Oréal & Puig Group",
+      tr3_d: "Communication corporate & veille réglementaire sur la France et 7 marchés internationaux (2026).",
+      tr4_t: "Sorbonne Nouvelle M2",
+      tr4_d: "Master Économie politique (mémoire semi-conducteurs US–Chine). FR / EN / ES bilingue · PT pro.",
+    },
+  };
+
+  function fmtEur(n) {
+    if (!n || n <= 0) return "—";
+    if (n >= 1e9) return `€${(n / 1e9).toFixed(2)}B`;
+    if (n >= 1e6) return `€${(n / 1e6).toFixed(1)}M`;
+    return `€${Math.round(n / 1e3)}k`;
+  }
+
+  function apply() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = I18N[lang][el.dataset.i18n] || el.textContent; });
+    document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
+    document.getElementById("dl-def").href = `index.html?tab=procurement&sector=Defense&sovereign=1&lang=${lang}`;
+    document.getElementById("dl-awd").href = `index.html?tab=awards&lang=${lang}`;
+    document.getElementById("dl-bis").href = `index.html?tab=regulatory&q=BIS&lang=${lang}`;
+  }
+
+  const health = STATS.source_health || [];
+  const ok = health.filter((h) => h.status === "OK").length;
+  document.getElementById("live-pill").textContent = `${ok}/${health.length || 8} APIs · Live`;
+  document.getElementById("k-total").textContent = STATS.total_signals ?? "—";
+  document.getElementById("k-open").textContent = STATS.open_or_active ?? "—";
+  document.getElementById("k-val").textContent = fmtEur(STATS.disclosed_value_eur_total);
+  document.getElementById("k-reg").textContent = STATS.regulatory_count ?? "—";
+
+  document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => {
+    lang = b.dataset.lang;
+    localStorage.setItem(LANG_KEY, lang);
+    apply();
+  }));
+  apply();
 })();
 </script>
 </body>
@@ -1994,12 +2468,15 @@ def build_site() -> None:
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     signals = json.loads((DATA_DIR / "signals_live.json").read_text(encoding="utf-8"))
     stats = json.loads((DATA_DIR / "stats.json").read_text(encoding="utf-8"))
+    editorial_path = DATA_DIR / "editorial_note.json"
+    editorial = json.loads(editorial_path.read_text(encoding="utf-8")) if editorial_path.exists() else None
 
-    data_payload = {"signals": signals, "stats": stats}
+    data_payload = {"signals": signals, "stats": stats, "editorial": editorial}
     data_js = "window.SIGNAL_RADAR_DATA = " + json.dumps(data_payload, ensure_ascii=False) + ";\n"
     (DOCS_DIR / "data.js").write_text(data_js, encoding="utf-8")
     (DOCS_DIR / "index.html").write_text(HTML_TEMPLATE, encoding="utf-8")
-    print(f"Built v4.0 EU-FR Defense & Tech Monitor -> {DOCS_DIR / 'index.html'} ({len(signals)} signals, {len(data_js)} bytes data.js)")
+    (DOCS_DIR / "portfolio.html").write_text(PORTFOLIO_TEMPLATE, encoding="utf-8")
+    print(f"Built v4.1 EU-FR Defense & Tech Monitor + Portfolio -> {DOCS_DIR} ({len(signals)} signals, {len(data_js)} bytes data.js)")
 
 
 if __name__ == "__main__":

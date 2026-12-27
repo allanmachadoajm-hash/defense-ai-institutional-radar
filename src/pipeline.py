@@ -258,6 +258,42 @@ STRATEGIC_BOAMP_TERMS: tuple[str, ...] = (
     "smart grid", "photovoltaique", "securite des systemes d'information",
 )
 
+SOVEREIGN_BUYER_PATTERNS: tuple[str, ...] = (
+    r"direction generale de l'armement", r"\bdga\b", r"ministere des armees",
+    r"\bminarm\b", r"\bdirisi\b", r"\bsga\b", r"\bsca\b", r"etat-major",
+    r"armee de ", r"marine nationale", r"gendarmerie",
+    r"commissariat a l'energie atomique", r"\bcea\b", r"\bcnes\b", r"\bonera\b",
+    r"\bcnrs\b", r"ctre nat de la recherche scientifique", r"\binria\b",
+    r"\bdgac\b", r"\bdsna\b", r"\banssi\b", r"\bsgdsn\b",
+    r"ministere de l'economie", r"ministere de l'interieur",
+    r"\bbpifrance\b", r"\bademe\b", r"meteo-france", r"\bshom\b", r"\bign\b",
+    r"european commission", r"european union", r"\boccar\b", r"\bnspa\b",
+    r"\bnato\b", r"\botan\b", r"european defence", r"european space agency",
+    r"u\.s\. bureau of industry and security", r"ministry of defen",
+    r"armed forces", r"forsvarets", r"forsvarsmateriell", r"bundeswehr",
+    r"ministero della difesa", r"ministerio de defensa", r"\bdreal\b", r"\bsgar\b",
+    r"ministere de la", r"ministere du ", r"etat francais",
+)
+
+MUNICIPAL_LOCAL_EXCLUSIONS: tuple[str, ...] = (
+    "police municipale", "asvp", "brigade environnement", "uniformes",
+    "ville de ", "commune de ", "mairie de ", "communaute de communes",
+    "communaute d'agglomeration", "communaute urbaine", "metropole de ",
+    "departement de ", "conseil departemental", "ccas", "oph ",
+    "office public de l'habitat", "sdis", "syndicat mixte", "lycee ",
+    "centre hospitalier", "chu de ", "universite de ",
+)
+
+HIGH_TECH_UNI_KEEP: tuple[str, ...] = (
+    "laser", "quantique", "semi-conduct", "microelectron", "photonique",
+    "optronique", "satellite", "spatial", "balistique", "radar",
+)
+
+
+def _is_sovereign_buyer(buyer: str) -> bool:
+    b_low = _normalize_text(buyer)
+    return any(re.search(pat, b_low) for pat in SOVEREIGN_BUYER_PATTERNS)
+
 ENTITY_PATTERNS: list[tuple[str, str]] = [
     (r"\bdga\b|direction generale de l'armement", "DGA"),
     (r"\banssi\b", "ANSSI"),
@@ -552,8 +588,15 @@ def _is_noise(title: str, buyer: str = "", source: str = "", raw_id: str = "") -
         t_low = _normalize_text(title)
         if not any(term in t_low for term in STRATEGIC_BOAMP_TERMS):
             return True
+        if not _is_sovereign_buyer(buyer):
+            b_low = _normalize_text(buyer)
+            if any(pat in b_low or pat in t_low for pat in MUNICIPAL_LOCAL_EXCLUSIONS):
+                # Keep cutting-edge research tenders at universities (laser, quantum, semiconductors, etc.)
+                is_uni_ht = ("universite" in b_low) and any(k in t_low for k in HIGH_TECH_UNI_KEEP)
+                if not is_uni_ht:
+                    return True
     elif source in ("TED", "TED_AWARD"):
-        if any(pat in hay for pat in ("fire engine", "loschgruppenfahrzeug", "feuerwehr", "cantine", "nettoyage")):
+        if any(pat in hay for pat in ("fire engine", "loschgruppenfahrzeug", "feuerwehr", "cantine", "nettoyage", "municipal police")):
             return True
     elif source == "EU_FUNDING":
         hay_id = _normalize_text(f"{title} {raw_id}")
@@ -578,10 +621,10 @@ def _select_balanced(records: list[dict[str, Any]], max_per_source: dict[str, in
         by_source.setdefault(r["source"], []).append(r)
     selected: list[dict[str, Any]] = []
     for src, items in by_source.items():
-        items_sorted = sorted(items, key=lambda x: (-x["score"], x["published_date"]))
+        items_sorted = sorted(items, key=lambda x: (not x.get("is_sovereign_buyer", False), -x["score"], x["published_date"]))
         cap = max_per_source.get(src, 20)
         selected.extend(items_sorted[:cap])
-    selected.sort(key=lambda x: (-x["score"], x["published_date"]))
+    selected.sort(key=lambda x: (not x.get("is_sovereign_buyer", False), -x["score"], x["published_date"]))
     return selected
 
 
@@ -664,16 +707,23 @@ def run_pipeline() -> None:
         val_amount = raw.get("value_amount")
         val_cur = str(raw.get("value_currency") or "").upper()
         val_eur = float(val_amount) if (val_amount is not None and val_cur == "EUR") else None
+        notice_kind = str(raw.get("notice_kind") or "TENDER")
+        if notice_kind in ("TENDER", "AWARD") and val_eur is not None and val_eur < 100_000:
+            dropped_dupes += 1
+            continue
         val_display = _format_value(val_amount, val_cur)
+        buyer_clean = " ".join(str(raw.get("buyer") or "").split())
+        is_sovereign = _is_sovereign_buyer(buyer_clean)
 
         normalized.append(
             {
                 "id": rid,
                 "source": source,
                 "source_label": raw["source_label"],
-                "notice_kind": str(raw.get("notice_kind") or "TENDER"),
+                "notice_kind": notice_kind,
                 "title": title,
-                "buyer": " ".join(str(raw.get("buyer") or "").split()),
+                "buyer": buyer_clean,
+                "is_sovereign_buyer": is_sovereign,
                 "country": str(raw.get("country") or "EUR").upper(),
                 "sector": sector,
                 "published_date": raw.get("published_date") or "",
@@ -723,6 +773,7 @@ def run_pipeline() -> None:
         "source",
         "source_label",
         "notice_kind",
+        "is_sovereign_buyer",
         "title",
         "buyer",
         "country",
@@ -781,10 +832,12 @@ def run_pipeline() -> None:
     }
     history, wow_delta = _update_history(today_iso, snapshot)
 
+    sovereign_count = sum(1 for x in final_signals if x.get("is_sovereign_buyer"))
     stats = {
         "generated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "reference_date": today_iso,
         "total_signals": len(final_signals),
+        "sovereign_count": sovereign_count,
         "raw_collected": len(raw_records),
         "deduplicated_out": dropped_dupes,
         "opsec_filtered_out": dropped_opsec,
