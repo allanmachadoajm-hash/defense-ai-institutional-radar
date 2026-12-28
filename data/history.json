@@ -43,5 +43,50 @@
       "Health, Agri & Public Affairs": 80,
       "Trade, Sanctions & Geopolitics": 71
     }
+  },
+  {
+    "date": "2026-12-28",
+    "total": 697,
+    "open_tenders": 46,
+    "p1_count": 37,
+    "awards": 170,
+    "funding": 42,
+    "regulatory": 268,
+    "disclosed_value_eur": 2296194098,
+    "by_source": {
+      "EU FUNDING": 42,
+      "US BIS": 18,
+      "BOAMP AWARD": 54,
+      "EUR-LEX": 20,
+      "CISA KEV": 15,
+      "EC PRESS": 15,
+      "CERT-FR": 15,
+      "IAEA NUCLEAR": 12,
+      "SÉNAT FR": 15,
+      "US ITAR/DoD": 20,
+      "SWISS GOV": 15,
+      "VIE-PUBLIQUE": 12,
+      "EUROPARL": 23,
+      "EMA HEALTH": 11,
+      "BOAMP FR": 46,
+      "US OFAC/USTR": 9,
+      "ECB MACRO": 12,
+      "WTO TRADE": 10,
+      "CNIL FR": 9,
+      "TED AWARD": 107,
+      "GOV.UK": 10,
+      "TED EU": 165,
+      "DECP FR": 9,
+      "UK GOV": 6,
+      "INSTITUTIONAL": 27
+    },
+    "by_sector": {
+      "Defense & Space": 136,
+      "Energy, Nuclear & Industry": 122,
+      "AI, Cyber & Digital Policy": 197,
+      "Semiconductors & Critical Tech": 69,
+      "Health, Agri & Public Affairs": 101,
+      "Trade, Sanctions & Geopolitics": 72
+    }
   }
 ]
