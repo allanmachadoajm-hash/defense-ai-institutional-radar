@@ -232,6 +232,35 @@
     "status": "MATCHED"
   },
   {
+    "org_key": "VOLTERRES",
+    "raw_name": "VOLTERRES",
+    "siren": "789740768",
+    "siret": "78974076800039",
+    "legal_name": "VOLTERRES (VOLTERRES)",
+    "naf_code": "35.13Z",
+    "hq_city": "LYON",
+    "hq_dept": "69",
+    "headcount_band": "20–49",
+    "founded_date": "2012-12-03",
+    "latest_fin_year": "2025",
+    "revenue_eur": 293187601.0,
+    "net_income_eur": 10953201.0,
+    "executives": [
+      {
+        "name": "SAINT GERMAIN AUDIT",
+        "role": "Commissaire aux comptes titulaire"
+      },
+      {
+        "name": "GCIC GESTION COMPTABLE DE L'INDUSTRIE ET DU COMMERCE",
+        "role": "Commissaire aux comptes suppléant"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/789740768",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-29T14:29:32+00:00",
+    "status": "MATCHED"
+  },
+  {
     "org_key": "HELIAQ",
     "raw_name": "HELIAQ",
     "siren": "757501028",
@@ -377,6 +406,35 @@
     "status": "MATCHED"
   },
   {
+    "org_key": "JULHIET STERWEN",
+    "raw_name": "JULHIET STERWEN",
+    "siren": "672040896",
+    "siret": "67204089600074",
+    "legal_name": "JULHIET STERWEN (K.PERSONNA / INSEP CONSULTING / BERNARD JULHIET CONSULTING/BERNARD JULHIET TALENT MANAGEMENT / IPROG)",
+    "naf_code": "70.22Z",
+    "hq_city": "NEUILLY-SUR-SEINE",
+    "hq_dept": "92",
+    "headcount_band": "250–499",
+    "founded_date": "1967-01-01",
+    "latest_fin_year": "2025",
+    "revenue_eur": 81514893.0,
+    "net_income_eur": 5627837.0,
+    "executives": [
+      {
+        "name": "ACA NEXIA",
+        "role": "Commissaire aux comptes titulaire"
+      },
+      {
+        "name": "JUST W",
+        "role": "Président de SAS"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/672040896",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-29T14:29:32+00:00",
+    "status": "MATCHED"
+  },
+  {
     "org_key": "FACEO FM ILE DE FRANCE",
     "raw_name": "FACEO FM ILE DE FRANCE",
     "siren": "537934630",
@@ -493,6 +551,35 @@
     "status": "MATCHED"
   },
   {
+    "org_key": "ASSYSTEM PROJECT MANAGEMENT",
+    "raw_name": "Assystem Project Management",
+    "siren": "347621831",
+    "siret": "34762183100069",
+    "legal_name": "ASSYSTEM PROJECT MANAGEMENT",
+    "naf_code": "71.12B",
+    "hq_city": "AIX-EN-PROVENCE",
+    "hq_dept": "13",
+    "headcount_band": "500–999",
+    "founded_date": "1988-08-01",
+    "latest_fin_year": "2025",
+    "revenue_eur": 58335199.0,
+    "net_income_eur": 2855781.0,
+    "executives": [
+      {
+        "name": "ANISS FARID",
+        "role": "Directeur Général"
+      },
+      {
+        "name": "ASSYSTEM",
+        "role": "Président de SAS"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/347621831",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-29T14:29:32+00:00",
+    "status": "MATCHED"
+  },
+  {
     "org_key": "EES IT",
     "raw_name": "EES IT",
     "siren": "808488050",
@@ -577,6 +664,35 @@
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/318845229",
     "match_method": "NAME_STRICT",
     "enriched_at_utc": "2026-12-28T15:28:07+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "SELFEE",
+    "raw_name": "SELFEE",
+    "siren": "828154583",
+    "siret": "82815458300011",
+    "legal_name": "SELFEE",
+    "naf_code": "35.11Z",
+    "hq_city": "PARIS",
+    "hq_dept": "75",
+    "headcount_band": "10–19",
+    "founded_date": "2017-02-24",
+    "latest_fin_year": "2025",
+    "revenue_eur": 31619146.0,
+    "net_income_eur": -2199818.0,
+    "executives": [
+      {
+        "name": "JEAN-PAUL DUHAMEL",
+        "role": "Autre"
+      },
+      {
+        "name": "SANDRA MAGNIN",
+        "role": "Autre"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/828154583",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-29T14:29:32+00:00",
     "status": "MATCHED"
   },
   {
@@ -743,6 +859,35 @@
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/391116191",
     "match_method": "NAME_STRICT",
     "enriched_at_utc": "2026-12-27T16:28:09+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "VIA2S",
+    "raw_name": "VIA2S",
+    "siren": "483471363",
+    "siret": "48347136300034",
+    "legal_name": "VIA2S VIDEO INTRUS ACCESS SUPERV & SERV",
+    "naf_code": "80.10Z",
+    "hq_city": "GRIGNY",
+    "hq_dept": "91",
+    "headcount_band": "20–49",
+    "founded_date": "2005-08-01",
+    "latest_fin_year": "2024",
+    "revenue_eur": 6911907.0,
+    "net_income_eur": 86452.0,
+    "executives": [
+      {
+        "name": "JEAN-MICHEL BROSSARD",
+        "role": "Commissaire aux comptes suppléant"
+      },
+      {
+        "name": "PATRICK MASSOUTRE",
+        "role": "Commissaire aux comptes titulaire"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/483471363",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-29T14:29:32+00:00",
     "status": "MATCHED"
   },
   {
@@ -1624,6 +1769,26 @@
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/905247300",
     "match_method": "NAME_STRICT",
     "enriched_at_utc": "2026-12-28T15:28:07+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "VASCUTEK",
+    "raw_name": "VASCUTEK",
+    "siren": "392417655",
+    "siret": "39241765500017",
+    "legal_name": "VASCUTEK LIMITED",
+    "naf_code": "21.10Z",
+    "hq_city": "",
+    "hq_dept": "",
+    "headcount_band": "Unreported",
+    "founded_date": "1993-05-10",
+    "latest_fin_year": "",
+    "revenue_eur": null,
+    "net_income_eur": null,
+    "executives": [],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/392417655",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-29T14:29:32+00:00",
     "status": "MATCHED"
   }
 ]

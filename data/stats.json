@@ -1,25 +1,25 @@
 {
-  "generated_at_utc": "2026-12-28T15:28:21+00:00",
-  "reference_date": "2026-12-28",
-  "total_signals": 697,
-  "sovereign_count": 304,
+  "generated_at_utc": "2026-12-29T14:29:45+00:00",
+  "reference_date": "2026-12-29",
+  "total_signals": 835,
+  "sovereign_count": 312,
   "raw_collected": 957,
-  "deduplicated_out": 361,
+  "deduplicated_out": 359,
   "opsec_filtered_out": 0,
-  "open_or_active": 46,
-  "p1_count": 37,
-  "high_priority_70plus": 45,
-  "awards_count": 170,
+  "open_or_active": 56,
+  "p1_count": 46,
+  "high_priority_70plus": 47,
+  "awards_count": 223,
   "funding_count": 42,
-  "regulatory_count": 268,
-  "disclosed_value_eur_total": 2296194097.55,
-  "disclosed_value_count": 157,
+  "regulatory_count": 274,
+  "disclosed_value_eur_total": 2760484851.07,
+  "disclosed_value_count": 207,
   "countries_count": 31,
   "sources_count": 25,
-  "avg_score": 56.4,
+  "avg_score": 55.7,
   "by_source": {
-    "TED EU": 165,
-    "TED AWARD": 107,
+    "TED EU": 244,
+    "TED AWARD": 160,
     "BOAMP AWARD": 54,
     "BOAMP FR": 46,
     "EU FUNDING": 42,
@@ -28,13 +28,13 @@
     "EUR-LEX": 20,
     "US ITAR/DoD": 20,
     "US BIS": 18,
-    "CISA KEV": 15,
+    "CISA KEV": 18,
+    "VIE-PUBLIQUE": 15,
     "EC PRESS": 15,
     "CERT-FR": 15,
     "SÉNAT FR": 15,
     "SWISS GOV": 15,
     "IAEA NUCLEAR": 12,
-    "VIE-PUBLIQUE": 12,
     "ECB MACRO": 12,
     "EMA HEALTH": 11,
     "WTO TRADE": 10,
@@ -45,53 +45,53 @@
     "UK GOV": 6
   },
   "by_kind": {
-    "TENDER": 217,
-    "REGULATORY": 194,
-    "AWARD": 170,
+    "TENDER": 296,
+    "AWARD": 223,
+    "REGULATORY": 200,
     "EXPORT_CONTROL": 47,
     "FUNDING": 42,
     "INSTITUTIONAL": 27
   },
   "by_sector": {
-    "AI, Cyber & Digital Policy": 197,
-    "Defense & Space": 136,
-    "Energy, Nuclear & Industry": 122,
-    "Health, Agri & Public Affairs": 101,
-    "Trade, Sanctions & Geopolitics": 72,
-    "Semiconductors & Critical Tech": 69
+    "AI, Cyber & Digital Policy": 246,
+    "Energy, Nuclear & Industry": 158,
+    "Defense & Space": 154,
+    "Health, Agri & Public Affairs": 117,
+    "Semiconductors & Critical Tech": 88,
+    "Trade, Sanctions & Geopolitics": 72
   },
   "by_country": {
-    "FRA": 201,
+    "FRA": 212,
     "EUR": 135,
-    "USA": 62,
-    "POL": 50,
-    "ESP": 29,
-    "CHE": 27,
-    "DEU": 27,
-    "ROU": 20,
-    "CZE": 18,
+    "POL": 74,
+    "USA": 65,
+    "DEU": 50,
+    "ESP": 41,
+    "CZE": 35,
+    "CHE": 28,
+    "ROU": 24,
+    "SWE": 17,
     "GBR": 16,
-    "NOR": 13,
-    "SWE": 12,
-    "HRV": 10,
-    "NLD": 8,
-    "ITA": 6,
-    "LTU": 6,
-    "HUN": 5,
-    "FIN": 5
+    "NOR": 15,
+    "HRV": 14,
+    "NLD": 13,
+    "SVK": 9,
+    "LTU": 9,
+    "ITA": 8,
+    "HUN": 8
   },
   "by_entity": {
     "European Parliament": 34,
-    "IAEA / Nuclear": 24,
-    "EDF / EDIP": 22,
-    "US BIS": 18,
-    "CISA": 16,
+    "IAEA / Nuclear": 26,
+    "EDF / EDIP": 23,
+    "US BIS": 21,
+    "CISA": 19,
     "Horizon Europe": 15,
     "ANSSI / CERT-FR": 15,
     "Sénat FR": 15,
     "Swiss Federal Council": 15,
-    "Space / Spatial": 13,
-    "ECB": 12,
+    "Space / Spatial": 14,
+    "ECB": 13,
     "EMA / Health": 11,
     "DFARS": 11,
     "WTO": 10,
@@ -104,227 +104,227 @@
       "label": "BOAMP FR",
       "status": "OK",
       "raw_count": 170,
-      "latency_ms": 4628,
+      "latency_ms": 6749,
       "errors": [],
-      "checked_at_utc": "2026-12-28T15:26:09+00:00"
+      "checked_at_utc": "2026-12-29T14:27:37+00:00"
     },
     {
       "source": "BOAMP_AWARD",
       "label": "BOAMP Awards (FR)",
       "status": "OK",
       "raw_count": 150,
-      "latency_ms": 3927,
+      "latency_ms": 5782,
       "errors": [],
-      "checked_at_utc": "2026-12-28T15:26:13+00:00"
+      "checked_at_utc": "2026-12-29T14:27:43+00:00"
     },
     {
       "source": "DECP_FR",
       "label": "DECP Bercy (FR Contracts)",
       "status": "OK",
       "raw_count": 80,
-      "latency_ms": 1176,
+      "latency_ms": 986,
       "errors": [],
-      "checked_at_utc": "2026-12-28T15:26:14+00:00"
+      "checked_at_utc": "2026-12-29T14:27:44+00:00"
     },
     {
       "source": "TED",
       "label": "TED EU",
       "status": "OK",
       "raw_count": 115,
-      "latency_ms": 8315,
+      "latency_ms": 6750,
       "errors": [],
-      "checked_at_utc": "2026-12-28T15:26:23+00:00"
+      "checked_at_utc": "2026-12-29T14:27:51+00:00"
     },
     {
       "source": "TED_AWARD",
       "label": "TED Awards (EU)",
       "status": "OK",
       "raw_count": 108,
-      "latency_ms": 8136,
+      "latency_ms": 7267,
       "errors": [],
-      "checked_at_utc": "2026-12-28T15:26:31+00:00"
+      "checked_at_utc": "2026-12-29T14:27:58+00:00"
     },
     {
       "source": "UK_FTS",
       "label": "UK Find a Tender (OCDS)",
       "status": "OK",
       "raw_count": 6,
-      "latency_ms": 15196,
+      "latency_ms": 16133,
       "errors": [],
-      "checked_at_utc": "2026-12-28T15:26:46+00:00"
+      "checked_at_utc": "2026-12-29T14:28:14+00:00"
     },
     {
       "source": "EU_FUNDING",
       "label": "EU Funding (EDF/Digital/Horizon)",
       "status": "OK",
       "raw_count": 60,
-      "latency_ms": 1655,
+      "latency_ms": 1722,
       "errors": [],
-      "checked_at_utc": "2026-12-28T15:26:48+00:00"
+      "checked_at_utc": "2026-12-29T14:28:16+00:00"
     },
     {
       "source": "US_BIS",
       "label": "US BIS Export Controls",
       "status": "OK",
       "raw_count": 25,
-      "latency_ms": 143,
+      "latency_ms": 104,
       "errors": [],
-      "checked_at_utc": "2026-12-28T15:26:48+00:00"
+      "checked_at_utc": "2026-12-29T14:28:16+00:00"
     },
     {
       "source": "US_ITAR_DOD",
       "label": "US ITAR / DDTC & DoD DFARS",
       "status": "OK",
       "raw_count": 24,
-      "latency_ms": 332,
+      "latency_ms": 394,
       "errors": [],
-      "checked_at_utc": "2026-12-28T15:26:48+00:00"
+      "checked_at_utc": "2026-12-29T14:28:17+00:00"
     },
     {
       "source": "US_OFAC_USTR",
       "label": "US OFAC Sanctions & USTR Trade",
       "status": "OK",
       "raw_count": 24,
-      "latency_ms": 123,
+      "latency_ms": 241,
       "errors": [],
-      "checked_at_utc": "2026-12-28T15:26:48+00:00"
+      "checked_at_utc": "2026-12-29T14:28:17+00:00"
     },
     {
       "source": "CISA_KEV",
       "label": "CISA KEV Cyber Advisories",
       "status": "OK",
       "raw_count": 15,
-      "latency_ms": 160,
+      "latency_ms": 167,
       "errors": [],
-      "checked_at_utc": "2026-12-28T15:26:48+00:00"
+      "checked_at_utc": "2026-12-29T14:28:17+00:00"
     },
     {
       "source": "GOV_UK",
       "label": "GOV.UK Policy & Regulators",
       "status": "OK",
       "raw_count": 10,
-      "latency_ms": 1867,
+      "latency_ms": 1079,
       "errors": [],
-      "checked_at_utc": "2026-12-28T15:26:50+00:00"
+      "checked_at_utc": "2026-12-29T14:28:18+00:00"
     },
     {
       "source": "SWISS_FED",
       "label": "Swiss Federal Council (admin.ch)",
       "status": "OK",
       "raw_count": 15,
-      "latency_ms": 1738,
+      "latency_ms": 2342,
       "errors": [],
-      "checked_at_utc": "2026-12-28T15:26:52+00:00"
+      "checked_at_utc": "2026-12-29T14:28:20+00:00"
     },
     {
       "source": "EURLEX",
       "label": "EUR-Lex Official Journal",
       "status": "OK",
       "raw_count": 20,
-      "latency_ms": 60732,
+      "latency_ms": 60591,
       "errors": [],
-      "checked_at_utc": "2026-12-28T15:27:53+00:00"
+      "checked_at_utc": "2026-12-29T14:29:21+00:00"
     },
     {
       "source": "EC_PRESS",
       "label": "EC Presscorner (DG DEFIS/EU)",
       "status": "OK",
       "raw_count": 15,
-      "latency_ms": 5041,
+      "latency_ms": 5403,
       "errors": [],
-      "checked_at_utc": "2026-12-28T15:27:58+00:00"
+      "checked_at_utc": "2026-12-29T14:29:26+00:00"
     },
     {
       "source": "EUROPARL",
       "label": "European Parliament API v2",
       "status": "ERROR",
       "raw_count": 0,
-      "latency_ms": 519,
+      "latency_ms": 342,
       "errors": [
         "503 Server Error: Service Temporarily Unavailable for url: https://data.europarl.europa.eu/api/v2/adopted-texts?format=application%2Fld%2Bjson&limit=100&year=2026"
       ],
-      "checked_at_utc": "2026-12-28T15:27:58+00:00"
+      "checked_at_utc": "2026-12-29T14:29:27+00:00"
     },
     {
       "source": "SENAT_FR",
       "label": "Sénat FR Legislative Feed",
       "status": "OK",
       "raw_count": 15,
-      "latency_ms": 2348,
+      "latency_ms": 584,
       "errors": [],
-      "checked_at_utc": "2026-12-28T15:28:01+00:00"
+      "checked_at_utc": "2026-12-29T14:29:27+00:00"
     },
     {
       "source": "VIE_PUBLIQUE",
       "label": "Vie-Publique.fr (DILA FR)",
       "status": "OK",
       "raw_count": 10,
-      "latency_ms": 1028,
+      "latency_ms": 704,
       "errors": [],
-      "checked_at_utc": "2026-12-28T15:28:02+00:00"
+      "checked_at_utc": "2026-12-29T14:29:28+00:00"
     },
     {
       "source": "CNIL_FR",
       "label": "CNIL (FR Data & AI Regulator)",
       "status": "OK",
       "raw_count": 10,
-      "latency_ms": 429,
+      "latency_ms": 261,
       "errors": [],
-      "checked_at_utc": "2026-12-28T15:28:02+00:00"
+      "checked_at_utc": "2026-12-29T14:29:28+00:00"
     },
     {
       "source": "CERT_FR",
       "label": "ANSSI / CERT-FR Alerts",
       "status": "OK",
       "raw_count": 15,
-      "latency_ms": 307,
+      "latency_ms": 313,
       "errors": [],
-      "checked_at_utc": "2026-12-28T15:28:02+00:00"
+      "checked_at_utc": "2026-12-29T14:29:29+00:00"
     },
     {
       "source": "EMA_EU",
       "label": "European Medicines Agency (EMA)",
       "status": "OK",
       "raw_count": 11,
-      "latency_ms": 661,
+      "latency_ms": 554,
       "errors": [],
-      "checked_at_utc": "2026-12-28T15:28:03+00:00"
+      "checked_at_utc": "2026-12-29T14:29:29+00:00"
     },
     {
       "source": "IAEA_NUC",
       "label": "IAEA Nuclear Policy & Safety",
       "status": "OK",
       "raw_count": 12,
-      "latency_ms": 92,
+      "latency_ms": 113,
       "errors": [],
-      "checked_at_utc": "2026-12-28T15:28:03+00:00"
+      "checked_at_utc": "2026-12-29T14:29:29+00:00"
     },
     {
       "source": "WTO_TRADE",
       "label": "WTO Global Trade & Tariffs",
       "status": "OK",
       "raw_count": 10,
-      "latency_ms": 205,
+      "latency_ms": 199,
       "errors": [],
-      "checked_at_utc": "2026-12-28T15:28:03+00:00"
+      "checked_at_utc": "2026-12-29T14:29:30+00:00"
     },
     {
       "source": "ECB_EU",
       "label": "European Central Bank (ECB)",
       "status": "OK",
       "raw_count": 12,
-      "latency_ms": 590,
+      "latency_ms": 395,
       "errors": [],
-      "checked_at_utc": "2026-12-28T15:28:04+00:00"
+      "checked_at_utc": "2026-12-29T14:29:30+00:00"
     },
     {
       "source": "INSTITUTIONAL",
       "label": "data.gouv.fr (FR)",
       "status": "OK",
       "raw_count": 25,
-      "latency_ms": 1965,
+      "latency_ms": 1694,
       "errors": [],
-      "checked_at_utc": "2026-12-28T15:28:06+00:00"
+      "checked_at_utc": "2026-12-29T14:29:32+00:00"
     }
   ],
   "history": [
@@ -417,14 +417,59 @@
         "Health, Agri & Public Affairs": 101,
         "Trade, Sanctions & Geopolitics": 72
       }
+    },
+    {
+      "date": "2026-12-29",
+      "total": 835,
+      "open_tenders": 56,
+      "p1_count": 46,
+      "awards": 223,
+      "funding": 42,
+      "regulatory": 274,
+      "disclosed_value_eur": 2760484851,
+      "by_source": {
+        "EU FUNDING": 42,
+        "US BIS": 18,
+        "BOAMP AWARD": 54,
+        "EUR-LEX": 20,
+        "CISA KEV": 18,
+        "VIE-PUBLIQUE": 15,
+        "EC PRESS": 15,
+        "CERT-FR": 15,
+        "IAEA NUCLEAR": 12,
+        "SÉNAT FR": 15,
+        "US ITAR/DoD": 20,
+        "SWISS GOV": 15,
+        "EUROPARL": 23,
+        "BOAMP FR": 46,
+        "US OFAC/USTR": 9,
+        "ECB MACRO": 12,
+        "WTO TRADE": 10,
+        "EMA HEALTH": 11,
+        "CNIL FR": 9,
+        "TED AWARD": 160,
+        "GOV.UK": 10,
+        "TED EU": 244,
+        "DECP FR": 9,
+        "UK GOV": 6,
+        "INSTITUTIONAL": 27
+      },
+      "by_sector": {
+        "Defense & Space": 154,
+        "Energy, Nuclear & Industry": 158,
+        "AI, Cyber & Digital Policy": 246,
+        "Semiconductors & Critical Tech": 88,
+        "Health, Agri & Public Affairs": 117,
+        "Trade, Sanctions & Geopolitics": 72
+      }
     }
   ],
   "wow_delta": {
-    "prev_date": "2026-12-27",
-    "total": 136,
-    "open_tenders": 2,
-    "p1_count": 4,
-    "awards": 52,
+    "prev_date": "2026-12-28",
+    "total": 138,
+    "open_tenders": 10,
+    "p1_count": 9,
+    "awards": 53,
     "funding": 0
   },
   "regulatory_milestones_2027": [
@@ -472,20 +517,20 @@
     }
   ],
   "db_stats": {
-    "total_signals": 697,
-    "new_72h": 697,
-    "matched_orgs": 59,
-    "total_runs": 2,
+    "total_signals": 835,
+    "new_72h": 835,
+    "matched_orgs": 65,
+    "total_runs": 3,
     "by_lifecycle": {
-      "ACTIVE_RULE": 241,
-      "AWARDED": 170,
-      "CLOSED": 206,
-      "CLOSING_SOON": 7,
-      "OPEN": 39,
+      "ACTIVE_RULE": 247,
+      "AWARDED": 223,
+      "CLOSED": 275,
+      "CLOSING_SOON": 14,
+      "OPEN": 42,
       "PUBLISHED": 34
     }
   },
-  "organizations_count": 59,
+  "organizations_count": 65,
   "organizations": [
     {
       "org_key": "SCHNEIDER ELECTRIC FRANCE",
@@ -720,6 +765,35 @@
       "status": "MATCHED"
     },
     {
+      "org_key": "VOLTERRES",
+      "raw_name": "VOLTERRES",
+      "siren": "789740768",
+      "siret": "78974076800039",
+      "legal_name": "VOLTERRES (VOLTERRES)",
+      "naf_code": "35.13Z",
+      "hq_city": "LYON",
+      "hq_dept": "69",
+      "headcount_band": "20–49",
+      "founded_date": "2012-12-03",
+      "latest_fin_year": "2025",
+      "revenue_eur": 293187601.0,
+      "net_income_eur": 10953201.0,
+      "executives": [
+        {
+          "name": "SAINT GERMAIN AUDIT",
+          "role": "Commissaire aux comptes titulaire"
+        },
+        {
+          "name": "GCIC GESTION COMPTABLE DE L'INDUSTRIE ET DU COMMERCE",
+          "role": "Commissaire aux comptes suppléant"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/789740768",
+      "match_method": "NAME_STRICT",
+      "enriched_at_utc": "2026-12-29T14:29:32+00:00",
+      "status": "MATCHED"
+    },
+    {
       "org_key": "HELIAQ",
       "raw_name": "HELIAQ",
       "siren": "757501028",
@@ -865,6 +939,35 @@
       "status": "MATCHED"
     },
     {
+      "org_key": "JULHIET STERWEN",
+      "raw_name": "JULHIET STERWEN",
+      "siren": "672040896",
+      "siret": "67204089600074",
+      "legal_name": "JULHIET STERWEN (K.PERSONNA / INSEP CONSULTING / BERNARD JULHIET CONSULTING/BERNARD JULHIET TALENT MANAGEMENT / IPROG)",
+      "naf_code": "70.22Z",
+      "hq_city": "NEUILLY-SUR-SEINE",
+      "hq_dept": "92",
+      "headcount_band": "250–499",
+      "founded_date": "1967-01-01",
+      "latest_fin_year": "2025",
+      "revenue_eur": 81514893.0,
+      "net_income_eur": 5627837.0,
+      "executives": [
+        {
+          "name": "ACA NEXIA",
+          "role": "Commissaire aux comptes titulaire"
+        },
+        {
+          "name": "JUST W",
+          "role": "Président de SAS"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/672040896",
+      "match_method": "NAME_STRICT",
+      "enriched_at_utc": "2026-12-29T14:29:32+00:00",
+      "status": "MATCHED"
+    },
+    {
       "org_key": "FACEO FM ILE DE FRANCE",
       "raw_name": "FACEO FM ILE DE FRANCE",
       "siren": "537934630",
@@ -981,6 +1084,35 @@
       "status": "MATCHED"
     },
     {
+      "org_key": "ASSYSTEM PROJECT MANAGEMENT",
+      "raw_name": "Assystem Project Management",
+      "siren": "347621831",
+      "siret": "34762183100069",
+      "legal_name": "ASSYSTEM PROJECT MANAGEMENT",
+      "naf_code": "71.12B",
+      "hq_city": "AIX-EN-PROVENCE",
+      "hq_dept": "13",
+      "headcount_band": "500–999",
+      "founded_date": "1988-08-01",
+      "latest_fin_year": "2025",
+      "revenue_eur": 58335199.0,
+      "net_income_eur": 2855781.0,
+      "executives": [
+        {
+          "name": "ANISS FARID",
+          "role": "Directeur Général"
+        },
+        {
+          "name": "ASSYSTEM",
+          "role": "Président de SAS"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/347621831",
+      "match_method": "NAME_STRICT",
+      "enriched_at_utc": "2026-12-29T14:29:32+00:00",
+      "status": "MATCHED"
+    },
+    {
       "org_key": "EES IT",
       "raw_name": "EES IT",
       "siren": "808488050",
@@ -1065,6 +1197,35 @@
       "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/318845229",
       "match_method": "NAME_STRICT",
       "enriched_at_utc": "2026-12-28T15:28:07+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "SELFEE",
+      "raw_name": "SELFEE",
+      "siren": "828154583",
+      "siret": "82815458300011",
+      "legal_name": "SELFEE",
+      "naf_code": "35.11Z",
+      "hq_city": "PARIS",
+      "hq_dept": "75",
+      "headcount_band": "10–19",
+      "founded_date": "2017-02-24",
+      "latest_fin_year": "2025",
+      "revenue_eur": 31619146.0,
+      "net_income_eur": -2199818.0,
+      "executives": [
+        {
+          "name": "JEAN-PAUL DUHAMEL",
+          "role": "Autre"
+        },
+        {
+          "name": "SANDRA MAGNIN",
+          "role": "Autre"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/828154583",
+      "match_method": "NAME_STRICT",
+      "enriched_at_utc": "2026-12-29T14:29:32+00:00",
       "status": "MATCHED"
     },
     {
@@ -1231,6 +1392,35 @@
       "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/391116191",
       "match_method": "NAME_STRICT",
       "enriched_at_utc": "2026-12-27T16:28:09+00:00",
+      "status": "MATCHED"
+    },
+    {
+      "org_key": "VIA2S",
+      "raw_name": "VIA2S",
+      "siren": "483471363",
+      "siret": "48347136300034",
+      "legal_name": "VIA2S VIDEO INTRUS ACCESS SUPERV & SERV",
+      "naf_code": "80.10Z",
+      "hq_city": "GRIGNY",
+      "hq_dept": "91",
+      "headcount_band": "20–49",
+      "founded_date": "2005-08-01",
+      "latest_fin_year": "2024",
+      "revenue_eur": 6911907.0,
+      "net_income_eur": 86452.0,
+      "executives": [
+        {
+          "name": "JEAN-MICHEL BROSSARD",
+          "role": "Commissaire aux comptes suppléant"
+        },
+        {
+          "name": "PATRICK MASSOUTRE",
+          "role": "Commissaire aux comptes titulaire"
+        }
+      ],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/483471363",
+      "match_method": "NAME_STRICT",
+      "enriched_at_utc": "2026-12-29T14:29:32+00:00",
       "status": "MATCHED"
     },
     {
@@ -2113,9 +2303,42 @@
       "match_method": "NAME_STRICT",
       "enriched_at_utc": "2026-12-28T15:28:07+00:00",
       "status": "MATCHED"
+    },
+    {
+      "org_key": "VASCUTEK",
+      "raw_name": "VASCUTEK",
+      "siren": "392417655",
+      "siret": "39241765500017",
+      "legal_name": "VASCUTEK LIMITED",
+      "naf_code": "21.10Z",
+      "hq_city": "",
+      "hq_dept": "",
+      "headcount_band": "Unreported",
+      "founded_date": "1993-05-10",
+      "latest_fin_year": "",
+      "revenue_eur": null,
+      "net_income_eur": null,
+      "executives": [],
+      "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/392417655",
+      "match_method": "NAME_STRICT",
+      "enriched_at_utc": "2026-12-29T14:29:32+00:00",
+      "status": "MATCHED"
     }
   ],
   "run_logs": [
+    {
+      "run_id": 3,
+      "run_at_utc": "2026-12-29T14:27:31+00:00",
+      "raw_collected": 957,
+      "normalized_count": 536,
+      "db_total_signals": 835,
+      "new_signals_count": 138,
+      "apis_ok": 24,
+      "apis_total": 25,
+      "orgs_enriched": 65,
+      "dropped_opsec": 0,
+      "duration_ms": 134363
+    },
     {
       "run_id": 2,
       "run_at_utc": "2026-12-28T15:26:05+00:00",
