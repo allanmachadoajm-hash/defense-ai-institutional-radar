@@ -29,6 +29,35 @@
     "status": "MATCHED"
   },
   {
+    "org_key": "MBDA FRANCE",
+    "raw_name": "MBDA FRANCE",
+    "siren": "378168470",
+    "siret": "37816847000136",
+    "legal_name": "MBDA FRANCE",
+    "naf_code": "25.40Z",
+    "hq_city": "LE PLESSIS-ROBINSON",
+    "hq_dept": "92",
+    "headcount_band": "5,000–9,999",
+    "founded_date": "1990-04-27",
+    "latest_fin_year": "2025",
+    "revenue_eur": 3054492803.0,
+    "net_income_eur": 184225735.0,
+    "executives": [
+      {
+        "name": "JEAN-LUC GAILLOT",
+        "role": "Directeur général délégué"
+      },
+      {
+        "name": "JEAN-RENE GOURION",
+        "role": "Directeur général délégué"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/378168470",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-30T13:36:29+00:00",
+    "status": "MATCHED"
+  },
+  {
     "org_key": "THALES LAS FRANCE",
     "raw_name": "THALES LAS FRANCE",
     "siren": "319159877",
@@ -1545,6 +1574,35 @@
     "status": "MATCHED"
   },
   {
+    "org_key": "LASEA",
+    "raw_name": "LASEA",
+    "siren": "750380594",
+    "siret": "75038059400010",
+    "legal_name": "LASEA FRANCE",
+    "naf_code": "71.12B",
+    "hq_city": "PESSAC",
+    "hq_dept": "33",
+    "headcount_band": "10–19",
+    "founded_date": "2012-03-01",
+    "latest_fin_year": "2024",
+    "revenue_eur": null,
+    "net_income_eur": -290035.0,
+    "executives": [
+      {
+        "name": "AUDIT ET GESTION",
+        "role": "Commissaire aux comptes suppléant"
+      },
+      {
+        "name": "ADEXIAM",
+        "role": "Commissaire aux comptes titulaire"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/750380594",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-30T13:36:29+00:00",
+    "status": "MATCHED"
+  },
+  {
     "org_key": "LIGHT CONVERSION UAB",
     "raw_name": "Light Conversion UAB",
     "siren": "813346814",
@@ -1607,6 +1665,35 @@
     "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/878565456",
     "match_method": "NAME_STRICT",
     "enriched_at_utc": "2026-12-28T15:28:07+00:00",
+    "status": "MATCHED"
+  },
+  {
+    "org_key": "MPS",
+    "raw_name": "MPS",
+    "siren": "893626416",
+    "siret": "89362641600018",
+    "legal_name": "MPS",
+    "naf_code": "74.90B",
+    "hq_city": "LYON",
+    "hq_dept": "69",
+    "headcount_band": "1–2",
+    "founded_date": "2021-01-19",
+    "latest_fin_year": "",
+    "revenue_eur": null,
+    "net_income_eur": null,
+    "executives": [
+      {
+        "name": "PTCI",
+        "role": "Président de SAS"
+      },
+      {
+        "name": "ASLI",
+        "role": "Directeur Général"
+      }
+    ],
+    "registry_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/893626416",
+    "match_method": "NAME_STRICT",
+    "enriched_at_utc": "2026-12-30T13:36:29+00:00",
     "status": "MATCHED"
   },
   {
